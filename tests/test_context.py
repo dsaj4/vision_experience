@@ -85,6 +85,8 @@ class ContextTest(unittest.TestCase):
 
     def test_incidental_web_reference_is_not_a_site_project(self):
         self.assertIsNone(local("我从网站下载了公开照片，想按人物与主题整理相册。"))
+        self.assertIsNone(local("用单位官网的数据，给公开资料做一套分类索引。"))
+        self.assertNotEqual(local(CASES["website-consent"], "不要再上传素材。"), "W3")
         self.assertEqual(local("需要搭个网站，先定建设范围。"), "W2")
         self.assertNotEqual(local(CASES["website-consent"], "之前的权限全被收回。"), "W3")
 

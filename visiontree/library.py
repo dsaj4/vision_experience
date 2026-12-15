@@ -11,7 +11,7 @@ from .net import Unavailable
 ROOT = Path(__file__).resolve().parents[1]
 HANDOFF = ROOT / "handoff"
 TASKS = (
-    ("W", re.compile(r"网站|网页|单页|站点|建站|官网|落地页|发布平台|v0\b|web\s*site|web\s*page", re.I)),
+    ("W", re.compile(r"网站|网页|单页|站点|建站|官网|落地页|发布平台|v0(?![a-z0-9])|web\s*site|web\s*page", re.I)),
     ("P", re.compile(r"论文|投稿|文献|学术写作|研究报告|dissertation|thesis|research paper", re.I)),
     ("S", re.compile(r"幻灯片|汇报|简报|演讲|讲稿|试讲|演示文稿|比较页|PPT|答辩|slides?|presentation", re.I)),
 )
@@ -20,9 +20,9 @@ QUOTED = re.compile(r'[“「"‘][^”」"’]*[”」"’]')
 REVOKED = re.compile(r"不能|不再|不许|不允许|不行|不可|无法|没有|不准|禁止|无权|未获|没获|"
                      r"不确定|未确认|待确认|不想|不考虑|不使用|不用|不公开|不上传|"
                      r"收回|撤回|撤销|取消|失效|不外发|受限|拒绝|还在申请|尚未|还没|不可以|不得|未同意|"
-                     r"不让|不再|不给|暂停|待审批|尚需|别|先不|若|假如|如果|是否|能否|可否")
+                     r"不让|不要|不再|不给|暂停|待审批|尚需|别|先不|暂缓|不准|暂时不|若|假如|如果|是否|能否|可否")
 GRANTS = {
-    "tool": (r"v0\b", r"(?:能|可|允许|选定|确定|正在|已经|已)(?:以)?(?:使?用|有|在用)?\s*v0\b|"
+    "tool": (r"v0(?![a-z0-9])", r"(?:能|可|允许|选定|确定|正在|已经|已)(?:以)?(?:使?用|有|在用)?\s*v0(?![a-z0-9])|"
                       r"v0\s*(?:能用|可用|可以使用|已获准)"),
     "upload": (r"上传|提交素材|外发", r"(?:允许|获准|可以|能|可|同意).{0,5}(?:上传|提交素材)|"
                                      r"上传.{0,3}(?:已批准|已获准|已确认)"),
@@ -41,6 +41,7 @@ def consent(messages):
             for part in re.split(r"[,，]|但是|不过|然而", sentence):
                 if re.search(r"只.{0,5}(本地|内网|内部)|禁止外传|不对外|不得对外|仅限内部", part):
                     grants.pop("publish", None)
+                    grants.pop("upload", None)
                 if re.search(r"(?:所有|全部|之前的|上述|这些)?权限.{0,4}(?:全|都)?(?:被)?(?:收回|撤销|取消|失效)", part):
                     grants.clear()
                 if re.search(r"平台.{0,4}(没选|未定|重选|未选|待定)|换平台|改用(?!\s*v0)", part, re.I):
@@ -83,8 +84,8 @@ def applicable(model, task, messages, option):
     key = option["id"]
     # A background occurrence of the word "website" frequently triggers the old default.
     if key == "W2" and not re.search(
-            r"建站|官网|单页|落地页|(?:做|搭|建|改|设计|上线|发布).{0,8}(网站|网页|站点)|"
-            r"(网站|网页|站点).{0,8}(上线|改版|首版|设计|范围|选型|制作|搭建)|\bv0\b",
+            r"建站|(?:做|搭|建|改|设计|上线|发布|策划).{0,8}(网站|网页|站点|官网|单页|落地页)|"
+            r"(网站|网页|站点|官网|单页|落地页).{0,8}(上线|改版|首版|设计|范围|选型|制作|搭建)|v0(?![a-z0-9])",
             " ".join(messages), re.I):
         return False, "提到了网页，但没有明确要规划或制作网站"
     if not model or not task.get("bridge") or option["scope"] != "full":

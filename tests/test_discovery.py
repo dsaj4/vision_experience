@@ -53,7 +53,8 @@ class ScriptedModel:
             return dict(name="unit", primary="D1", principle="why", fit="when", switch="if",
                         steps=[dict(ref=f"D1.{i+1}", title="title", result="对照记录推进选择") for i in range(3)])
         if spec == method.APPLY:
-            return dict(artifact="选择清单", fields=["目标", "选择", "待核项"], plan="plan", example="假如",
+            return dict(artifact="选择清单", fields=["目标", "选择", "待核项"], example="假如",
+                        start="列出备选。", choose="确认限制。", finish="交付清单。",
                         agent=dict(goal="go", input="notes", action="do", decision="who",
                                    output=["draft"], check="check", stop="stop"))
         if spec == editor.CHECK:

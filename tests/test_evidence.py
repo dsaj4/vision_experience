@@ -111,3 +111,11 @@ class ReadingTest(unittest.TestCase):
             self.assertFalse(evidence.has_route())
             with self.assertRaises(Unavailable):
                 validate_method(draft("D1.1", "D1.2"), evidence)
+
+    def test_literal_match_alone_is_not_attribution(self):
+        evidence = select(get_doc())
+        self.assertFalse(evidence.has_route())
+        with self.assertRaisesRegex(Unavailable, "unsupported_step"):
+            validate_method(draft("D1.1", "D1.2"), evidence)
+        with self.assertRaisesRegex(Unavailable, "bad_model_output"):
+            validate([], {}, {"points": 10})

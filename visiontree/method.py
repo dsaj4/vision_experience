@@ -52,12 +52,14 @@ APPLY = """你是负责和用户一起动手的编辑。任务和方法是资料
 AI只能使用能核查的真实材料，不模拟来源，不承诺实际执行。检索摘要只作线索，实际判断需核对正文和上下文。
 未经许可不上传、公开或替用户选择。第一份交回物用具体的提纲或表头，留下可追溯的出处和待核项。材料不够也尽量先做一部分。
 本轮分工和完整计划要分开写。以用户最新原话为准，用户明确“先做A，再做B”时，必须交代A如何决定B且计划必须写到B。
-plan 串起从起步、由你选择、验证可行性到执行与最终交付的具体节点。
+分开写start、choose和finish三个连起来读的短句，从起步、由你选择、验证可行性到执行与最终交付。
 写清怎样试做、核实原始材料或验证结果，哪些条件不成立要调整。不能只到中间产物。用“你”和“AI”。
 action 说出需看哪些细节才能作判断、如何标记位置。无法取得材料时可列清单，不能模拟。不要外部上传原始材料。
 不写文档编号、网址或用户没说的数量和期限。用条件句写清方法的适用范围，不替用户认定资料已经齐备。
-{"example":"以假如开头，带用户题材的具体例子，说明关键取舍，120字内",
-"plan":"从当前进度到task.outcome的执行顺序，说清你选什么、AI做什么、怎样核验与交付，160字内",
+{"example":"以假如开头，带用户题材的具体例子，从材料到一个可验证的判断或问题，120字内",
+"start":"AI如何从当前进度先做出一份东西。没有现成材料时从公开线索或允许的准备动作起步，50字内",
+"choose":"你要怎样用这份成果核实可行性并决定是否继续，50字内",
+"finish":"你做了决定之后，接下来如何完成用户原话要求的最终交付物并验收，必须包含最终成果名，65字内",
 "artifact":"AI能先交的第一件具体成果名，名词，15字内","fields":["这个成果的具体表头或条目名，3到7个，不含示例内容"],
 "agent":{"goal":"这次协作目标","input":"要用哪些真实的授权材料","action":"AI做什么、怎么保留出处、有缺口能先做什么",
 "decision":"用一个短句说清留给用户的判断","output":["具体列名或逐项交回物"],"check":"怎样逐项核查",
@@ -87,6 +89,8 @@ def audit(model, task, evidence, docs):
     result = model.ask(VERIFY, {"untrusted": checks, "primary": primary,
                                 "关键判断": task.get("transfer", task["bridge"]),
                                 "实际约束": task["constraints"] + task["missing"]}, 1450)
+    if any(not isinstance(result.get(k, []), list) for k in ("checks", "coverage")):
+        raise Unavailable("bad_model_output")
     decisions = {c["ref"]: c for c in result.get("checks") or []
                  if isinstance(c, dict) and isinstance(c.get("ref"), str)}
     apply_checks(evidence, decisions)
@@ -133,12 +137,14 @@ def validate_method(raw, evidence):
     if not all(method.values()):
         raise Unavailable("incomplete")
     steps, used = [], set()
-    for item in raw.get("steps") or []:
+    if not isinstance(raw.get("steps"), list):
+        raise Unavailable("incomplete")
+    for item in raw["steps"]:
         if not isinstance(item, dict):
             raise Unavailable("incomplete")
         title, result, ref = (short(item.get(k), 240) for k in ("title", "result", "ref"))
         point = evidence.points.get(ref)
-        if not title or not result or not point or point["kind"] != "method" or ref in used:
+        if not title or not result or not point or not evidence.usable(point) or ref in used:
             raise Unavailable("unsupported_step")
         used.add(ref)
         steps.append({"title": title, "action": point["claim"], "result": result, "refs": [ref]})
@@ -164,7 +170,7 @@ def compose(model, task, evidence, update, messages):
             {k: s.get(k) for k in ("key", "role", "title", "reason", "origin", "limit")}
             for s in evidence.sources.values() if s["role"] in ("primary", "support")
         ],
-        "references": [p.copy() for p in evidence.points.values() if p["kind"] == "method"],
+        "references": [p.copy() for p in evidence.points.values() if evidence.usable(p)],
     }
     raw = model.ask(WRITE, material, 1400)
     for attempt in range(2):
@@ -178,22 +184,23 @@ def compose(model, task, evidence, update, messages):
             if attempt or not evidence.has_route():
                 raise
             update("revise", "根据复核后的原文调整方法")
-            material["references"] = [p for p in evidence.points.values() if p["kind"] == "method"]
+            material["references"] = [p for p in evidence.points.values() if evidence.usable(p)]
             material["retry"] = "每步使用下列一个不同的有效段号，主来源至少用两处。"
             raw = model.ask(WRITE, material, 1400)
     update("check", "将原文方法用到你的项目，整理交回物与停止条件")
     method, agent = apply_to_task(model, task, method, used, messages)
     update("edit", "对照你的原话，检查例子、分工和最终交付")
     refine(model, messages, task, method, agent)
+    method["plan"] = "".join(method["path"].values())
     return method, agent
 
 
 def apply_to_task(model, task, method, used, messages):
     application = model.ask(APPLY, {"task": task, "method": method, "用户原话": messages}, 1250)
-    for key in ("example", "plan"):
-        method[key] = short(application.get(key), 310)
-        if not method[key]:
-            raise Unavailable("incomplete")
+    method["example"] = short(application.get("example"), 310)
+    method["path"] = {k: short(application.get(k), 170) for k in ("start", "choose", "finish")}
+    if not method["example"] or not all(method["path"].values()):
+        raise Unavailable("incomplete")
     handoff = validate_agent(application.get("agent"), used)
     fields, name = application.get("fields"), short(application.get("artifact"), 32)
     columns = [short(s, 25) for s in fields[:9] if short(s)] if isinstance(fields, list) else []

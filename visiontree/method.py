@@ -116,15 +116,13 @@ def validate_agent(agent, used):
     return handoff
 
 
-def compose(model, task, evidence, local, update):
+def compose(model, task, evidence, update):
     material = {
         "task": task, "sources": [
             {k: s[k] for k in ("key", "role", "title", "reason", "origin")} for s in evidence.sources.values()
         ],
         "references": [p.copy() for p in evidence.points.values() if p["kind"] == "method"],
     }
-    if local:
-        material["reviewed"] = {key: local[key] for key in ("id", "name", "principle", "limits", "agent")}
     with ThreadPoolExecutor(max_workers=1) as pool:
         audit = pool.submit(verify, model, evidence)
         raw = model.ask(WRITE, material, 1400)
@@ -144,7 +142,11 @@ def compose(model, task, evidence, local, update):
             material["retry"] = "每步使用下列一个不同的有效段号，主来源至少用两处。"
             raw = model.ask(WRITE, material, 1400)
     update("check", "将原文方法用到你的项目，整理交回物与停止条件")
-    application = model.ask(APPLY, {"task": task, "method": method, "reviewed": material.get("reviewed")}, 1180)
+    return apply_to_task(model, task, method, None, used)
+
+
+def apply_to_task(model, task, method, reviewed, used):
+    application = model.ask(APPLY, {"task": task, "method": method, "reviewed": reviewed}, 1180)
     for key in ("example", "plan"):
         method[key] = short(application.get(key), 310)
         if not method[key]:
@@ -157,6 +159,18 @@ def compose(model, task, evidence, local, update):
     handoff["first_output"] = {"name": name, "fields": columns}
     method["first"] = f"AI 可以先整理一份{name}，逐项写清" + "、".join(columns) + "。"
     return method, handoff
+
+
+def use_reviewed(model, task, local, evidence, update):
+    """Keep the exact reviewed procedure and its human decision boundaries intact."""
+    method, agent = reviewed_fallback(local)
+    update("check", "核对已审方法的前提，整理本轮交回物与停止条件")
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        audit = pool.submit(verify, model, evidence)
+        method, adapted = apply_to_task(model, task, method, agent, agent["references"])
+        apply_checks(evidence, audit.result())
+    agent["first_output"] = adapted["first_output"]
+    return method, agent
 
 
 def reviewed_fallback(local):
@@ -173,4 +187,7 @@ def reviewed_fallback(local):
 def requested_diagram(current):
     if re.search(r"(不要|不必|无需|别|不想|不需要|不用|不再|取消|不画|不绘|先不|已经画).{0,9}图", current):
         return False
-    return bool(re.search(r"(画|绘制|想看|生成|要|做|提供|给我).{0,9}(?:关系|流程|示意|结构|逻辑|方法|思维导)?图(?!表|片|号|注)", current))
+    return bool(re.search(r"(?:画|绘制|想看|生成|要|做|提供|给我|整理成|展示).{0,9}"
+                          r"(?:关系|流程|示意|结构|逻辑|方法|论证|思维导)图|"
+                          r"(?:画|绘制)(?:一张|个|出)?图(?!表|片|号|注|例|\d)|"
+                          r"^(?:关系图|流程图|思维导图|可视化)[。！]?$", current))

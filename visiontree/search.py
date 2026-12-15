@@ -3,6 +3,8 @@ import base64
 from concurrent.futures import ThreadPoolExecutor
 from html import unescape
 import re
+import threading
+import time
 from urllib.parse import parse_qs, urlsplit
 
 from bs4 import BeautifulSoup
@@ -11,6 +13,8 @@ from .net import Unavailable, provider, public_url, stamp
 
 STOP = set("a an and the to of for in on with how or by is as from your you guide guides steps "
            "guidelines practical best practices step example examples method methods tutorial".split())
+_yahoo_lock = threading.Lock()
+_next_yahoo = 0
 
 
 def terms(text):
@@ -22,7 +26,18 @@ def title_text(s):
 
 
 def yahoo(query):
-    html = provider("https://search.yahoo.co.jp/search", params={"p": query}, accept="text/html")
+    global _next_yahoo
+    with _yahoo_lock:
+        if _next_yahoo > time.monotonic():
+            raise Unavailable("cooldown")
+        _next_yahoo = time.monotonic() + 20
+    try:
+        html = provider("https://search.yahoo.co.jp/search", params={"p": query}, accept="text/html")
+    except Unavailable as exc:
+        if str(exc) == "http_429":
+            with _yahoo_lock:
+                _next_yahoo = time.monotonic() + 900
+        raise
     doc = BeautifulSoup(html, "lxml")
     rows = []
     for node in doc.select('ol > li > a[href], a:has(h3)[href]'):
@@ -83,6 +98,8 @@ def search_one(job):
     rows = []
     try:
         hits = handler(query["q"])
+        if label == "专业机构":
+            log["sites"] = query["sites"]
         for hit in hits[:12]:
             if not isinstance(hit, dict) or not hit.get("title") or not hit.get("url"):
                 continue
@@ -95,6 +112,10 @@ def search_one(job):
                 log["unsafe"] = log.get("unsafe", 0) + 1
                 continue
             title = title_text(hit["title"])
+            if label == "专业机构" and not any(
+                    urlsplit(url).hostname == site or urlsplit(url).hostname.endswith("." + site)
+                    for site in query["sites"]):
+                continue
             if not title:
                 continue
             rows.append(dict(title=title, url=url, angle=log["angle"], channel=label, at=log["at"],
@@ -115,19 +136,24 @@ def search(model, queries, cycle):
     # alongside popular pages. Only this constant operator can be added server-side.
     method = next((item for item in queries if item["angle"] == "method"), queries[0])
     jobs.append(("院校原站", yahoo, {**method, "q": method["q"] + " site:edu"}, cycle))
-    for item in queries:
+    if method.get("sites"):
+        jobs.append(("专业机构", lambda q: model.within_sites(q, method["sites"]), method, cycle))
+    for index, item in enumerate(queries):
         if item["angle"] == "case":
             jobs.append(("OpenAlex", openalex, item, cycle))
         else:
-            jobs.append(("百炼搜索", model.search, item, cycle))
-        jobs.append(("Yahoo! JAPAN", yahoo, item, cycle))
-    with ThreadPoolExecutor(max_workers=7) as pool:
+            if index == 0:
+                jobs.append(("百炼搜索", model.search, item, cycle))
+            elif item["angle"] == "method":
+                jobs.append(("百炼多源", model.broad_search, item, cycle))
+            else:
+                jobs.append(("百炼搜索", model.search, item, cycle))
+    jobs.append(("Bing", bing, method, cycle))
+    with ThreadPoolExecutor(max_workers=6) as pool:
         batches = list(pool.map(search_one, jobs))
     for log, _ in list(batches):
         if log["channel"] == "OpenAlex" and log["status"] != "found":
             batches.append(search_one(("Crossref", crossref, {"q": log["query"], "angle": "case"}, cycle)))
-        if log["channel"] == "Yahoo! JAPAN" and log["status"] != "found":
-            batches.append(search_one(("Bing", bing, {"q": log["query"], "angle": log["angle"]}, cycle)))
     return [log for log, _ in batches], [row for _, rows in batches for row in rows]
 
 
@@ -143,9 +169,13 @@ def rank(row):
         score += 2
     if re.search(r"guide|tutorial|how to|checklist|handbook|workflow|practice|指南|手册|步骤", title):
         score += 2
-    if row["channel"] == "百炼搜索":
+    if row["channel"].startswith("百炼"):
         score += 1
+    if row["channel"] == "专业机构":
+        score += 3
     if re.search(r"reddit|quora|zhihu|medium\.com|baidu\.com|csdn|scribd|pinterest|docin|doc88|sohu\.com|163\.com", host):
+        score -= 5
+    if re.search(r"/(?:preview|press[-_]releases?|news|abstract|citation|search)(?:/|\?)", row["url"], re.I):
         score -= 5
     return score
 
@@ -163,7 +193,8 @@ def shortlist(rows, seen, limit=8):
             row.update(status="skipped", reason="重复网址或同名材料")
             continue
         if re.search(r"(^|\.)(youtube\.com|bing\.com|tiktok\.com|bilibili\.com|facebook\.com|"
-                     r"instagram\.com|x\.com|pinterest\.com|baidu\.com|google\.com)$", host):
+                     r"instagram\.com|x\.com|pinterest\.com|baidu\.com|google\.com|"
+                     r"renrendoc\.com|docin\.com|doc88\.com|scribd\.com)$", host):
             row.update(status="skipped", reason="视频、聚合页或非原文入口")
             continue
         overlap = terms(row["query"]) & terms(row["title"] + " " + row["url"])

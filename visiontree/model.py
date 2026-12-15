@@ -63,6 +63,17 @@ class Model:
 
     def search(self, query):
         content = "请联网搜索：" + query + "。列出相关原始网页的标题，优先英文权威实操指南。"
+        return self._search(content, "turbo")
+
+    def broad_search(self, query):
+        return self._search(query + " practical guide. Find English original guides or tutorials "
+                            "by institutions or experts. Titles only.", "max")
+
+    def within_sites(self, query, sites):
+        return self._search("Find the original practical guide for: " + query + ". Titles only.",
+                            "turbo", sites)
+
+    def _search(self, content, strategy, sites=None):
         for multi in ([True, False] if self._multi else [False]):
             path = "multimodal-generation/generation" if multi else "text-generation/generation"
             body = {
@@ -70,9 +81,12 @@ class Model:
                 "parameters": {
                     "result_format": "message", "enable_thinking": False,
                     "enable_search": True, "max_tokens": 100,
-                    "search_options": {"forced_search": True, "enable_source": True},
+                    "search_options": {"forced_search": True, "enable_source": True,
+                                       "search_strategy": strategy},
                 },
             }
+            if sites:
+                body["parameters"]["search_options"]["assigned_site_list"] = sites
             try:
                 result = self._call(NATIVE + path, body, min(self.timeout, 19))
             except Unavailable as exc:

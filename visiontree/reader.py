@@ -141,7 +141,17 @@ def pdf_body(page):
             break
         for para in re.split(r"\n\s*\n", text):
             parts.extend((f"PDF 第 {index+1} 页", s) for s in split_block(para) if not NOISE.search(s))
-    return result["title"], result["credit"], parts
+    title = clean(result["title"])
+    cover = result["pages"][0] if result["pages"] else ""
+    if not title or re.search(r"^(?:PowerPoint|Microsoft|Untitled|Slide\s*1|幻灯片|无标题)|\.docx?$", title, re.I):
+        lines = [clean(line) for line in cover.splitlines() if len(clean(line)) >= 3]
+        heading = clean(cover.split("\n\n")[0])
+        title = heading if 9 <= len(heading) <= 155 else " ".join(lines[:2])[:140]
+    credit = clean(result["credit"])
+    if (re.search(r"^(?:\w{1,12}\d+|admin(?:istrator)?|user|author|default|unknown|Microsoft.*)$", credit, re.I)
+            or "@" in credit or credit.lower() not in cover.lower()):
+        credit = ""
+    return title, credit, parts
 
 
 def extract(page: Page, row):

@@ -2,12 +2,13 @@
 from concurrent.futures import ThreadPoolExecutor
 import time
 
-from .context import fallback, interpret, rewrite, sanitize
+from .context import fallback, interpret, sanitize
 from .evidence import Evidence, review
 from .library import candidate
-from .method import compose, local_evidence, requested_diagram, reviewed_fallback
+from .method import compose, local_evidence, requested_diagram, reviewed_fallback, use_reviewed
 from .model import Model
 from .net import Unavailable, stamp
+from .planning import plan, rewrite
 from .reader import read_all
 from .search import search, shortlist
 
@@ -65,24 +66,27 @@ def discover(payload, *, library=True, offline=False, model=None, emit=lambda ev
         problem("understand", exc)
         trace["understanding"] = "limited"
         task = fallback(messages)
-    queries, alternate = task.pop("queries", []), task.pop("alternate", "")
-    if alternate and len(queries) < 3:
-        queries.insert(1, {"angle": "method", "q": alternate})
-        alternate = ""
     result["task"] = task
     if not task["clear"]:
         return finish("needs_context", task["question"])
 
-    update("plan", "确定检索方向", task=task, queries=queries)
+    update("plan", "根据当前难点拟定检索词", task=task)
     evidence = Evidence()
     documents, seen = [], set()
     with ThreadPoolExecutor(max_workers=1) as pool:
-        lookup = pool.submit(candidate, task, messages, enabled=library, supplements=supplements)
+        active = messages[-1:] if task.get("changed_project") else messages
+        lookup = pool.submit(candidate, task.copy(), active, enabled=library, supplements=supplements)
+        queries = []
+        if not offline and trace["understanding"] == "semantic":
+            try:
+                queries = plan(model, task, messages)
+            except Unavailable as exc:
+                problem("plan", exc)
         for cycle in (1, 2):
             if not queries or offline:
                 break
             update("search", "检索公开经验" if cycle == 1 else "关键依据不足，换一组词再查一次",
-                   queries=queries)
+                   queries=queries, task=task)
             logs, rows = search(model, queries, cycle)
             trace["searches"].extend(logs)
             trace["leads"].extend(rows)
@@ -98,15 +102,15 @@ def discover(payload, *, library=True, offline=False, model=None, emit=lambda ev
                     except Unavailable as exc:
                         problem("verify", exc)
                         break
-            if (evidence.has_route() or cycle == 2
+            if (evidence.has_route() or (lookup.done() and (lookup.result()[0] or {}).get("scope") == "full")
+                    or cycle == 2
                     or all(log["status"] == "error" for log in logs)):
                 break
-            if not alternate:
-                try:
-                    alternate = rewrite(model, task, queries, messages)
-                except Unavailable as exc:
-                    problem("rewrite", exc)
-                    break
+            try:
+                alternate = rewrite(model, task, queries, messages)
+            except Unavailable as exc:
+                problem("rewrite", exc)
+                break
             if not alternate:
                 break
             queries = [{"angle": "method", "q": alternate}]
@@ -121,7 +125,10 @@ def discover(payload, *, library=True, offline=False, model=None, emit=lambda ev
     if (evidence.has_route() and not offline and trace["understanding"] == "semantic"):
         update("compose", "把有依据的动作串成方法，整理人和 AI 的分工")
         try:
-            method, agent = compose(model, task, evidence, local, update)
+            if local:
+                method, agent = use_reviewed(model, task, local, evidence, update)
+            else:
+                method, agent = compose(model, task, evidence, update)
         except Unavailable as exc:
             problem("compose", exc)
     if local and not method:

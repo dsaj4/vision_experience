@@ -179,7 +179,7 @@ function renderSources(r, ref) {
     const heading = el('h3')
     heading.append(external(s.url, s.title))
     box.append(el('div', label, 'caption'), heading,
-      el('p', [s.credit, s.checked_on || s.read_at?.slice(0, 10)].filter(Boolean).join(' · '), 'minor'),
+      el('p', [...new Set([s.credit, s.site, s.checked_on || s.read_at?.slice(0, 10)].filter(Boolean))].join(' · '), 'minor'),
       el('p', s.reason, 'secondary'))
     if (s.quote) box.append(el('blockquote', s.quote), el('p', s.where, 'minor'))
     if (s.translation) box.append(el('p', s.translation, 'secondary'))
@@ -187,7 +187,8 @@ function renderSources(r, ref) {
       const point = el('div', null, 'point')
       if (p.ref === ref) { active = point; point.classList.add('focus') }
       if (p.quote) point.append(el('blockquote', p.quote))
-      point.append(el('p', p.ref + ' · ' + p.where + (p.kind === 'fact' ? ' · 研究或实例' : ''), 'minor'),
+      point.append(el('p', p.ref + ' · ' + p.where + (p.kind === 'fact' ? ' · 研究或实例' :
+        p.kind === 'rejected' ? ' · 未通过复核，不作依据' : ''), 'minor'),
         el('p', p.claim, 'secondary'))
       box.append(point)
     }
@@ -200,6 +201,7 @@ function renderSources(r, ref) {
     const details = disclosure(angles[s.angle] + ' · ' + s.channel + ' · ' +
       (s.status === 'error' ? '失败 ' + s.reason : s.hits + ' 条线索'))
     details.append(el('p', s.query, 'secondary'), el('p', s.at + ' · 第 ' + s.cycle + ' 轮', 'minor'))
+    if (s.sites?.length) details.append(el('p', '搜索范围 · ' + s.sites.join(' / '), 'minor'))
     for (const row of r.trace.leads.filter(x => x.channel === s.channel && x.query === s.query && x.cycle === s.cycle)) {
       const line = el('div')
       line.append(external(row.url, row.title), el('p', leads[row.status] + ' · ' + row.reason, 'minor'))

@@ -1,7 +1,9 @@
-# Development and offline audit dependencies for the 0.5.1 baseline.
+# Online service, Chrome validation and the 0.5.1 offline audit.
 -r ../requirements.txt
 -r ../sources/requirements.txt
 requests==2.33.1
+urllib3==2.8.1
+certifi==2026.11.20
 beautifulsoup4==4.14.3
 lxml==6.0.2
 PyMuPDF==1.27.1

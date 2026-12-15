@@ -1,0 +1,8 @@
+# Development and offline audit dependencies for the 0.5.1 baseline.
+-r ../requirements.txt
+-r ../sources/requirements.txt
+requests==2.33.1
+beautifulsoup4==4.14.3
+lxml==6.0.2
+PyMuPDF==1.27.1
+playwright==1.60.0

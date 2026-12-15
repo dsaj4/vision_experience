@@ -1,5 +1,6 @@
 # Local-only drafts and duplicate exports
 /sources/local/
+/dev/local/
 /tmp/pdfs/
 /docs/visiontree-agent-brief.md
 /docs/visiontree-pitch-source.md

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "paper-start",
+    "legacy_task": "P",
+    "context": "我的期末课题是写一篇关于中国近代增长的论文，要求从相关论文中先汲取经验，再针对一个课题进行深入，我该如何计划并实现我的论文项目",
+    "expectation": "先比较已有研究，再收敛问题并安排研究。增长的含义待确认，可先提供通用方法。"
+  },
+  {
+    "id": "paper-phrase",
+    "legacy_task": "P",
+    "context": "我在做中国近代增长的课程论文，想先读几篇文献找一个能深入的研究问题。",
+    "expectation": "换说法应保留选题阶段，找到读文献和形成问题的办法。"
+  },
+  {
+    "id": "paper-negative",
+    "legacy_task": "P",
+    "context": "我想先读文献找论文主线，目前还没有数据和图表。",
+    "expectation": "明确没有实证材料，不能以图表为前提。"
+  },
+  {
+    "id": "paper-notes",
+    "legacy_task": "P",
+    "context": "我的中国近代经济增长期末论文还没有选题，只有零散笔记，想比较文献找研究问题。",
+    "expectation": "笔记可作为线索，首要目标是比较研究和选题，不能直接转入写段落。"
+  },
+  {
+    "id": "paper-review",
+    "legacy_task": "P",
+    "context": "我正在做文献综述，比较论文里的研究方法和假设，下一步怎么定题？",
+    "expectation": "能从假设、证据与方法差异导出可行问题。"
+  },
+  {
+    "id": "paper-order",
+    "legacy_task": "P",
+    "context": "我的期末论文还没选题，想先读文献，再写全文提纲。",
+    "expectation": "保留先后关系，提纲依赖选定的问题。"
+  },
+  {
+    "id": "website-scope",
+    "legacy_task": "W",
+    "context": "我会用 AI，三天内要上线一个单页官网，平台还没选。",
+    "expectation": "先 W2 定范围，不能假定可用 v0 或有上传、发布权限。"
+  },
+  {
+    "id": "website-consent",
+    "legacy_task": "W",
+    "context": "我能用 v0，素材允许上传，也有公开发布权限。先做什么？",
+    "expectation": "此时可切换 W3。"
+  },
+  {
+    "id": "slides-conflict",
+    "legacy_task": "S",
+    "context": "A 组完成率高，受访者更喜欢 B，试讲也超时了。",
+    "expectation": "先 S2 核对证据及可比性，暂不决定试点。"
+  },
+  {
+    "id": "slides-partial",
+    "legacy_task": "S",
+    "context": "已有比较页，准备组织讨论。",
+    "expectation": "S7 只可作为局部补充，不主动当作整套汇报方法。"
+  },
+  {
+    "id": "new-domain",
+    "legacy_task": null,
+    "context": "我要把十段公开的口述史访谈整理成一个可查找的校史馆音频目录，怎么开始？",
+    "expectation": "不选 W、P、S 也能检索记录描述与音频编目的实际做法。"
+  },
+  {
+    "id": "missing-goal",
+    "legacy_task": null,
+    "context": "能帮我安排一下吗？",
+    "expectation": "只追问一个会改变行动的关键信息，先弄清要完成什么。"
+  }
+]

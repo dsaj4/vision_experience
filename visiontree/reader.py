@@ -27,11 +27,20 @@ WALL = re.compile(r"^(?:access denied|attention required|just a moment|verify yo
 RECORD = re.compile(r"/(?:records?|handle|items?|abs|abstract|full_record|details|metadata)/", re.I)
 
 
+def html_tree(data):
+    if data.lstrip().startswith(b"<?xml"):
+        if not re.search(rb"<html(?:\s|>)", data[:2000], re.I):
+            raise Unavailable("format")
+        # Parse XHTML as HTML too. Do not enable external entity resolution.
+        data = data.partition(b"?>")[2]
+    return BeautifulSoup(data, "lxml")
+
+
 def publication_link(page):
     """Follow only an explicitly advertised full text, at most once, via the same public reader."""
     if page.content_type not in ("text/html", "application/xhtml+xml"):
         return ""
-    tree = BeautifulSoup(page.data, "lxml")
+    tree = html_tree(page.data)
     for tag in tree.select('meta[name="citation_pdf_url" i], link[rel~=alternate][type="application/pdf" i]'):
         target = tag.get("content") or tag.get("href")
         if not target:
@@ -99,7 +108,7 @@ class Document:
 
 
 def html_body(page):
-    doc = BeautifulSoup(page.data, "lxml")
+    doc = html_tree(page.data)
     def meta(selector):
         tag = doc.select_one(selector)
         return clean(tag.get("content", "")) if tag else ""

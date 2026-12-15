@@ -4,7 +4,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from visiontree import context, evidence, method, planning
+from visiontree import context, editor, evidence, method, planning
 from visiontree.net import Page, Unavailable
 from visiontree.pipeline import discover
 
@@ -51,11 +51,13 @@ class ScriptedModel:
                                  for k in data["primary"]]}
         if spec == method.WRITE:
             return dict(name="unit", primary="D1", principle="why", fit="when", switch="if",
-                        steps=[dict(ref=f"D1.{i+1}", title="title", result="next") for i in range(3)])
+                        steps=[dict(ref=f"D1.{i+1}", title="title", result="对照记录推进选择") for i in range(3)])
         if spec == method.APPLY:
             return dict(artifact="选择清单", fields=["目标", "选择", "待核项"], plan="plan", example="假如",
                         agent=dict(goal="go", input="notes", action="do", decision="who",
                                    output=["draft"], check="check", stop="stop"))
+        if spec == editor.CHECK:
+            return {"revisions": []}
         return {"q": "decision making techniques"}
 
     def search(self, q):

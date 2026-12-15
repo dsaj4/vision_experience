@@ -6,6 +6,16 @@ from visiontree.net import Unavailable, checked_ips, collect, fetch, page_from_b
 
 
 class BoundaryTest(unittest.TestCase):
+    def test_pasted_blocks_do_not_enter_the_brief(self):
+        for raw in ("材料如下：内容 Marker", "工号：Marker，完成处理", "a\tb\tc\nMarker\tb\tc",
+                    "name,field,score\nMarker,T,0", "> 引用\nMarker", "```\nMarker\n```", "|列名|\nMarker",
+                    "-----BEGIN PRIVATE KEY-----\nMarker", "my name is Marker", "原始文本：Marker"):
+            with self.subTest(raw=raw):
+                sanitized = sanitize("要比较材料。\n" + raw)
+                self.assertIn("比较", sanitized)
+                self.assertNotIn("Marker", sanitized)
+        self.assertFalse(public_query("categorize data abc23", ["abc23 sample"]))
+
     def test_only_brief(self):
         text = sanitize("安排一次工作坊，联系人：小明，邮箱 j@a.com，材料：用户稿 xyz")
         self.assertIn("工作坊", text)

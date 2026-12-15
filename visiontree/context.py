@@ -13,12 +13,15 @@ BOUNDARY = re.compile(
     r"pasted\s+text|material|transcript|source\s+text|confidential|private)"
     r"(?:如下|在这里|为)?\s*[:：\n]", re.I)
 PRIVATE = re.compile(
+    r"-----BEGIN [A-Z ]*(?:PRIVATE KEY|CERTIFICATE)-----[\s\S]*|"
     r"```[\s\S]*?(?:```|$)|`[^`\n]+`|(?:https?://|www\.|file:|[a-z]:\\)\S+|"
     r"[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:[\w.-]+\.)+[a-z]{2,}(?:/\S*)?|"
     r"(?:手机号?|电话|联系人|姓名|学号|邮箱|客户名?|项目代号|身份证|口令|密码|密钥|"
     r"家庭住址|通讯地址|详细地址|地址(?=[:：])|我住在|工号|账号|银行卡号|订单号|"
-    r"secret|passw(?:or)?d|api[_ -]?key|token|bearer)\s*(?:是|为|[:=：])?\s*[^，。；\n,;]+|"
+    r"secret|passw(?:or)?d|api[_ -]?key|token|bearer|授权码|验证码|访问令牌|access[_ -]?key|"
+    r"client[_ -]?name|project[_ -]?codename|my name is)\s*(?:是|为|[:=：])?\s*[^，。；\n,;]+|"
     r"(?:sk|pk|ghp|github_pat|xoxb)[_-][\w.-]+|[a-z0-9=+/_-]{24,}|"
+    r"(?:\d{1,3}\.){3}\d{1,3}|(?:\b[A-F\d]{4}[:-]){3,}[A-F\d-]+|"
     r"\+?\d[\d \-()]{5,}\d|(?:我叫|我姓|我的名字是)\s*[a-z\u4e00-\u9fff]{2,12}|"
     r"「[^」]{20,}」|“[^”]{20,}”|\"[^\"\n]{20,}\"", re.I)
 SENSITIVE_QUERY = re.compile(
@@ -29,7 +32,9 @@ SENSITIVE_QUERY = re.compile(
 def sanitize(description):
     """Only short task descriptions can leave the machine. Material is never a permission."""
     text = unicodedata.normalize("NFKC", description)
-    text = re.sub(r"[\x00-\x09\x0b-\x1f\u200b-\u200f\u202a-\u202e\ufeff]", "", text)
+    text = re.split(r"(?m)^\s*(?:[>|{<]|\[.{0,40}\]\s*[:=]|#!|```|~~~|[^,\n]{1,25}(?:,[^,\n]{1,25}){2,}\s*$"
+                    r"(?=\n[^\n]*,[^\n]*,)|[^\n]*\t[^\n]*\t)", text, maxsplit=1)[0]
+    text = re.sub(r"[\x00-\x09\x0b-\x1f\u200b-\u200f\u202a-\u202e\ud800-\udfff\ufeff]", "", text)
     text = BOUNDARY.split(text, 1)[0]
     text = PRIVATE.sub(MASK, text)
     lines = [s.strip() for s in text.splitlines()
@@ -49,6 +54,9 @@ def public_query(value, messages):
     for msg in messages:
         low = msg.lower()
         if any(" ".join(words[i:i + 5]) in low for i in range(len(words) - 4)):
+            return ""
+        identifiers = re.findall(r"\b(?:[A-Za-z]+[0-9]{2,}[A-Za-z0-9]*|[A-Za-z]{2,}-[0-9]{2,})\b", msg)
+        if any(s.lower() in words for s in identifiers):
             return ""
     return value
 

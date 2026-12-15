@@ -14,6 +14,11 @@ from .search import search, shortlist
 
 ERRORS = {
     "no_model": "没有配置服务端模型，无法进行语义检索与提炼。",
+    "offline": "离线模式只查已审库，没有发起联网检索。",
+    "timeout": "服务响应超时，请稍后再试。",
+    "network": "连接服务失败，请检查网络后重试。",
+    "http_401": "模型服务未接受服务端凭据，请检查配置。",
+    "http_429": "服务暂时限流，请稍后再试。",
     "query_filtered": "检索词未通过隐私检查，没有对外搜索。",
     "bad_model_output": "模型未返回可用的结构化内容。",
     "no_primary": "没有一篇来源提供可核对的完整方法。",
@@ -43,7 +48,8 @@ def discover(payload, *, library=True, offline=False, model=None, emit=lambda ev
     model = model or Model(offline)
     start = time.monotonic()
     trace = {"started_at": stamp(), "mode": "offline" if offline else "live", "searches": [],
-             "leads": [], "issues": [], "library": {"enabled": library}, "stages": []}
+             "leads": [], "issues": [], "library": {"enabled": library}, "stages": [],
+             "network": "not_requested"}
     result = {"method": None, "agent": None, "sources": [], "evidence": [], "trace": trace}
     def update(stage, text, **fields):
         trace["stages"].append({"name": stage, "at": stamp()})
@@ -60,6 +66,8 @@ def discover(payload, *, library=True, offline=False, model=None, emit=lambda ev
 
     update("understand", "梳理你要完成的事和眼下的条件")
     try:
+        if offline:
+            raise Unavailable("offline")
         task = interpret(model, messages)
         trace["understanding"] = "semantic"
     except Unavailable as exc:
@@ -167,6 +175,8 @@ def discover(payload, *, library=True, offline=False, model=None, emit=lambda ev
         return finish("ready", "已审来源 · 本轮应用建议")
     if trace["issues"]:
         issue = trace["issues"][-1]
+        if issue["code"] in ("network", "timeout", "dns"):
+            return finish("network_error", issue["detail"])
         status = "evidence_gap" if issue["code"] in (
             "unsupported_step", "no_primary", "incomplete", "thin", "query_filtered") else "model_unavailable"
         return finish(status, issue["detail"])

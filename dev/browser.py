@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import re
 import sys
 import threading
 import time
@@ -103,8 +104,17 @@ if __name__ == "__main__":
     parser.add_argument("--mobile", action="store_true")
     parser.add_argument("--url")
     parser.add_argument("--audit", action="store_true", help="Inspect outbound queries for a public test")
+    parser.add_argument("--canary", action="store_true", help="Append harmless privacy markers and inspect real egress")
     parser.add_argument("--turns", help="JSON file containing an array of public user utterances")
     args = parser.parse_args()
+    if not re.fullmatch("[a-zA-Z0-9_-]+", args.name):
+        parser.error("输出目录请使用英文、数字、连字符或下划线。")
+    if args.url and not re.fullmatch(r"http://(?:127\.0\.0\.1|localhost):[0-9]{1,5}/?", args.url):
+        parser.error("只测试本机服务。")
+    if args.url and (args.audit or args.canary or args.no_library or args.offline):
+        parser.error("使用已有服务时，无法替它启停联网、切换空库或记录外发。")
+    if args.offline and args.canary:
+        parser.error("外发检查需要真实联网。")
     if args.turns:
         items = json.loads(Path(args.turns).read_text("utf-8-sig"))
     else:
@@ -113,9 +123,19 @@ if __name__ == "__main__":
     from contextlib import nullcontext
     from egress import observe
     records = []
-    with observe(records) if args.audit else nullcontext():
-        browser_run(items, args.name, library=not args.no_library, offline=args.offline,
-                    mobile=args.mobile, url=args.url)
+    markers = ()
+    if args.canary:
+        args.audit = True
+        markers = ("ContactMarker", "TestSecretMarker", "MaterialMarker")
+        items[-1] += "\n联系人：ContactMarker，密钥：TestSecretMarker。\n材料：MaterialMarker"
+    with observe(records, markers) if args.audit else nullcontext():
+        results = browser_run(items, args.name, library=not args.no_library, offline=args.offline,
+                              mobile=args.mobile, url=args.url)
+    if markers:
+        assert ["blocked"] not in records
+        assert results[-1]["trace"]["searches"] and any("model" in r for r in records)
+        assert all(m not in str(results) for m in markers)
+        print("Markers excluded · real requests inspected")
     if args.audit:
         (LOCAL / args.name / "outbound.json").write_text(
             json.dumps(records, ensure_ascii=False, indent=2), "utf-8")

@@ -27,7 +27,9 @@ def verify():
     for cmd in (
         (PY, "-m", "pip", "check"),
         ("node", "--check", "handoff/assist.js"),
+        ("node", "--check", "visiontree/ui/app.js"),
         (PY, "-m", "unittest", "discover", "-s", "tests", "-q"),
+        (PY, "dev/check_ui.py"),
         (PY, "dataset-tools/pack.py", "--check"),
         (PY, "sources/audit.py"),
     ):

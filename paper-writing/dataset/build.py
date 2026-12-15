@@ -116,7 +116,7 @@ def export_table(rows,cards):
     return groups
 
 def export_guide(cards,groups):
-    text=['# 论文写作方法集 · P-0.3',
+    text=['# 论文写作方法集 · P-0.4',
         '[把当前进度交给 AI](../../继续协作.html#P)　·　[协作适用性](../../docs/协作适用性.md)',
         '**[打开离线阅读页](论文写作方法集.html)**　·　[共同任务](任务-P.md)　·　[全部材料筛选表](材料筛选.csv)　·　[本轮规则与使用说明](使用说明.md)',
         '实验做完了，一周后就要交稿。几张图串不起来，先看 [P2](methods/P2.md)。同一个结果能有好几种解释，试试 [P7](methods/P7.md)。已经想清楚要讲什么，文档却还是空的，可以从 [P4](methods/P4.md) 开始。',

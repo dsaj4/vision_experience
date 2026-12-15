@@ -42,7 +42,7 @@ def plan(key, topic):
 
 
 def get(url, params):
-    req = Request(url + "?" + urlencode(params), headers={"User-Agent":"VisionTree-research/0.3"})
+    req = Request(url + "?" + urlencode(params), headers={"User-Agent":"VisionTree-research/0.4"})
     with urlopen(req, timeout=12) as response:
         return json.load(response)
 

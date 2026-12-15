@@ -12,6 +12,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from handoff.discover import plan
+from handoff.extract import parse_body
 SCENARIOS = [
     ("W", "网站开发", "website-development"),
     ("P", "论文写作", "paper-writing"),
@@ -19,12 +20,11 @@ SCENARIOS = [
 ]
 REVIEW = "docs/网站与汇报-人工复核.md"
 INDEX = "方法总索引.csv"
-ARCHIVE = "vision-experience-0.3.zip"
+ARCHIVE = "vision-experience-0.4.zip"
 DATA = "handoff/dataset.json"
 EXAMPLES = ("W2", "W10", "P2", "L2", "S2")
 RATINGS = "handoff/协作评审.csv"
 AXES = ["上下文利用", "AI可执行性", "人机分工", "成果可核验性", "实际推进价值"]
-COLLAB = {"这轮目标":"goal", "接手材料":"input", "AI 先做":"action", "你来定":"decision", "怎样验收":"check"}
 PAGE = "继续协作.html"
 
 def read(path):
@@ -55,13 +55,16 @@ def collect():
     paths = [REVIEW, "dataset-tools/README.md", "dataset-tools/网页检索.csv", "dataset-tools/检索记录.csv",
              "handoff/README.md", "handoff/read.py", "sources/README.md", "sources/原文索引.csv",
              "sources/download.py", "sources/requirements.txt", RATINGS, "handoff/assist.js",
-             "handoff/cases.json", "handoff/discover.py", "docs/协作适用性.md"]
+             "handoff/cases.json", "handoff/discover.py", "docs/协作适用性.md",
+             "handoff/extract.py", "docs/方法提炼指南.md", "docs/单篇提炼指令.md",
+             "sources/audit.py", "sources/人工定位.csv"]
     with (ROOT/"sources/原文索引.csv").open(encoding="utf-8-sig", newline="") as f:
         entries = list(csv.DictReader(f))
         sources = {row["方法"]: row for row in entries}
         assert len(entries) == len(sources)
     paths.extend("sources/"+s["公开副本"] for s in sources.values() if s["公开副本"])
-    guide = ["# VisionTree · 继续协作 0.3", "",
+    guide = ["# VisionTree 0.4 · 方法提炼与协作", "",
+             "整理经验时打开[方法提炼](方法提炼.html)，先看一张卡怎样从原文走到当前任务，再试着换一篇材料。另有[提炼指南](docs/方法提炼指南.md)和[可复制指令](docs/单篇提炼指令.md)。", "",
              "先打开[继续协作](继续协作.html)。选一个场景，贴上当前进度和允许分享的材料，把生成的指令复制回原来的 AI 对话。也可以从模拟案例开始。", "",
              "[协作评审标准](docs/协作适用性.md) · [逐卡评审](handoff/协作评审.csv) · [接入与检索](handoff/README.md)", "",
              "解压后打开下方对应的 HTML，或在相应目录中双击阅读页。每页都能离线比较和复制一张方法卡。想看出处，请打开[原文目录](sources/README.md)。", ""]
@@ -127,22 +130,17 @@ def parse_card(row):
     credit, title, url, venue, sid, date = match.groups()
     assert url == row["原文"] and sid == row["材料ID"]
     x = row["任务"]
-    assert re.findall(r"^## (.+)$", body, re.M) == ["结构", "做法", "用于任务 "+x, "接着当前对话做"]
-    _, structure, actions, application, collab = re.split(r"^## .+\n+", body, flags=re.M)
-    entries = re.findall(r"^\*\*(.+?)\*\*　(.+)$", collab, re.M)
-    if [k for k, _ in entries] != list(COLLAB) or not all(v.strip() for _, v in entries):
-        raise ValueError(f"协作段缺失或重复 {row['方法编号']}")
-    first, limits = application.strip().removeprefix("**先试试**").split("**注意**")
-    assert "**先试试**" in application and all(t.strip() for t in (structure, actions, first, limits))
+    try:
+        fields = parse_body(body, x)
+    except ValueError as exc:
+        raise ValueError(f"{row['方法编号']}　{exc}") from exc
     return {
         "id": row["方法编号"], "task_id": x,
         "scope": "full" if row["范围"] == "完整" else "supplement",
         "name": row["方法名称"], "use_when": row["适用情形"],
         "source": {"id": sid, "credit": credit + (" · "+venue if venue else ""),
                    "title": title, "url": url, "checked_on": date},
-        "structure_md": structure.strip(), "actions_md": actions.strip(),
-        "first_output": first.strip(), "limits": limits.strip(),
-        "collaboration": {COLLAB[k]: v.strip() for k, v in entries},
+        **fields,
     }, raw
 
 
@@ -150,7 +148,7 @@ def export_files(index):
     files = {}
     review = reviews()
     assert set(review) == {r["方法编号"] for r in index}
-    data = {"schema_version": "1.0", "dataset_version": "0.3", "tasks": {}, "methods": {},
+    data = {"schema_version": "1.0", "dataset_version": "0.4", "tasks": {}, "methods": {},
             "reviews": review}
     for row in index:
         task, context = parse_task(row)
@@ -161,6 +159,9 @@ def export_files(index):
         r = review[key]
         row.update({"这轮目标":method["collaboration"]["goal"], "来源类型":r["kind"],
                     **r["dimensions"], "协作分":r["total"], "协作评审理由":r["reason"]})
+        s = method["summary"]
+        row.update({"方法原理": s["principle"], "交回格式": "｜".join(s["columns"]),
+                    "材料不足": s["if_missing"]})
         if key in EXAMPLES:
             scope = "完整方法" if method["scope"] == "full" else "局部补充"
             note = f"这是一项{scope}。结构和做法来自一篇原文。任务用法和 AI 分工是团队拟的试用建议。"
@@ -173,13 +174,24 @@ def export_files(index):
     files[INDEX] = stream.getvalue().encode("utf-8-sig")
     files[DATA] = (json.dumps(data, ensure_ascii=False, indent=2)+"\n").encode()
     cases = json.loads(read(ROOT/"handoff/cases.json"))
+    assert len({c["expected"] for c in cases}) == len(cases)
     for case in cases:
+        assert all(case["variant"][k].strip() for k in ("label", "material", "example"))
+        assert case["variant"]["material"] != case["material"]
         assert data["methods"][case["expected"]]["task_id"] == case["task_id"]
     def script_json(obj):
         return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     fields = dict(DATA=script_json(data), CASES=script_json(cases), ENGINE=read(ROOT/"handoff/assist.js"))
     html = re.sub(r"@@([A-Z]+)@@", lambda m: fields[m[1]], read(ROOT/"dataset-tools/assist.html.in"))
     files[PAGE] = (html+"\n").encode()
+    reading = {}
+    for row in index:
+        key = row["方法编号"]
+        reading[key] = {**data["methods"][key], "path": row["方法文件"]}
+    extraction = dict(CARDS=script_json(reading), CASES=script_json(cases),
+                      PROMPT=script_json(read(ROOT/"docs/单篇提炼指令.md")))
+    html = re.sub(r"@@([A-Z]+)@@", lambda m: extraction[m[1]], read(ROOT/"dataset-tools/extract.html.in"))
+    files["方法提炼.html"] = (html+"\n").encode()
     return files
 
 
@@ -213,7 +225,7 @@ def pack(check=False):
         # Use a fixed timestamp and a stable path order for the offline bundle.
         with ZipFile(ROOT/ARCHIVE, "w") as z:
             for path, content in archive.items():
-                info = ZipInfo(path, date_time=(2026, 12, 13, 0, 0, 0))
+                info = ZipInfo(path, date_time=(2026, 12, 15, 0, 0, 0))
                 info.create_system = 3
                 info.external_attr = 0o100644 << 16
                 z.writestr(info, content, compress_type=ZIP_DEFLATED)

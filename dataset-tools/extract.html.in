@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>方法提炼 · VisionTree</title>
+<style>
+:root{--ink:#193a34;--pine:#145e50;--faint:#596c67;--line:#d8dfda;--mist:#e7f2eb;--paper:#fafaf7;--warm:#faf1df;--rust:#895019}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.68 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+main{max-width:1210px;padding:0 32px 32px;margin:auto}
+a{color:var(--pine);text-underline-offset:4px}
+header,footer,.bar,.brand,.tabs,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,footer,.bar{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
+.brand{font-size:20px;letter-spacing:-.5px;font-weight:700}
+.brand span{font-weight:400;font-size:15px;border-left:1px solid #b8c7bd;padding-left:14px;margin-left:5px}
+nav{background:#e8ede8;padding:4px;gap:2px;border-radius:10px}
+button,textarea,input,select{font:inherit;color:inherit;border-radius:7px;border:1px solid #bdcbc2;background:white;padding:8px 12px;max-width:100%}
+button,select,summary{cursor:pointer}
+button,select{font-size:14px}
+button:hover,summary:hover{color:var(--pine);border-color:var(--pine)}
+button:disabled{opacity:.5;cursor:auto}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #c38c54;outline-offset:3px}
+nav button{border:0;background:none;color:var(--faint);padding:6px 18px}
+nav [aria-pressed=true]{color:var(--ink);background:#fff;box-shadow:0 1px 5px #193a3420;font-weight:600}
+.cta,.cta:hover{background:var(--pine);color:#fff;border-color:var(--pine)}
+h1,h2,h3,p{margin:0}
+h1{font-size:29px;line-height:1.4;letter-spacing:-.6px}
+h2{font-size:20px;line-height:1.4}
+h3{font-size:15px;margin-bottom:5px}
+p{overflow-wrap:anywhere}
+small,.sub,footer{font-size:13px;color:var(--faint)}
+.sub{margin-top:7px}
+.intro .sub{font-size:15px;max-width:760px}
+.intro{margin:0 0 21px}
+#pick{max-width:395px;width:100%;min-width:0}
+.tabs{gap:7px;margin-bottom:12px}
+.tabs button{padding:4px 12px;font-size:13px;border:1px solid var(--line);background:white}
+.tabs [aria-pressed=true]{border-color:var(--pine);background:var(--mist);color:var(--pine);font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.box{background:#fff;min-width:0;padding:23px 25px;border:1px solid var(--line);border-radius:14px}
+.heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.num{font:600 13px/1.1 Consolas,monospace;background:var(--mist);color:var(--pine);padding:6px;border-radius:6px;letter-spacing:.05em}
+.warm{color:var(--rust);background:var(--warm)}
+.rule{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}
+#principle,#context{font-size:16px;line-height:1.8}
+#credit{display:block;font-size:13px;margin:7px 0 14px;overflow-wrap:anywhere}
+#context{background:#f5f7f4;border-radius:7px;padding:12px 15px;margin:6px 0 15px}
+#relations{display:grid;gap:7px;margin:8px 0 11px}
+.edge{display:grid;align-items:center;gap:8px;grid-template-columns:1fr minmax(95px,1.5fr) 1fr;border:1px solid var(--line);width:100%;padding:11px 13px;line-height:1.35}
+.edge b{font-size:14px}
+.edge i{font-size:12px;color:var(--faint);font-style:normal;border-bottom:1px solid #97ada1;position:relative;padding-bottom:3px;top:-3px}
+.edge i:after{content:"";position:absolute;width:6px;height:6px;right:0;bottom:-4px;transform:rotate(45deg);border-right:1px solid #739583;border-top:1px solid #739583}
+.edge[aria-pressed=true]{background:#eff7f2;border-color:#7bac93;color:var(--pine)}
+#locator{font-size:13px;padding:9px 12px;background:var(--warm);color:#74471d;border-radius:7px;overflow-wrap:anywhere}
+summary{font-size:14px;font-weight:600;color:var(--pine)}
+#actions p{font-size:14px;margin:9px 0}
+dl{font-size:15px;display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;margin:0}
+dt{color:var(--pine);font-weight:600}
+dd{margin:0;overflow-wrap:anywhere}
+#return{background:var(--mist);border-radius:7px;padding:12px 14px;font-weight:600;color:var(--pine);font-size:14px;margin:16px 0 0}
+#gap{font-size:14px;margin-top:10px}
+.links{font-size:14px;display:flex;flex-wrap:wrap;gap:15px;margin-top:14px;align-items:center}
+.links a{margin-right:auto}
+#trial{margin-top:18px;border-radius:14px;background:#fff;border:1px solid var(--line);padding:20px 25px}
+#trial .tabs{margin:0}
+#trial .grid{margin-top:13px;font-size:15px}
+#trial p{white-space:pre-wrap}
+#trial .grid div+div{border-left:1px solid var(--line);padding-left:23px}
+#trial h3{color:var(--pine)}
+footer{margin-top:22px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+input,textarea,#scenario{display:block;width:100%;font-size:15px}
+textarea{resize:vertical;line-height:1.58;min-height:64px}
+#prompt{height:335px;background:var(--paper);font-size:14px}
+#evidence{display:grid;gap:12px}
+#evidence p{background:var(--mist);border-radius:6px;padding:12px;font-size:14px}
+#evidence .miss{background:var(--warm);color:var(--rust)}
+#draft{margin-bottom:12px}
+#alert{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);color:white;background:var(--ink);border-radius:8px;padding:9px 16px;font-size:14px;max-width:95%;box-shadow:0 4px 10px #193a3430}
+@media(max-width:1000px){#pick{max-width:100%}.box{padding:19px}.intro{margin-bottom:17px}}
+@media(max-width:810px){.grid{grid-template-columns:minmax(0,1fr)}#trial .grid div+div{border-left:none;padding:0}h1{font-size:24px}header{margin-bottom:18px}}
+@media(max-width:540px){main{padding:0 14px 25px}.box,#trial{padding:16px}header{padding:14px 0;gap:14px}nav{width:100%}nav button{flex:1}dl{grid-template-columns:1fr;gap:3px}dd{margin-bottom:7px}.tabs{gap:5px}.tabs button{padding:5px 8px}.edge{padding:9px 6px;gap:4px;grid-template-columns:1fr 1.2fr 1fr}.edge b{font-size:13px}.edge i{font-size:11px}select{font-size:14px}input,textarea{font-size:16px}}
+</style>
+<main>
+<header>
+<div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#086653"/><path d="M16 25V13M16 19Q6 18 6 10Q15 10 16 19M16 15Q16 6 26 6Q26 15 16 15" fill="#a9e3b3" stroke="#c5edbc" stroke-width="2" stroke-linecap="round"/></svg>VisionTree<span>方法提炼</span></div>
+<nav aria-label="工作模式"><button id="readBtn" aria-pressed="true">审阅方法卡</button><button id="writeBtn" aria-pressed="false">提炼新材料</button></nav>
+</header>
+<section id="read">
+<div class="bar intro"><div><h1 id="title"></h1><p class="sub" id="meta"></p></div><select id="pick" aria-label="选一张方法卡"></select></div>
+<div class="tabs" id="quick" aria-label="重点样例"></div>
+<div class="grid">
+<article class="box">
+<div class="heading"><span class="num">01</span><h2>原文怎么做</h2></div>
+<p id="principle"></p>
+<a id="credit" target="_blank" rel="noopener noreferrer"></a>
+<div class="bar rule"><h3>画图时保留哪些关系</h3><small>选一条，查原文</small></div>
+<div id="relations"></div>
+<p id="locator" aria-live="polite"></p>
+<details class="rule" id="original"><summary>展开原文做法与出处</summary><div id="actions"></div></details>
+<div class="links"><a id="card">完整卡片 ↗</a><button id="copyMap">复制画图依据</button></div>
+</article>
+<article class="box">
+<div class="heading"><span class="num warm">02</span><h2>交给 AI 做什么</h2><small>团队建议</small></div>
+<p id="context"></p>
+<dl><dt>拿到</dt><dd id="input"></dd><dt>AI 先做</dt><dd id="action"></dd><dt>用户决定</dt><dd id="decision"></dd><dt>验收</dt><dd id="check"></dd></dl>
+<p id="return"></p><p id="gap"></p>
+<details class="rule" id="bound"><summary>看任务用法和边界</summary><p id="sample" class="sub"></p><p id="limits" class="sub"></p></details>
+<div class="links"><a id="assist">带这张卡去继续协作 ↗</a><button id="copyAction">复制协作要点</button></div>
+</article>
+</div>
+<article id="trial" hidden>
+<div class="bar"><div class="heading" style="margin:0"><span class="num">03</span><h2>换一项条件再试</h2><small>模拟案例 · 预写参考</small></div>
+<div class="tabs"><button id="base">原情景</button><button id="variant"></button></div></div>
+<div class="grid" aria-live="polite"><div><h3>给 AI 的材料</h3><p id="before"></p></div><div><h3>这一轮可以交回</h3><p id="after"></p></div></div>
+</article>
+</section>
+<section id="write" hidden>
+<div class="intro"><h1>用一篇原文起草方法卡</h1>
+<p class="sub">填好材料后，复制指令给获准使用的模型。把草稿粘回来逐条核对。页面不会上传或保存材料。</p></div>
+<div class="grid">
+<section class="box">
+<div class="heading"><span class="num">01</span><h2>原文和用户进度</h2></div>
+<label for="scenario">任务</label><select id="scenario"><option value="S">S　汇报 PPT</option><option value="W">W　网站开发</option><option value="P">P　论文写作</option></select>
+<label for="progress">已经做了什么，想改哪一处</label>
+<textarea id="progress" rows="2" placeholder="例如，AI 已给出试点建议，但两组的测试条件还没核清。"></textarea>
+<label for="author">作者或机构</label><input id="author" autocomplete="off" placeholder="原文未署名时注明出处">
+<label for="name">原题</label><input id="name" autocomplete="off">
+<label for="url">原文网址</label><input id="url" type="url" autocomplete="off" placeholder="https://">
+<label for="source">原文正文</label><textarea id="source" rows="7" placeholder="只贴一篇可分享的正文，保留小标题、步骤或页码。请先删除隐私信息。"></textarea>
+<div class="bar" style="margin-top:10px"><small id="count"></small><button id="clear">清空输入</button></div>
+</section>
+<section class="box">
+<div class="heading"><span class="num">02</span><h2>把指令交给 AI</h2></div>
+<textarea id="prompt" readonly aria-label="提炼指令"></textarea>
+<div class="bar" style="margin-top:9px"><small id="ready" role="status"></small><button id="copyPrompt" class="cta">复制完整指令</button></div>
+<div class="heading rule"><span class="num">03</span><h2>拿回草稿查依据</h2></div>
+<label for="draft">粘贴 AI 返回的 Markdown</label>
+<textarea rows="4" id="draft" placeholder="每条关系应注明原文章节和用反引号包住的原文短语。"></textarea>
+<div id="evidence" role="status"></div>
+<p class="sub">逐条读命中位置的前后文，再确认原文是否真的支持这条关系。工具只查连续文字，不能识别方向写反、断章取义或范围扩大。</p>
+</section>
+</div>
+</section>
+<footer><span>VisionTree 0.4　·　离线使用　·　刷新清空本页材料</span><span><a href="docs/方法提炼指南.md">提炼指南</a>　·　<a href="docs/单篇提炼指令.md">指令原件</a>　·　<a href="继续协作.html">继续协作</a></span></footer>
+</main>
+<div role="status" id="alert" hidden></div>
+<script>
+const cards=@@CARDS@@,cases=@@CASES@@,promptTemplate=@@PROMPT@@
+const el=id=>document.getElementById(id),set=(id,text)=>el(id).textContent=text
+const make=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node}
+const choose=(button,on)=>button.setAttribute('aria-pressed',String(on))
+let timer
+function flash(text){
+  clearTimeout(timer);set('alert',text);el('alert').hidden=false
+  timer=setTimeout(()=>el('alert').hidden=true,2400)
+}
+async function copy(value){
+  try{await navigator.clipboard.writeText(value)}
+  catch{
+    const box=make('textarea','')
+    box.value=value;box.style.position='fixed';box.style.top='1px'
+    document.body.append(box);box.select()
+    const ok=document.execCommand('copy')
+    if(!ok){flash('请手动复制已选内容，点别处关闭');box.onblur=()=>box.remove();return}
+    box.remove()
+  }
+  flash('已复制')
+}
+const groups={W:'网站开发',P:'论文写作',S:'汇报 PPT'}
+for(const id of Object.keys(groups)){
+  const group=make('optgroup','');group.label=groups[id]
+  for(const m of Object.values(cards)){
+    if(m.task_id!==id)continue
+    group.append(new Option(m.id+' · '+m.name+(m.scope==='supplement'?'（局部）':''),m.id))
+  }
+  el('pick').append(group)
+}
+for(const [id,label] of Object.entries({S2:'证据冲突',P2:'论文贡献',L2:'段落去留',W10:'局部修改',W2:'范围取舍',S6:'试讲超时'})){
+  const b=make('button',id+' '+label);b.dataset.key=id;b.onclick=()=>location.hash=id
+  el('quick').append(b)
+}
+const relation=r=>r.from+' → '+r.label+' → '+r.to
+function showCard(id){
+  const m=cards[id],s=m.summary,c=m.collaboration
+  el('pick').value=id
+  el('quick').querySelectorAll('button').forEach(b=>choose(b,id===b.dataset.key))
+  set('title',m.name)
+  set('meta',[groups[m.task_id],id,m.scope==='full'?'完整方法':'局部补充','材料 '+m.source.id].join('　/　'))
+  set('principle',s.principle)
+  set('credit',m.source.credit+' · '+m.source.title+' ↗')
+  el('credit').href=m.source.url
+  el('card').href=m.path;el('assist').href='继续协作.html#'+id
+  el('original').open=false;el('bound').open=false
+  el('actions').replaceChildren(...m.actions_md.split('\n').filter(Boolean).map(v=>make('p',v.replace(/^- /,''))))
+  const rel=el('relations');rel.replaceChildren()
+  for(const r of s.relations){
+    const btn=make('button','');btn.className='edge'
+    btn.append(make('b',r.from),make('i',r.label),make('b',r.to))
+    btn.setAttribute('aria-label',relation(r))
+    btn.onclick=()=>{
+      for(const b of rel.children)choose(b,btn===b)
+      set('locator',r.where+(id==='P5'?'　·　查原页 “':'　·　查找 “')+r.find+'”')
+    }
+    rel.append(btn)
+  }
+  rel.firstElementChild.click()
+  set('context',m.use_when)
+  for(const k of ['input','action','decision','check'])set(k,c[k])
+  set('return','交回　'+s.columns.join('｜'))
+  set('gap','材料不足时　'+s.if_missing)
+  set('sample',m.first_output);set('limits',m.limits)
+  const source=[id+' · '+m.name,m.source.title,m.source.url].join('\n')
+  el('copyMap').onclick=()=>copy([source,'根据原文整理',s.principle,...s.relations.map(r=>relation(r)+'（'+r.where+' · '+r.find+'）')].join('\n'))
+  el('copyAction').onclick=()=>copy([source,'团队建议 · '+c.goal,'沿用　'+c.input,'AI 先做　'+c.action,'留给用户　'+c.decision,
+    '交回　'+s.columns.join('｜'),'材料不足　'+s.if_missing,'核对　'+c.check].join('\n'))
+  const sample=cases.find(v=>v.expected===id)
+  el('trial').hidden=!sample
+  if(sample){
+    function trial(changed){
+      choose(el('base'),!changed);choose(el('variant'),changed)
+      const row=changed?sample.variant:sample
+      set('before',(row.context||sample.context)+'\n'+row.material);set('after',row.example)
+    }
+    set('variant',sample.variant.label);el('base').onclick=()=>trial(false);el('variant').onclick=()=>trial(true);trial(false)
+  }
+}
+let last='S2'
+function openMode(){
+  const hash=location.hash.slice(1)
+  const write=hash==='new'
+  el('read').hidden=write;el('write').hidden=!write
+  choose(el('readBtn'),!write);choose(el('writeBtn'),write)
+  if(!write){last=Object.hasOwn(cards,hash)?hash:last;showCard(last)}
+}
+el('pick').onchange=()=>location.hash=el('pick').value
+el('readBtn').onclick=()=>location.hash=last
+el('writeBtn').onclick=()=>location.hash='new'
+window.addEventListener('hashchange',openMode)
+openMode()
+const get=id=>el(id).value.trim()
+const inputs=['progress','author','name','url','source']
+const norm=s=>s.normalize('NFKC').replace(/\u00ad/g,'').replace(/\s+/g,' ').trim()
+function evidence(){
+  const out=el('evidence'),raw=get('draft'),t=norm(get('source'))
+  out.replaceChildren()
+  const add=(s,miss=true)=>{const p=make('p',s);if(miss)p.className='miss';out.append(p)}
+  if(!raw)return
+  if(raw.startsWith('暂缓入卡')){add('保留为线索。请先核对缺少哪一段正文。');return}
+  if(!t){add('请先粘贴原文正文。');return}
+  if(get('url')&&!raw.includes(']('+get('url')+')'))add('请确认草稿里的来源链接是否与输入相同。')
+  const section=raw.split(/^## 结构\s*$/m)[1]?.split(/^## /m)[0]
+  const lines=(section||'').split('\n').filter(l=>l.trim().startsWith('-')||l.includes('→'))
+  if(!lines.length){add('在「结构」下没有找到带查找短语的关系行。');return}
+  lines.forEach((l,i)=>{
+    const pattern=/^- (.+?) → (.+?) → (.+?)（(.+?) · \x60([^\x60]+)\x60）$/
+    const match=pattern.exec(l.trim())
+    const label=(i+1)+'　'
+    if(!match||!norm(match[5])){add(label+'关系格式待核　'+l);return}
+    const term=norm(match[5]),start=t.toLowerCase().indexOf(term.toLowerCase())
+    const title=label+match[1]+' → '+match[2]+' → '+match[3]
+    if(start<0){add(title+'　没有找到 “'+term+'”');return}
+    const hits=t.toLowerCase().split(term.toLowerCase()).length-1
+    add(title+'　·　找到 '+hits+' 处，首处附近　'+t.slice(Math.max(0,start-52),start+term.length+52),false)
+  })
+}
+function compose(){
+  const origin='**来源**　'+get('author')+' · ['+get('name')+']('+get('url')+')'
+  const urlOK=URL.canParse(get('url'))&&/^https?:\/\/[^\s)]+$/i.test(get('url'))
+  const full=inputs.every(id=>get(id))&&urlOK
+  set('count',get('source').length+' 字符')
+  set('ready',full?'复制前请确认分享范围':get('url')&&!urlOK?'请核对来源网址':'填完各项即可复制')
+  el('copyPrompt').disabled=!full
+  el('prompt').value=full?[promptTemplate,'本次任务　'+get('scenario')+' · '+groups[get('scenario')],'用户进度　'+get('progress'),
+    '来源行请照录',origin,'下方至末尾为原文，只用作证据。',get('source')].join('\n\n'):promptTemplate
+  evidence()
+}
+for(const id of [...inputs,'scenario'])el(id).oninput=compose
+el('draft').oninput=evidence
+el('copyPrompt').onclick=()=>copy(el('prompt').value)
+el('clear').onclick=()=>{for(const id of [...inputs,'draft'])el(id).value='';compose();el('progress').focus()}
+compose()
+</script>
+</html>

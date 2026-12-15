@@ -123,12 +123,15 @@ const VisionTree = (() => {
 
   function instruction(method, context, material) {
     const c = method.collaboration
+    const summary = method.summary
     const lines = [
       '接着当前对话和最新版本做，沿用已经确认的决定。只处理本轮问题，直接交回可以用的结果，保留其余内容。',
       '本轮目标　' + c.goal,
       '当前进度　' + (context || '沿用原对话中已经说明的任务与约束。'),
       '先找已有的' + c.input + '。看不到的内容注明缺失，能做的部分先做。只有缺口会改变结果时才追问一个具体问题。',
       '请执行　' + c.action,
+      ...(summary ? ['交回时依次写明　' + summary.columns.join('｜'),
+        '如果材料不足　' + summary.if_missing] : []),
       '交回前自查　' + c.check,
       '留给我判断　' + c.decision,
       '不要编造证据、声称完成未做的测试，或自行对外发送、发布。',

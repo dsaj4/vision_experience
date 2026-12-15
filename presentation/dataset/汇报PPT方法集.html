@@ -58,7 +58,7 @@ select option:disabled{color:#70867f}
 </style>
 </head>
 <body><main id="main">
-<header class="tb"><div><div class="sup">任务 S　 /　汇报 PPT　 ·　 S-0.3</div><h1>用八分钟讲清两套原型先试哪套</h1></div><div class="small">11 套完整方法　·　3 项局部补充　·　每份只用一个来源</div></header>
+<header class="tb"><div><div class="sup">任务 S　 /　汇报 PPT　 ·　 S-0.4</div><h1>用八分钟讲清两套原型先试哪套</h1></div><div class="small">11 套完整方法　·　3 项局部补充　·　每份只用一个来源</div></header>
 <details><summary>两套原型的测试与访谈已备，八分钟内请团队决定试点　 <small>看任务和选法</small></summary><blockquote>
 <p>两套原型都做了测试，访谈记录也在。我只有八分钟给产品和研发汇报，想请他们听完就能决定先试哪套。</p>
 </blockquote>
@@ -85,7 +85,11 @@ select option:disabled{color:#70867f}
 <dialog id="raw"><div class="tb"><b>任务与当前方法</b><button id="done">关闭</button></div><textarea aria-label="Markdown 文本" readonly id="out"></textarea></dialog>
 <div id="notice" role="status" hidden></div>
 <template id="card-S1"><div class="meta"><span>S1　·　完整方法　·　构思、做页与试讲</span><span>主分 9 / 10</span></div><h2 class="name">请 AI 帮你找出汇报里没讲清楚的地方</h2><p class="lead">表格和访谈摘录堆了一屏。我想找 AI 理一理，又怕它没看懂材料就替我选了方案。</p><h2>结构</h2>
-<p><strong>构思、做页与试讲。</strong> 这套提问分三次用。还没做 PPT 时，先聊听众和目的。有了图表，就请 AI 指出哪儿难读。试讲后再拿讲稿查漏。每次都给它看手上的材料，改不改由你决定。</p>
+<p><strong>构思、做页与试讲。</strong> 每次让 AI 读一份手头已有的材料。构思时请它找听众还会问什么，有页面后看哪里难读，试讲后再拿实际讲稿查漏。改稿前先判断哪条意见会影响听众的决定。</p>
+<ul>
+<li>听众处境 → 帮助判断 → 核心信息（Use AI to plan · Big Idea · <code>priorities and concerns</code>）</li>
+<li>行动请求 → 检查是否清楚，并写入 → 核心信息（Use AI to plan · Context · <code>action I’m asking for</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>写下谁会来、各自关心什么、听完要做什么。请 AI 找出你可能漏掉的顾虑，看看请求说得够不够具体。（Use AI to plan，Context、Big Idea）</li>
@@ -101,7 +105,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　现有讲稿、听众角色和这次想推动的决定</p>
 <p><strong>AI 先做</strong>　分别从两类关键听众的角度读当前稿，每类只挑一个答不上的问题。用已有材料改写开场和最后的决策请求，标出中间少了哪一页依据。</p>
 <p><strong>你来定</strong>　听众有权决定什么，这次最需要谁给出答复。</p>
-<p><strong>怎样验收</strong>　交回开场、结尾和两个未答问题。未知的听众偏好标为假设，成本和工期不代填。</p>
+<p><strong>怎样验收</strong>　两类听众各有一个有待回答的问题。开场和收尾指向同一项决定，成本和工期不代填。</p>
+<p><strong>交回格式</strong>　听众角色｜未答问题｜开场改稿｜缺少的依据｜结尾请求</p>
+<p><strong>材料不足</strong>　不清楚听众在意什么时，把推测写成待确认的问题。先改不依赖这些推测的句子。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 1</small><p>提示模板覆盖开题、图表、讲述与反馈，要求提供上下文。没有同一项目的完整成稿。</p></details><div class="src"><p><strong>来源</strong>　storytelling with data · 工作坊提示库 · <a rel="noopener noreferrer" target="_blank" href="https://www.storytellingwithdata.com/enhancewithaiprompts">Enhance with AI: prompt library</a>　·　材料 <code>ED6F02E1</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-S1"># S · 用八分钟讲清两套原型先试哪套
 
@@ -125,7 +131,10 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**构思、做页与试讲。** 这套提问分三次用。还没做 PPT 时，先聊听众和目的。有了图表，就请 AI 指出哪儿难读。试讲后再拿讲稿查漏。每次都给它看手上的材料，改不改由你决定。
+**构思、做页与试讲。** 每次让 AI 读一份手头已有的材料。构思时请它找听众还会问什么，有页面后看哪里难读，试讲后再拿实际讲稿查漏。改稿前先判断哪条意见会影响听众的决定。
+
+- 听众处境 → 帮助判断 → 核心信息（Use AI to plan · Big Idea · `priorities and concerns`）
+- 行动请求 → 检查是否清楚，并写入 → 核心信息（Use AI to plan · Context · `action I’m asking for`）
 
 ## 做法
 
@@ -150,13 +159,22 @@ select option:disabled{color:#70867f}
 
 **你来定**　听众有权决定什么，这次最需要谁给出答复。
 
-**怎样验收**　交回开场、结尾和两个未答问题。未知的听众偏好标为假设，成本和工期不代填。</textarea><template id="card-S2"><div class="meta"><span>S2　·　完整方法　·　主张与证据一一对应</span><span>主分 7 / 10</span></div><h2 class="name">先把每页的判断写成一句话，再给它找证据</h2><p class="lead">我把页标题连起来读了一遍，只看到“测试结果”和“用户反馈”。看完这两页，大家凭什么决定先试哪套？</p><h2>结构</h2>
-<p><strong>主张与证据一一对应。</strong> 先把想讲的判断写成一串完整的句子。只读这些句子，听众就该能跟上你的思路。每句做一页的标题，页上放能支持它的图，讲的时候指出证据在哪里。</p>
+**怎样验收**　两类听众各有一个有待回答的问题。开场和收尾指向同一项决定，成本和工期不代填。
+
+**交回格式**　听众角色｜未答问题｜开场改稿｜缺少的依据｜结尾请求
+
+**材料不足**　不清楚听众在意什么时，把推测写成待确认的问题。先改不依赖这些推测的句子。</textarea><template id="card-S2"><div class="meta"><span>S2　·　完整方法　·　主张与视觉证据</span><span>主分 7 / 10</span></div><h2 class="name">先把每页的判断写成一句话，再给它找证据</h2><p class="lead">我把页标题连起来读了一遍，只看到“测试结果”和“用户反馈”。看完这两页，大家凭什么决定先试哪套？</p><h2>结构</h2>
+<p><strong>主张与视觉证据。</strong> 把希望听众记住的判断写成完整句子，连起来读一遍。再指着图讲清楚，哪处证据支撑了页标题。次要的细节放进讲者备注。</p>
+<ul>
+<li>主要判断 → 写成 → 句子式标题（Step 3 · <code>sentence headline</code>）</li>
+<li>视觉证据 → 支撑 → 句子式标题（Step 3 · <code>headlines with visual evidence</code>）</li>
+<li>口头说明 → 解释 → 视觉证据（Step 4 · <code>explain the visual evidence</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>看一眼原来的标题。它只告诉大家要聊什么，还是已经说出了你希望大家理解的那件事？把后者写成完整的一句。（Step 1–2）</li>
 <li>先别打开幻灯片模板。把主要判断写在一起，从头读到尾。有两句接不上时，先调顺序，看看中间还缺什么。（Step 3）</li>
-<li>把每句话放到对应页的标题位置。挑一张能看出依据的图、表或示意图，次要细节放进讲者备注。（Step 3）</li>
+<li>把主要判断写成页标题，用图表或示意图给出看得见的依据。次要细节放进讲者备注。（Step 3）</li>
 <li>试着看图讲一遍，用自己的话指出听众该看哪里、它怎么支持标题。教程最后还安排了自测。（Step 4–5）</li>
 </ul>
 <h2>用于任务 S　<small>结合本次任务</small></h2>
@@ -165,9 +183,11 @@ select option:disabled{color:#70867f}
 <h2>接着当前对话做</h2>
 <p><strong>这轮目标</strong>　核对每页标题有没有证据</p>
 <p><strong>接手材料</strong>　现有页标题、测试记录、图表或脱敏访谈</p>
-<p><strong>AI 先做</strong>　逐句把标题对回证据。将任务完成表现和口头偏好分开写，检查测试任务、分母和样本条件。只重写超出材料的标题，给每页指定能支撑它的图表位置。</p>
+<p><strong>AI 先做</strong>　逐句把标题对回证据。将任务完成表现和口头偏好分开写，检查测试任务、分母和样本条件。只重写超出材料的标题，指出支持标题的图表或记录位置。证据不够的词先圈出来。</p>
 <p><strong>你来定</strong>　什么指标决定试点，是否还要补测才能比较。</p>
-<p><strong>怎样验收</strong>　交回原页号、改后标题、证据位置和未核项。条件不明就分别报告观察，不能据此选出胜者。保留有依据的页面。</p>
+<p><strong>怎样验收</strong>　读者能从指定位置看出标题中的判断。完成表现与口头偏好分开，有依据的页面原样保留。</p>
+<p><strong>交回格式</strong>　原页号与原句｜证据位置｜可直接替换的标题｜未核项</p>
+<p><strong>材料不足</strong>　缺图或两组条件不明时，只写各自能核实的观察。保留待核的判断，先问最影响比较的条件，不选胜者。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 1　可对照示例 0</small><p>完整覆盖串讲、配图和练习，有自测要求。仅按教程页文字，外链视频和模板示例未计入。</p></details><div class="src"><p><strong>来源</strong>　Craft of Scientific Communication · Michael Alley 主编 · <a rel="noopener noreferrer" target="_blank" href="https://www.craftscicom.org/ae_tutorial.html">Tutorial: Creating an Assertion-Evidence Presentation</a>　·　材料 <code>BFDE2D8E</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-S2"># S · 用八分钟讲清两套原型先试哪套
 
@@ -191,13 +211,17 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**主张与证据一一对应。** 先把想讲的判断写成一串完整的句子。只读这些句子，听众就该能跟上你的思路。每句做一页的标题，页上放能支持它的图，讲的时候指出证据在哪里。
+**主张与视觉证据。** 把希望听众记住的判断写成完整句子，连起来读一遍。再指着图讲清楚，哪处证据支撑了页标题。次要的细节放进讲者备注。
+
+- 主要判断 → 写成 → 句子式标题（Step 3 · `sentence headline`）
+- 视觉证据 → 支撑 → 句子式标题（Step 3 · `headlines with visual evidence`）
+- 口头说明 → 解释 → 视觉证据（Step 4 · `explain the visual evidence`）
 
 ## 做法
 
 - 看一眼原来的标题。它只告诉大家要聊什么，还是已经说出了你希望大家理解的那件事？把后者写成完整的一句。（Step 1–2）
 - 先别打开幻灯片模板。把主要判断写在一起，从头读到尾。有两句接不上时，先调顺序，看看中间还缺什么。（Step 3）
-- 把每句话放到对应页的标题位置。挑一张能看出依据的图、表或示意图，次要细节放进讲者备注。（Step 3）
+- 把主要判断写成页标题，用图表或示意图给出看得见的依据。次要细节放进讲者备注。（Step 3）
 - 试着看图讲一遍，用自己的话指出听众该看哪里、它怎么支持标题。教程最后还安排了自测。（Step 4–5）
 
 ## 用于任务 S
@@ -212,12 +236,21 @@ select option:disabled{color:#70867f}
 
 **接手材料**　现有页标题、测试记录、图表或脱敏访谈
 
-**AI 先做**　逐句把标题对回证据。将任务完成表现和口头偏好分开写，检查测试任务、分母和样本条件。只重写超出材料的标题，给每页指定能支撑它的图表位置。
+**AI 先做**　逐句把标题对回证据。将任务完成表现和口头偏好分开写，检查测试任务、分母和样本条件。只重写超出材料的标题，指出支持标题的图表或记录位置。证据不够的词先圈出来。
 
 **你来定**　什么指标决定试点，是否还要补测才能比较。
 
-**怎样验收**　交回原页号、改后标题、证据位置和未核项。条件不明就分别报告观察，不能据此选出胜者。保留有依据的页面。</textarea><template id="card-S6"><div class="meta"><span>S6　·　完整方法　·　限时试讲与听众复述</span><span>主分 10 / 10</span></div><h2 class="name">八分钟讲完，还要给决定留出时间</h2><p class="lead">试讲时前面都很顺，每次讲到“所以我们建议……”就超时了。</p><h2>结构</h2>
-<p><strong>限时试讲与听众复述。</strong> 先写一句能回答决策问题的话，剩下的时间才分给证据和解释。作者用十分钟示范，最后请同事复述两件事，听到了什么答案、接下来要做什么。</p>
+**怎样验收**　读者能从指定位置看出标题中的判断。完成表现与口头偏好分开，有依据的页面原样保留。
+
+**交回格式**　原页号与原句｜证据位置｜可直接替换的标题｜未核项
+
+**材料不足**　缺图或两组条件不明时，只写各自能核实的观察。保留待核的判断，先问最影响比较的条件，不选胜者。</textarea><template id="card-S6"><div class="meta"><span>S6　·　完整方法　·　限时试讲与听众复述</span><span>主分 10 / 10</span></div><h2 class="name">八分钟讲完，还要给决定留出时间</h2><p class="lead">试讲时前面都很顺，每次讲到“所以我们建议……”就超时了。</p><h2>结构</h2>
+<p><strong>限时试讲与听众复述。</strong> 十分钟汇报里，开头先说答案，结尾再说请谁决定什么。试讲后请同事复述这两件事。即使讲得准时，只要有一件没听明白，首尾就得重写。</p>
+<ul>
+<li>答案 → 在两处点明 → 开场与收尾（第 3 节 · <code>answer is said twice</code>）</li>
+<li>开场与收尾 → 试讲后请 → 同事复述（第 5 节 · <code>once for a colleague</code>）</li>
+<li>同事复述 → 漏掉答案或请求就改 → 开场与收尾（第 5 节 · <code>rewrite the first and last</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>写下学到了什么、建议怎么做、谁需要在哪天做决定。原例只挑三项最影响决定的发现，每项配一份已经核过的证据。（第 1–2 节）</li>
@@ -233,7 +266,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　现有讲稿或逐页计时、主讲时限、问答安排和已确认的建议</p>
 <p><strong>AI 先做</strong>　先为决定和关键风险留时间，若问答计入限时就先扣除。对照现稿压缩重复背景，给出带秒数的页序、可移入附录的内容和替换收尾句。沿用已核实的结论。</p>
 <p><strong>你来定</strong>　哪项风险必须当场说，问答是否占用主讲时间。</p>
-<p><strong>怎样验收</strong>　交回原时长与建议时长，列出总和与余量，估时标明估计。计时不能超预算，试讲后让听众复述建议和请求。</p>
+<p><strong>怎样验收</strong>　把各段秒数相加复核总时长。下一轮试讲时请听众复述建议和请求，漏掉哪项就改首尾。</p>
+<p><strong>交回格式</strong>　原页号与用时｜建议秒数｜去留理由｜总时长与余量｜收尾句</p>
+<p><strong>材料不足</strong>　没有实测时长就写明是估算。问答是否计入限时不清楚时，列出两种预算，等确认后再定删页。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 2</small><p>原文有十分钟分配、示例和明确的返工条件。发现页引用 GOV.UK，与 S5 有依赖。</p></details><div class="src"><p><strong>来源</strong>　Marcus Andrey · UX Research · <a rel="noopener noreferrer" target="_blank" href="https://marcusandrey.com/study/research/present-findings-in-ten-minutes.html">Present findings in ten minutes</a>　·　材料 <code>33D76F66</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-S6"># S · 用八分钟讲清两套原型先试哪套
 
@@ -257,7 +292,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**限时试讲与听众复述。** 先写一句能回答决策问题的话，剩下的时间才分给证据和解释。作者用十分钟示范，最后请同事复述两件事，听到了什么答案、接下来要做什么。
+**限时试讲与听众复述。** 十分钟汇报里，开头先说答案，结尾再说请谁决定什么。试讲后请同事复述这两件事。即使讲得准时，只要有一件没听明白，首尾就得重写。
+
+- 答案 → 在两处点明 → 开场与收尾（第 3 节 · `answer is said twice`）
+- 开场与收尾 → 试讲后请 → 同事复述（第 5 节 · `once for a colleague`）
+- 同事复述 → 漏掉答案或请求就改 → 开场与收尾（第 5 节 · `rewrite the first and last`）
 
 ## 做法
 
@@ -282,8 +321,17 @@ select option:disabled{color:#70867f}
 
 **你来定**　哪项风险必须当场说，问答是否占用主讲时间。
 
-**怎样验收**　交回原时长与建议时长，列出总和与余量，估时标明估计。计时不能超预算，试讲后让听众复述建议和请求。</textarea><template id="card-S4"><div class="meta"><span>S4　·　完整方法　·　发现、证据、影响和行动</span><span>主分 9 / 10</span></div><h2 class="name">把最影响决定的发现放在开头</h2><p class="lead">上次讲完，大家都说“挺有意思”。散会时，还是没人知道我在等他们拍板什么。</p><h2>结构</h2>
-<p><strong>发现、证据、影响和行动。</strong> 先挑出最值得现在处理的一件事。说你发现了什么，拿出证据，解释它会影响谁，再把希望对方做的事说具体。有几项发现时，影响最大的排在前面。</p>
+**怎样验收**　把各段秒数相加复核总时长。下一轮试讲时请听众复述建议和请求，漏掉哪项就改首尾。
+
+**交回格式**　原页号与用时｜建议秒数｜去留理由｜总时长与余量｜收尾句
+
+**材料不足**　没有实测时长就写明是估算。问答是否计入限时不清楚时，列出两种预算，等确认后再定删页。</textarea><template id="card-S4"><div class="meta"><span>S4　·　完整方法　·　发现、证据、影响和行动</span><span>主分 9 / 10</span></div><h2 class="name">把最影响决定的发现放在开头</h2><p class="lead">上次讲完，大家都说“挺有意思”。散会时，还是没人知道我在等他们拍板什么。</p><h2>结构</h2>
+<p><strong>发现、证据、影响和行动。</strong> 给要拍板的人听，开头就说哪项发现会改变他的决定。只挑足以说明这件事的证据，把影响落到他在看的指标上，再提出具体行动。</p>
+<ul>
+<li>观察证据 → 支撑 → 首要发现（A simple structure · <code>supports this conclusion</code>）</li>
+<li>首要发现 → 联系已有指标解释 → 业务影响（A simple structure · <code>Business implications</code>）</li>
+<li>业务影响 → 说明为何建议 → 下一步行动（A simple structure · <code>Recommended next steps</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>开场用一两句话交代最重要的发现和它的影响。让听众先知道这件事和自己的决定有什么关系，再讲研究经过。（Start with the so-what）</li>
@@ -299,7 +347,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　原开场、关键发现及可回查的依据</p>
 <p><strong>AI 先做</strong>　从现有发现里找出最可能改变本次选择的一项，把开场改成四句。依次写发现、证据、影响和具体请求，再指出哪些背景可以后移。</p>
 <p><strong>你来定</strong>　谁应该作决定，哪个风险会改变当前选择。</p>
-<p><strong>怎样验收</strong>　交回原开场与四句替换稿。证据能定位，推测的影响需标明，不能把未知代价写成确定损失。</p>
+<p><strong>怎样验收</strong>　四句话能替换原开场。证据能定位，听众知道要决定什么。</p>
+<p><strong>交回格式</strong>　原开场｜关键发现｜支持证据｜可能影响｜具体请求</p>
+<p><strong>材料不足</strong>　说不清对业务的影响时，把它写成待验证的假设，保留已观察到的事实。不要补造损失金额。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 1　可对照示例 2</small><p>有具体发现、示例数字和行动措辞对照，要求准备追问。对如何返工着墨较少。</p></details><div class="src"><p><strong>来源</strong>　Dovetail Editorial Team · <a rel="noopener noreferrer" target="_blank" href="https://dovetail.com/research/presenting-user-research-insights-to-c-suite-executives/">How to present user research insights to C-suite executives</a>　·　材料 <code>1E09E80B</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-S4"># S · 用八分钟讲清两套原型先试哪套
 
@@ -323,7 +373,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**发现、证据、影响和行动。** 先挑出最值得现在处理的一件事。说你发现了什么，拿出证据，解释它会影响谁，再把希望对方做的事说具体。有几项发现时，影响最大的排在前面。
+**发现、证据、影响和行动。** 给要拍板的人听，开头就说哪项发现会改变他的决定。只挑足以说明这件事的证据，把影响落到他在看的指标上，再提出具体行动。
+
+- 观察证据 → 支撑 → 首要发现（A simple structure · `supports this conclusion`）
+- 首要发现 → 联系已有指标解释 → 业务影响（A simple structure · `Business implications`）
+- 业务影响 → 说明为何建议 → 下一步行动（A simple structure · `Recommended next steps`）
 
 ## 做法
 
@@ -348,8 +402,16 @@ select option:disabled{color:#70867f}
 
 **你来定**　谁应该作决定，哪个风险会改变当前选择。
 
-**怎样验收**　交回原开场与四句替换稿。证据能定位，推测的影响需标明，不能把未知代价写成确定损失。</textarea><template id="card-S12"><div class="meta"><span>S12　·　完整方法　·　问题、后果和改法</span><span>主分 9 / 10</span></div><h2 class="name">把用户遇到的问题写成团队能决定的改动</h2><p class="lead">大家都承认用户在这一步遇到了麻烦。可一说先改哪套，就有人觉得这只是设计师的个人偏好。</p><h2>结构</h2>
-<p><strong>问题、后果和改法。</strong> 把用户遇到的障碍、继续放着会怎样、可以怎么改放在同一页。听众看完这页，应该知道自己正在决定哪件事，还需要哪些信息。</p>
+**怎样验收**　四句话能替换原开场。证据能定位，听众知道要决定什么。
+
+**交回格式**　原开场｜关键发现｜支持证据｜可能影响｜具体请求
+
+**材料不足**　说不清对业务的影响时，把它写成待验证的假设，保留已观察到的事实。不要补造损失金额。</textarea><template id="card-S12"><div class="meta"><span>S12　·　完整方法　·　问题、后果和改法</span><span>主分 9 / 10</span></div><h2 class="name">把用户遇到的问题写成团队能决定的改动</h2><p class="lead">大家都承认用户在这一步遇到了麻烦。可一说先改哪套，就有人觉得这只是设计师的个人偏好。</p><h2>结构</h2>
+<p><strong>问题、后果和改法。</strong> 把用户卡住的那一步、继续不改可能造成的后果和具体改法放在一起。听众既能讨论改法是否对症，也能判断这件事值不值得现在做。</p>
+<ul>
+<li>用户障碍 → 说明不改可能带来的 → 业务后果（Structure the presentation · <code>business consequence</code>）</li>
+<li>具体改法 → 针对 → 用户障碍（Structure the presentation · <code>and a fix</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>从实际观察中找出用户在哪一步受阻，交代结论怎么得来。引用外部研究作参照时，和这轮测试分开说明。（Build your findings、Anticipate stakeholder objections）</li>
@@ -365,7 +427,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　已有反馈、两套改法及已知限制</p>
 <p><strong>AI 先做</strong>　从原记录中取一个具体障碍。把受影响的用户、实际后果和两个改法放在一页，用同一标准对照两者。将无证据的成本或收益改成需要团队回答的问题。</p>
 <p><strong>你来定</strong>　决定这次取舍的标准，以及团队愿意承担的代价。</p>
-<p><strong>怎样验收</strong>　交回可直接上屏的问题页和决策请求。两套改法都能回到同一障碍，每个影响有出处或清楚标为待确认。</p>
+<p><strong>怎样验收</strong>　改法针对同一个障碍，使用相同标准比较。听众能从这一页看出需要批准的事项。</p>
+<p><strong>交回格式</strong>　受影响的人与障碍｜后果和出处｜同一标准下的改法｜请示事项</p>
+<p><strong>材料不足</strong>　只知道一个改法时，拿维持现状作参照。成本和后果没有记录就列为待核，不估算回报。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 1　可对照示例 2</small><p>从研究材料组织到建议及会后确认，提供同一发现不同表达的对照。修改主要依靠预判异议。</p></details><div class="src"><p><strong>来源</strong>　Baymard Institute · UX 研究团队经验 · <a rel="noopener noreferrer" target="_blank" href="https://baymard.com/blog/present-ux-research-findings-stakeholder-buy-in">How to Present UX Research Findings to Get Buy-In From Stakeholders</a>　·　材料 <code>B3C13075</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-S12"># S · 用八分钟讲清两套原型先试哪套
 
@@ -389,7 +453,10 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**问题、后果和改法。** 把用户遇到的障碍、继续放着会怎样、可以怎么改放在同一页。听众看完这页，应该知道自己正在决定哪件事，还需要哪些信息。
+**问题、后果和改法。** 把用户卡住的那一步、继续不改可能造成的后果和具体改法放在一起。听众既能讨论改法是否对症，也能判断这件事值不值得现在做。
+
+- 用户障碍 → 说明不改可能带来的 → 业务后果（Structure the presentation · `business consequence`）
+- 具体改法 → 针对 → 用户障碍（Structure the presentation · `and a fix`）
 
 ## 做法
 
@@ -414,8 +481,16 @@ select option:disabled{color:#70867f}
 
 **你来定**　决定这次取舍的标准，以及团队愿意承担的代价。
 
-**怎样验收**　交回可直接上屏的问题页和决策请求。两套改法都能回到同一障碍，每个影响有出处或清楚标为待确认。</textarea><template id="card-S3"><div class="meta"><span>S3　·　完整方法　·　从共同问题讲到数据含义</span><span>主分 9 / 10</span></div><h2 class="name">先说大家在比什么，再带听众读图</h2><p class="lead">产品同事想知道体验有没有改善，研发同事还在问纵轴怎么算。我已经翻到下一页了。</p><h2>结构</h2>
-<p><strong>从共同问题讲到数据含义。</strong> 讲图之前，先让两边知道这个问题为什么值得看。再把图上的符号读明白，指出要比较的地方，最后回到开头的问题。</p>
+**怎样验收**　改法针对同一个障碍，使用相同标准比较。听众能从这一页看出需要批准的事项。
+
+**交回格式**　受影响的人与障碍｜后果和出处｜同一标准下的改法｜请示事项
+
+**材料不足**　只知道一个改法时，拿维持现状作参照。成本和后果没有记录就列为待核，不估算回报。</textarea><template id="card-S3"><div class="meta"><span>S3　·　完整方法　·　从共同问题讲到数据含义</span><span>主分 9 / 10</span></div><h2 class="name">先说大家在比什么，再带听众读图</h2><p class="lead">产品同事想知道体验有没有改善，研发同事还在问纵轴怎么算。我已经翻到下一页了。</p><h2>结构</h2>
+<p><strong>从共同问题讲到数据含义。</strong> 听众第一次看到图，往往还在找坐标和图例。先交代符号和要看的位置，停一下让人看见差异，再用页标题说清这处差异回答了什么问题。</p>
+<ul>
+<li>坐标与图例 → 引导识别 → 图中规律（Introduce your data · <code>what the axes will be</code>）</li>
+<li>图中规律 → 概括成 → 页标题（Weak title 与 Strong title 示例 · <code>Strong title</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>想清楚听众离开时应该记住什么。他们已经知道哪些背景，还需要补哪一句，才会明白你想检验什么？（Identify Your Purpose、Analyze Your Audience）</li>
@@ -431,7 +506,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　一张图的可见信息、当前讲稿和听众背景</p>
 <p><strong>AI 先做</strong>　从现有图中选出双方都要看的一个比较。把对应口播改成要回答的问题、坐标或图例、可见差异和它能支持的判断。删掉与本页无关的铺垫。</p>
 <p><strong>你来定</strong>　哪些术语听众已熟悉，哪些指标口径需要保留。</p>
-<p><strong>怎样验收</strong>　交回一页的标题与讲者备注。每个比较都能指到具体图例或数值，图不可见时标出缺失位置。</p>
+<p><strong>怎样验收</strong>　听众能跟着口播在图上找到比较对象。标题里的判断和图例、数值一致。</p>
+<p><strong>交回格式</strong>　页标题｜读图提示｜比较位置与数值｜可直接念的讲者备注</p>
+<p><strong>材料不足</strong>　图不清楚时，只整理要回答的问题和看得清的标记。请补具体图例或坐标，不猜差值。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 1　可对照示例 2</small><p>有标题强弱对照和逐层引入数据的示范。提供成功标准与现场检查，未细述如何据听众反馈返工。</p></details><div class="src"><p><strong>来源</strong>　Christopher Foy、Chris Musco · MIT EECS Communication Lab · <a rel="noopener noreferrer" target="_blank" href="https://mitcommlab.mit.edu/eecs/commkit/slideshow/">Slide Presentation</a>　·　材料 <code>C77FBF50</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-S3"># S · 用八分钟讲清两套原型先试哪套
 
@@ -455,7 +532,10 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**从共同问题讲到数据含义。** 讲图之前，先让两边知道这个问题为什么值得看。再把图上的符号读明白，指出要比较的地方，最后回到开头的问题。
+**从共同问题讲到数据含义。** 听众第一次看到图，往往还在找坐标和图例。先交代符号和要看的位置，停一下让人看见差异，再用页标题说清这处差异回答了什么问题。
+
+- 坐标与图例 → 引导识别 → 图中规律（Introduce your data · `what the axes will be`）
+- 图中规律 → 概括成 → 页标题（Weak title 与 Strong title 示例 · `Strong title`）
 
 ## 做法
 
@@ -480,8 +560,17 @@ select option:disabled{color:#70867f}
 
 **你来定**　哪些术语听众已熟悉，哪些指标口径需要保留。
 
-**怎样验收**　交回一页的标题与讲者备注。每个比较都能指到具体图例或数值，图不可见时标出缺失位置。</textarea><template id="card-S5"><div class="meta"><span>S5　·　完整方法　·　研究概况、发现页和下一步</span><span>主分 7 / 10</span></div><h2 class="name">让没来开会的人也能读懂研究发现</h2><p class="lead">有位决策人来不了，只能会后看文件。哪些话一定得留在页面上？</p><h2>结构</h2>
-<p><strong>研究概况、发现页和下一步。</strong> 开头简述这次做了什么，中间每个发现单独讲明白，最后交代打算怎么做。几轮下来，团队还能翻出以前的文件，查清当时为什么这样改。</p>
+**怎样验收**　听众能跟着口播在图上找到比较对象。标题里的判断和图例、数值一致。
+
+**交回格式**　页标题｜读图提示｜比较位置与数值｜可直接念的讲者备注
+
+**材料不足**　图不清楚时，只整理要回答的问题和看得清的标记。请补具体图例或坐标，不猜差值。</textarea><template id="card-S5"><div class="meta"><span>S5　·　完整方法　·　研究概况、发现页和下一步</span><span>主分 7 / 10</span></div><h2 class="name">让没来开会的人也能读懂研究发现</h2><p class="lead">有位决策人来不了，只能会后看文件。哪些话一定得留在页面上？</p><h2>结构</h2>
+<p><strong>研究概况、发现页和下一步。</strong> 把单页转给没参会的同事。他应该能看出研究对象想做什么、发生了什么、这件事有什么影响。标题写发现，事实和截图留在页上，读者就不必回头找录音。</p>
+<ul>
+<li>观察事实 → 说明 → 发现标题（Structuring research slides · <code>essential facts</code>）</li>
+<li>截图或引语 → 佐证 → 发现标题（Structuring research slides · <code>quote from a participant</code>）</li>
+<li>发现标题 → 需要解释 → 重要性与后果（Structuring research slides · <code>importance and any consequences</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>原指南建议用一两页交代研究，五到十页讲发现，有后续安排时再用一两页说明。（Presenting your findings）</li>
@@ -497,7 +586,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　现有发现页、口播和可共享的研究摘要</p>
 <p><strong>AI 先做</strong>　对照幻灯片与讲者备注，找出离开口播就读不懂的一页。补上测试对象、任务、一个有出处的发现和它影响的决定，隐去身份信息。</p>
 <p><strong>你来定</strong>　哪些材料可以转发，哪些只能留在内部。</p>
-<p><strong>怎样验收</strong>　交回带页号的替换页文案和备查位置。读者不用听录音就能找到依据与下一步，未核实的信息保留标记。</p>
+<p><strong>怎样验收</strong>　缺席的人只看替换页也能找到依据和下一步，知道上哪查原始记录。</p>
+<p><strong>交回格式</strong>　页号｜发现标题｜事实与出处｜影响｜下一步与备查位置</p>
+<p><strong>材料不足</strong>　没有获准使用的截图或引语时，用脱敏观察说明事实，保留出处编号。影响还不清楚就写成问题。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 1　可对照示例 0</small><p>交代整套结构及逐页证据要求，可用脱离讲解仍能读懂作为检查。链接外的案例不计分。</p></details><div class="src"><p><strong>来源</strong>　GOV.UK Service Manual · User research · <a rel="noopener noreferrer" target="_blank" href="https://www.gov.uk/service-manual/user-research/sharing-user-research-findings">Sharing user research findings</a>　·　材料 <code>954AEAE8</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-S5"># S · 用八分钟讲清两套原型先试哪套
 
@@ -521,7 +612,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**研究概况、发现页和下一步。** 开头简述这次做了什么，中间每个发现单独讲明白，最后交代打算怎么做。几轮下来，团队还能翻出以前的文件，查清当时为什么这样改。
+**研究概况、发现页和下一步。** 把单页转给没参会的同事。他应该能看出研究对象想做什么、发生了什么、这件事有什么影响。标题写发现，事实和截图留在页上，读者就不必回头找录音。
+
+- 观察事实 → 说明 → 发现标题（Structuring research slides · `essential facts`）
+- 截图或引语 → 佐证 → 发现标题（Structuring research slides · `quote from a participant`）
+- 发现标题 → 需要解释 → 重要性与后果（Structuring research slides · `importance and any consequences`）
 
 ## 做法
 
@@ -546,8 +641,17 @@ select option:disabled{color:#70867f}
 
 **你来定**　哪些材料可以转发，哪些只能留在内部。
 
-**怎样验收**　交回带页号的替换页文案和备查位置。读者不用听录音就能找到依据与下一步，未核实的信息保留标记。</textarea><template id="card-S9"><div class="meta"><span>S9　·　完整方法　·　用用户经历解释数据</span><span>主分 9 / 10</span></div><h2 class="name">把测试数字放回用户遇到的那件事里</h2><p class="lead">产品同事讲访谈，研发同事看表格。两边说的到底是不是同一个问题？</p><h2>结构</h2>
-<p><strong>用用户经历解释数据。</strong> 先找出数字背后的人。他想做什么，在哪里受阻？围绕这件事挑选数据和图表。听众关心的角度可以变，事实要保持一致。</p>
+**怎样验收**　缺席的人只看替换页也能找到依据和下一步，知道上哪查原始记录。
+
+**交回格式**　页号｜发现标题｜事实与出处｜影响｜下一步与备查位置
+
+**材料不足**　没有获准使用的截图或引语时，用脱敏观察说明事实，保留出处编号。影响还不清楚就写成问题。</textarea><template id="card-S9"><div class="meta"><span>S9　·　完整方法　·　用用户经历解释数据</span><span>主分 9 / 10</span></div><h2 class="name">把测试数字放回用户遇到的那件事里</h2><p class="lead">产品同事讲访谈，研发同事看表格。两边说的到底是不是同一个问题？</p><h2>结构</h2>
+<p><strong>用用户经历解释数据。</strong> 从一个人的具体遭遇讲起，弄清他想做什么、遇到了什么障碍。把孤零零的数字跟另一组数字或过去的记录摆在一起，听众才知道差距在哪里。</p>
+<ul>
+<li>人物经历 → 揭示 → 行动障碍（技巧 2 · <code>encounters roadblocks</code>）</li>
+<li>数据对比 → 帮助理解 → 人物经历（技巧 5 · <code>insights about heroes</code>）</li>
+<li>数据对比 → 凸显 → 需要填补的差距（技巧 5 示例 · <code>a gap exhibitors can</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>想想哪些人受到了影响，他们原本要完成什么，是哪一步挡住了他们。用这个处境说清为什么值得关注。（技巧 1–2）</li>
@@ -563,7 +667,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　脱敏的访谈片段、相关测试记录和当前图表</p>
 <p><strong>AI 先做</strong>　将一段真实经历对应到具体操作环节，再找同一环节的统计记录。分别写给产品和研发各一句讲解，沿用相同事实。标明两类证据来自哪组人。</p>
 <p><strong>你来定</strong>　这段经历是否有引用授权，是否适合作为例子展示。</p>
-<p><strong>怎样验收</strong>　交回一条经历、对应指标和两版讲解。不同人的片段不能拼成同一个人，个例不能代替总体比例。</p>
+<p><strong>怎样验收</strong>　两版讲解用同一组事实。人物经历来自同一个人，统计的覆盖范围单独交代。</p>
+<p><strong>交回格式</strong>　人物与任务｜障碍｜指标与人群｜产品讲法｜研发讲法</p>
+<p><strong>材料不足</strong>　经历和统计来自不同人群时，分别讲清来源。关联不上就保留为两个观察，不能用个例推算比例。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 1　可对照示例 2</small><p>给出案例、主张和图表标注要求，强调听众理解。未给出完整的失败后迭代步骤。</p></details><div class="src"><p><strong>来源</strong>　Nancy Duarte · Duarte · <a rel="noopener noreferrer" target="_blank" href="https://www.duarte.com/blog/four-storytelling-techniques-to-bring-your-data-to-life/">Data storytelling techniques that turn numbers into decisions</a>　·　材料 <code>548A5040</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-S9"># S · 用八分钟讲清两套原型先试哪套
 
@@ -587,7 +693,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**用用户经历解释数据。** 先找出数字背后的人。他想做什么，在哪里受阻？围绕这件事挑选数据和图表。听众关心的角度可以变，事实要保持一致。
+**用用户经历解释数据。** 从一个人的具体遭遇讲起，弄清他想做什么、遇到了什么障碍。把孤零零的数字跟另一组数字或过去的记录摆在一起，听众才知道差距在哪里。
+
+- 人物经历 → 揭示 → 行动障碍（技巧 2 · `encounters roadblocks`）
+- 数据对比 → 帮助理解 → 人物经历（技巧 5 · `insights about heroes`）
+- 数据对比 → 凸显 → 需要填补的差距（技巧 5 示例 · `a gap exhibitors can`）
 
 ## 做法
 
@@ -612,8 +722,17 @@ select option:disabled{color:#70867f}
 
 **你来定**　这段经历是否有引用授权，是否适合作为例子展示。
 
-**怎样验收**　交回一条经历、对应指标和两版讲解。不同人的片段不能拼成同一个人，个例不能代替总体比例。</textarea><template id="card-S10"><div class="meta"><span>S10　·　完整方法　·　一页总览与分段反馈</span><span>主分 10 / 10</span></div><h2 class="name">先问清这次要做报告，还是要提方案</h2><p class="lead">我已经排了十几页数据，才知道对方想听的是“你建议怎么做”。</p><h2>结构</h2>
-<p><strong>一页总览与分段反馈。</strong> 作者用同一个题目演示了分享、报告和提案三种做法。做报告时，要让读者看懂各组数据说明了什么。做提案时，还得把各部分怎么配合、为什么值得执行放到一页上讲清楚。</p>
+**怎样验收**　两版讲解用同一组事实。人物经历来自同一个人，统计的覆盖范围单独交代。
+
+**交回格式**　人物与任务｜障碍｜指标与人群｜产品讲法｜研发讲法
+
+**材料不足**　经历和统计来自不同人群时，分别讲清来源。关联不上就保留为两个观察，不能用个例推算比例。</textarea><template id="card-S10"><div class="meta"><span>S10　·　完整方法　·　一页总览与分段反馈</span><span>主分 10 / 10</span></div><h2 class="name">先问清这次要做报告，还是要提方案</h2><p class="lead">我已经排了十几页数据，才知道对方想听的是“你建议怎么做”。</p><h2>结构</h2>
+<p><strong>一页总览与分段反馈。</strong> 同一批材料，做报告时要说数据说明了什么，做提案时还得说明准备怎样达成目标。先用一页展示方案各部分，再按它们互相依赖的次序展开。</p>
+<ul>
+<li>演示目的 → 交流事实和结论时选 → 报告（请先冷静一下 · <code>报告是以数据</code>）</li>
+<li>演示目的 → 争取执行支持时选 → 提案（请先冷静一下 · <code>提案是以方式方法</code>）</li>
+<li>提案 → 用一页归纳各部分 → 策略总览（提案类实战模拟 · <code>归总的策略页</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>先把委托用自己的话说回去，确认给谁看、希望达到什么目的、哪天交。作者会在用掉约四分之一的时间时确认大纲和材料，到三分之二时再核对进度，末尾留出修改时间。（请先冷静一下）</li>
@@ -629,7 +748,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　现有报告、会议目的和已知资源限制</p>
 <p><strong>AI 先做</strong>　把只汇报进度的句子与需要拍板的事项分开，取现有依据写一页提案总览，标出影响、风险、资源缺口和决策请求。若目标仍不明，列出两种会议目的分别会改变哪句话。</p>
 <p><strong>你来定</strong>　这场会只同步信息，还是需要团队同意一项行动。</p>
-<p><strong>怎样验收</strong>　交回带原页号的提案草稿。未确认的资源只列为缺口，不能代替决策人承诺。</p>
+<p><strong>怎样验收</strong>　提案总览里分得清进度和待批事项。未确认的资源只列为缺口，不代替决策人承诺。</p>
+<p><strong>交回格式</strong>　原页号｜事实与影响｜提案总览｜风险与资源缺口｜决策请求</p>
+<p><strong>材料不足</strong>　会议目的未定时，指出同一段材料做报告和做提案分别会怎么收尾，先确认听众是否需要拍板。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 2</small><p>有时间节点、母版、提纲和同主题三种任务演示，明确提示倒推证据的风险。</p></details><div class="src"><p><strong>来源</strong>　小鱼Quentin · 少数派 Matrix · <a rel="noopener noreferrer" target="_blank" href="https://sspai.com/post/60859">写给职场新人的 PPT 演示制作指南</a>　·　材料 <code>C8FDA073</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-S10"># S · 用八分钟讲清两套原型先试哪套
 
@@ -653,7 +774,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**一页总览与分段反馈。** 作者用同一个题目演示了分享、报告和提案三种做法。做报告时，要让读者看懂各组数据说明了什么。做提案时，还得把各部分怎么配合、为什么值得执行放到一页上讲清楚。
+**一页总览与分段反馈。** 同一批材料，做报告时要说数据说明了什么，做提案时还得说明准备怎样达成目标。先用一页展示方案各部分，再按它们互相依赖的次序展开。
+
+- 演示目的 → 交流事实和结论时选 → 报告（请先冷静一下 · `报告是以数据`）
+- 演示目的 → 争取执行支持时选 → 提案（请先冷静一下 · `提案是以方式方法`）
+- 提案 → 用一页归纳各部分 → 策略总览（提案类实战模拟 · `归总的策略页`）
 
 ## 做法
 
@@ -678,8 +803,17 @@ select option:disabled{color:#70867f}
 
 **你来定**　这场会只同步信息，还是需要团队同意一项行动。
 
-**怎样验收**　交回带原页号的提案草稿。未确认的资源只列为缺口，不能代替决策人承诺。</textarea><template id="card-S11"><div class="meta"><span>S11　·　完整方法　·　一套事实，三种讲法</span><span>主分 10 / 10</span></div><h2 class="name">先做三页短版，细节留给现场追问</h2><p class="lead">八分钟肯定讲不完样本、指标和实现细节。要是删了，研发当场问起来怎么办？</p><h2>结构</h2>
-<p><strong>一套事实，三种讲法。</strong> 同一份材料可以讲十分钟、半小时或一小时。先把建议和最重要的理由放在前面，再给每个容易被追问的地方备一页资料。换听众时换讲法，数据保持一致。</p>
+**怎样验收**　提案总览里分得清进度和待批事项。未确认的资源只列为缺口，不代替决策人承诺。
+
+**交回格式**　原页号｜事实与影响｜提案总览｜风险与资源缺口｜决策请求
+
+**材料不足**　会议目的未定时，指出同一段材料做报告和做提案分别会怎么收尾，先确认听众是否需要拍板。</textarea><template id="card-S11"><div class="meta"><span>S11　·　完整方法　·　一套事实，三种讲法</span><span>主分 10 / 10</span></div><h2 class="name">先做三页短版，细节留给现场追问</h2><p class="lead">八分钟肯定讲不完样本、指标和实现细节。要是删了，研发当场问起来怎么办？</p><h2>结构</h2>
+<p><strong>一套事实，三种讲法。</strong> 用同一组事实准备三种讲法。短版只留建议、最有力的图和请求。时间多些再谈风险和实施，详细分析放在被追问时能翻到的地方。</p>
+<ul>
+<li>同一组事实 → 十分钟聚焦 → 判断、图表与请求（Layered decks · <code>strongest single chart</code>）</li>
+<li>同一组事实 → 半小时展开 → 风险与行动（Layered decks · <code>risks and next steps</code>）</li>
+<li>同一组事实 → 一小时可查 → 分析附录（Layered decks · <code>Appendix slides for methodology</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>写下希望对方做出的决定，按支持它的理由安排页面。面对不同听众，调整讲解重点和要翻到的附录位置。（The Pyramid Principle、Audience analysis）</li>
@@ -695,7 +829,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　现有整套幻灯片或页标题、备查材料和听众问题</p>
 <p><strong>AI 先做</strong>　从已有页面里选出最能说明建议、依据和风险的几页，试排三页短版。把其余内容按听众可能的追问编成索引，保留原页号和回到主讲的提示。</p>
 <p><strong>你来定</strong>　哪些反例会让团队改选，必须留在主讲。</p>
-<p><strong>怎样验收</strong>　交回主讲页序、追问和备查页对照。两版数据一致，影响决策的反例不能藏进附录。</p>
+<p><strong>怎样验收</strong>　主讲和备查的数据一致。影响决策的反例在主讲中可见，追问结束能回到原页。</p>
+<p><strong>交回格式</strong>　主讲顺序与原页号｜保留的风险｜可能追问｜备查页｜回到主讲的提示</p>
+<p><strong>材料不足</strong>　缺少备查页时，保留问题和应补的证据，页号标待补。影响决定的反例仍在主讲里说明。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 2</small><p>同一案例示范不同听众的讲稿和追问，给出超时拆页与移动细节的方法。</p></details><div class="src"><p><strong>来源</strong>　theonline.mba · OMBA 101 · <a rel="noopener noreferrer" target="_blank" href="https://theonline.mba/curriculum/business-foundations/units/4/lessons/1">Presenting Recommendations to Decision Makers</a>　·　材料 <code>EE3BB3B7</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-S11"># S · 用八分钟讲清两套原型先试哪套
 
@@ -719,7 +855,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**一套事实，三种讲法。** 同一份材料可以讲十分钟、半小时或一小时。先把建议和最重要的理由放在前面，再给每个容易被追问的地方备一页资料。换听众时换讲法，数据保持一致。
+**一套事实，三种讲法。** 用同一组事实准备三种讲法。短版只留建议、最有力的图和请求。时间多些再谈风险和实施，详细分析放在被追问时能翻到的地方。
+
+- 同一组事实 → 十分钟聚焦 → 判断、图表与请求（Layered decks · `strongest single chart`）
+- 同一组事实 → 半小时展开 → 风险与行动（Layered decks · `risks and next steps`）
+- 同一组事实 → 一小时可查 → 分析附录（Layered decks · `Appendix slides for methodology`）
 
 ## 做法
 
@@ -744,8 +884,17 @@ select option:disabled{color:#70867f}
 
 **你来定**　哪些反例会让团队改选，必须留在主讲。
 
-**怎样验收**　交回主讲页序、追问和备查页对照。两版数据一致，影响决策的反例不能藏进附录。</textarea><template id="card-S8"><div class="meta"><span>S8　·　完整方法　·　短讲的十条取舍原则</span><span>主分 9 / 10</span></div><h2 class="name">短讲超时，先看哪些页可以删</h2><p class="lead">最后两页总得飞快地翻过去，偏偏大家最需要听清的建议和风险都在那儿。</p><h2>结构</h2>
-<p><strong>短讲的十条取舍原则。</strong> 先想好听众要记住的那件事，再给每一页分配任务。把讲结尾的时间留出来，试着按真实节奏讲完一遍，就知道哪里需要删了。</p>
+**怎样验收**　主讲和备查的数据一致。影响决策的反例在主讲中可见，追问结束能回到原页。
+
+**交回格式**　主讲顺序与原页号｜保留的风险｜可能追问｜备查页｜回到主讲的提示
+
+**材料不足**　缺少备查页时，保留问题和应补的证据，页号标待补。影响决定的反例仍在主讲里说明。</textarea><template id="card-S8"><div class="meta"><span>S8　·　完整方法　·　短讲的十条取舍原则</span><span>主分 9 / 10</span></div><h2 class="name">短讲超时，先看哪些页可以删</h2><p class="lead">最后两页总得飞快地翻过去，偏偏大家最需要听清的建议和风险都在那儿。</p><h2>结构</h2>
+<p><strong>短讲的十条取舍原则。</strong> 短讲每页只推进一个要点，结尾可以留好几页。站起来按时翻页，找出总是讲不完和总在等下一页的地方，按实际节奏增减解说。</p>
+<ul>
+<li>单页 → 集中讲 → 一个要点（规则 2 · <code>one major point</code>）</li>
+<li>计时试讲 → 决定解说详略，调整 → 单页（规则 10 · <code>extent of description per slide</code>）</li>
+<li>一个要点 → 关键时可换画面 → 再次强调（规则 6 · <code>Repeat critical messages</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>先排好故事的顺序。每页集中讲一个要点，文字少些，图尽量简单，前后沿用相同的视觉风格。（规则 1–5）</li>
@@ -761,7 +910,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　逐页内容、希望听众记住的结论和试讲记录</p>
 <p><strong>AI 先做</strong>　给每页写一句作用，模拟删去后听众会少知道什么。先合并承担同一作用的页面，给出前后衔接句和预计节省的时间，保留结尾请求。</p>
 <p><strong>你来定</strong>　哪一项证据即使超时也必须保留。</p>
-<p><strong>怎样验收</strong>　交回原页号、保留或合并理由和改后顺序。没有计时记录就不报精确节省秒数。</p>
+<p><strong>怎样验收</strong>　把改后的页序连起来读，关键论据和结尾请求仍在，每个合并处都能接上下一句。</p>
+<p><strong>交回格式</strong>　原页号｜作用｜去留与理由｜改后顺序和衔接｜时间估计</p>
+<p><strong>材料不足</strong>　还没计时时，先说明删页会失去什么，列出下次重点计时的页面。暂不报精确节省秒数。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 1</small><p>围绕全场故事、单页信息与时间演练给出具体调整方式。示例以局部技巧为主。</p></details><div class="src"><p><strong>来源</strong>　Christopher J. Lortie · PLOS Computational Biology · <a rel="noopener noreferrer" target="_blank" href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005373">Ten simple rules for short and swift presentations</a>　·　材料 <code>8E241B0D</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-S8"># S · 用八分钟讲清两套原型先试哪套
 
@@ -785,7 +936,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**短讲的十条取舍原则。** 先想好听众要记住的那件事，再给每一页分配任务。把讲结尾的时间留出来，试着按真实节奏讲完一遍，就知道哪里需要删了。
+**短讲的十条取舍原则。** 短讲每页只推进一个要点，结尾可以留好几页。站起来按时翻页，找出总是讲不完和总在等下一页的地方，按实际节奏增减解说。
+
+- 单页 → 集中讲 → 一个要点（规则 2 · `one major point`）
+- 计时试讲 → 决定解说详略，调整 → 单页（规则 10 · `extent of description per slide`）
+- 一个要点 → 关键时可换画面 → 再次强调（规则 6 · `Repeat critical messages`）
 
 ## 做法
 
@@ -810,8 +965,17 @@ select option:disabled{color:#70867f}
 
 **你来定**　哪一项证据即使超时也必须保留。
 
-**怎样验收**　交回原页号、保留或合并理由和改后顺序。没有计时记录就不报精确节省秒数。</textarea><template id="card-S7"><div class="meta"><span>S7　·　局部补充　·　按议题组织评审</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">把评审里的分歧变成有人跟进的事项</h2><p class="lead">大家在配色上争了半天，散会时却没人说清楚，那个最难实现的交互到底谁去验证。</p><h2>结构</h2>
-<p><strong>按议题组织评审。</strong> 每次只谈一个议题。先看需求和设计，再让有关的人一起判断是否做得到。散会时把已经同意的结论和仍需跟进的事情分开记。</p>
+**怎样验收**　把改后的页序连起来读，关键论据和结尾请求仍在，每个合并处都能接上下一句。
+
+**交回格式**　原页号｜作用｜去留与理由｜改后顺序和衔接｜时间估计
+
+**材料不足**　还没计时时，先说明删页会失去什么，列出下次重点计时的页面。暂不报精确节省秒数。</textarea><template id="card-S7"><div class="meta"><span>S7　·　局部补充　·　按议题组织评审</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">把评审里的分歧变成有人跟进的事项</h2><p class="lead">大家在配色上争了半天，散会时却没人说清楚，那个最难实现的交互到底谁去验证。</p><h2>结构</h2>
+<p><strong>按议题组织评审。</strong> 每个议题讨论完，当场区分两类记录。已达成的结论写清同意了什么，还要验证的事写清谁在何时交什么。散会后就能按纪要跟进。</p>
+<ul>
+<li>评审纪要 → 记录 → 已确认的结论（第 07 节 · <code>达成一致的重要结论点</code>）</li>
+<li>评审纪要 → 另列 → 任务项（第 07 节 · <code>结论与任务项</code>）</li>
+<li>任务项 → 明确 → 内容、执行人与时间（第 07 节 · <code>任务内容+执行人+完成时间</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>定好本次评审范围。把原型或需求和对应的设计稿放在一起，准备封面与目录，提前点开交互链接、试播演示文件。（03）</li>
@@ -827,7 +991,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　已做好的比较页，以及讨论意见或会议记录</p>
 <p><strong>AI 先做</strong>　按议题对齐两套方案、证据位置和分歧，提炼一个可以当场回答的问题。分开记录已确认的决定和仍需跟进的事项。尚无比较页时先指出缺什么。</p>
 <p><strong>你来定</strong>　是否已形成决议，谁愿意接手以及何时回报。</p>
-<p><strong>怎样验收</strong>　交回议题、依据、决议和待办清单。没明确表态的责任人留空，这张清单只用于组织评审。</p>
+<p><strong>怎样验收</strong>　结论和待办分列。每个决议都有明确的确认记录，这份清单只用于组织评审。</p>
+<p><strong>交回格式</strong>　议题｜依据与分歧｜现场问题｜已确认决议｜待办与负责人</p>
+<p><strong>材料不足</strong>　还没有比较材料就列缺口。没有明确表态的事项归入待办，责任人和日期留空。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 1　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 1</small><p>人工复核。准备到纪要覆盖整场会议，但缺少从测试与访谈到整套证据页的做法。按汇报交付物判作局部。</p></details><div class="src"><p><strong>来源</strong>　BYMD · 人人都是产品经理 · <a rel="noopener noreferrer" target="_blank" href="https://www.woshipm.com/pd/6051654.html">大厂B端/G端数据可视化项目如何做设计评审 | 人人都是产品经理</a>　·　材料 <code>D4914C87</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-S7"># S · 用八分钟讲清两套原型先试哪套
 
@@ -851,7 +1017,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**按议题组织评审。** 每次只谈一个议题。先看需求和设计，再让有关的人一起判断是否做得到。散会时把已经同意的结论和仍需跟进的事情分开记。
+**按议题组织评审。** 每个议题讨论完，当场区分两类记录。已达成的结论写清同意了什么，还要验证的事写清谁在何时交什么。散会后就能按纪要跟进。
+
+- 评审纪要 → 记录 → 已确认的结论（第 07 节 · `达成一致的重要结论点`）
+- 评审纪要 → 另列 → 任务项（第 07 节 · `结论与任务项`）
+- 任务项 → 明确 → 内容、执行人与时间（第 07 节 · `任务内容+执行人+完成时间`）
 
 ## 做法
 
@@ -876,8 +1046,17 @@ select option:disabled{color:#70867f}
 
 **你来定**　是否已形成决议，谁愿意接手以及何时回报。
 
-**怎样验收**　交回议题、依据、决议和待办清单。没明确表态的责任人留空，这张清单只用于组织评审。</textarea><template id="card-SL1"><div class="meta"><span>SL1　·　局部补充　·　从预设问题到反对意见</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">用三轮追问练习答辩</h2><p class="lead">主讲已经很顺，可一听到“这两组真的能比吗”，我就不知道先说什么了。</p><h2>结构</h2>
-<p><strong>从预设问题到反对意见。</strong> 第一轮答想得到的问题。第二轮让提问者根据你刚刚讲过的话追问。最后请他站在反对的一方，专挑你的假设和依据来问。</p>
+**怎样验收**　结论和待办分列。每个决议都有明确的确认记录，这份清单只用于组织评审。
+
+**交回格式**　议题｜依据与分歧｜现场问题｜已确认决议｜待办与负责人
+
+**材料不足**　还没有比较材料就列缺口。没有明确表态的事项归入待办，责任人和日期留空。</textarea><template id="card-SL1"><div class="meta"><span>SL1　·　局部补充　·　从预设问题到反对意见</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">用三轮追问练习答辩</h2><p class="lead">主讲已经很顺，可一听到“这两组真的能比吗”，我就不知道先说什么了。</p><h2>结构</h2>
+<p><strong>从预设问题到反对意见。</strong> 先练能预料的问题，再请对方抓住刚才讲过的一句话追问。最后换成持反对意见的听众，试试自己能否说明依据和局限，再回到主张。</p>
+<ul>
+<li>预设问题 → 出声练习 → 现场作答（Round 1 · <code>prepared answers</code>）</li>
+<li>现场作答 → 被追问却无法证实时补 → 证据（Round 2 · <code>add the evidence</code>）</li>
+<li>现场作答 → 证据不足时也可收窄 → 原主张（Round 2 · <code>soften the claim</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>列出几种可能的提问。有人想补充了解信息，有人要确认自己的理解，也有人不同意结论。出声回答，听听自己有没有正面回应。（Before you start、Round 1）</li>
@@ -892,7 +1071,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　现有讲稿、听众角色和最近一次试答</p>
 <p><strong>AI 先做</strong>　围绕最可能被质疑的判断，一次只问一个具体问题。已有试答时直接指出其中证据最弱的一句，给一版更准确的回答，再提出下一问。根据实际回答逐步转向反方立场。</p>
 <p><strong>你来定</strong>　能否在会上公开该依据，以及哪些问题需要请同事补答。</p>
-<p><strong>怎样验收</strong>　交回一个追问。有试答时另附原句、修订和证据位置。不要代演用户余下的回答。</p>
+<p><strong>怎样验收</strong>　追问指向一个具体说法。有试答时才改其中一句，附原句和证据，给对方留出回答机会。</p>
+<p><strong>交回格式</strong>　本轮一个追问｜已有试答的原句与修订｜依据位置</p>
+<p><strong>材料不足</strong>　没有试答时，只针对现有讲稿问一个问题，随后等用户回答。不要代编一轮对话。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 1　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 2</small><p>同题演练中有预设问题、按讲述追问与质疑，明确每轮只改一项。只适用于已能试讲时。</p></details><div class="src"><p><strong>来源</strong>　VirtualInterview.ai · DEV Community · <a rel="noopener noreferrer" target="_blank" href="https://dev.to/virtualinterviewai/how-to-rehearse-presentation-qa-with-ai-a-3-round-method-2026-4l1i">How to Rehearse Presentation Q&amp;A with AI: A 3-Round Method (2026)</a>　·　材料 <code>0C4D1F86</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-SL1"># S · 用八分钟讲清两套原型先试哪套
 
@@ -916,7 +1097,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**从预设问题到反对意见。** 第一轮答想得到的问题。第二轮让提问者根据你刚刚讲过的话追问。最后请他站在反对的一方，专挑你的假设和依据来问。
+**从预设问题到反对意见。** 先练能预料的问题，再请对方抓住刚才讲过的一句话追问。最后换成持反对意见的听众，试试自己能否说明依据和局限，再回到主张。
+
+- 预设问题 → 出声练习 → 现场作答（Round 1 · `prepared answers`）
+- 现场作答 → 被追问却无法证实时补 → 证据（Round 2 · `add the evidence`）
+- 现场作答 → 证据不足时也可收窄 → 原主张（Round 2 · `soften the claim`）
 
 ## 做法
 
@@ -940,8 +1125,16 @@ select option:disabled{color:#70867f}
 
 **你来定**　能否在会上公开该依据，以及哪些问题需要请同事补答。
 
-**怎样验收**　交回一个追问。有试答时另附原句、修订和证据位置。不要代演用户余下的回答。</textarea><template id="card-SL2"><div class="meta"><span>SL2　·　局部补充　·　现场切换检查</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">把投屏、原型演示和收尾连起来练一次</h2><p class="lead">我在电脑上切到了原型，投影上却还停在讲者备注。怎么提前发现这种问题？</p><h2>结构</h2>
-<p><strong>现场切换检查。</strong> 站在观众的角度走一遍现场流程。先看字读不读得清，再试切换窗口，最后练习怎样让大家知道主讲已经结束。</p>
+**怎样验收**　追问指向一个具体说法。有试答时才改其中一句，附原句和证据，给对方留出回答机会。
+
+**交回格式**　本轮一个追问｜已有试答的原句与修订｜依据位置
+
+**材料不足**　没有试答时，只针对现有讲稿问一个问题，随后等用户回答。不要代编一轮对话。</textarea><template id="card-SL2"><div class="meta"><span>SL2　·　局部补充　·　现场切换检查</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">把投屏、原型演示和收尾连起来练一次</h2><p class="lead">我在电脑上切到了原型，投影上却还停在讲者备注。怎么提前发现这种问题？</p><h2>结构</h2>
+<p><strong>现场切换检查。</strong> 站在观众的位置看一遍演示。字太小可以只放大正文。要从幻灯片切到操作界面时，先确认观众看到的是哪块屏幕，再练习怎样回到讲述。</p>
+<ul>
+<li>观众画面 → 字太小时调 → 正文字号（Resize the font · <code>font size</code>）</li>
+<li>观众画面 → 切换演示时核对 → 投屏模式（Keyboard shortcuts · <code>switch to mirroring</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>演示编辑器时，提前检查后排能不能看清文字。整个窗口一起放大，侧栏也会占去更多空间。可以只调正文的字号。（Resize the font）</li>
@@ -956,7 +1149,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　现有放映顺序、原型演示位置和设备限制</p>
 <p><strong>AI 先做</strong>　沿着演示流程找出需要切换窗口的地方，写好切入、返回和网络失败时的短句。把每次切换需要的截图列出来，已有截图直接按文件名引用。</p>
 <p><strong>你来定</strong>　现场是否演示真机，失败时使用哪份获准展示的截图。</p>
-<p><strong>怎样验收</strong>　交回逐次切换的提词卡和备用方案。设备与可见性未经现场试过就标待测。</p>
+<p><strong>怎样验收</strong>　每次切换前后都知道观众该看到什么。区分已经试过的操作和待测的备用方案。</p>
+<p><strong>交回格式</strong>　切换点｜切入句｜观众画面｜返回句｜备用截图或替代说法</p>
+<p><strong>材料不足</strong>　未在现场设备上试过就标“待测”。没有备用截图时，给能口述的替代句，别引用不存在的文件。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 1　可执行性 2　目标与依据 1　检查与修正 2　可对照示例 2</small><p>有切换前后和错误缩放的具体示例及改法。内容依据只涉及现场可读性，不能组织整场论证。</p></details><div class="src"><p><strong>来源</strong>　Phil Nash · DEV Community · <a rel="noopener noreferrer" target="_blank" href="https://dev.to/philnash/5-quick-tips-for-giving-better-presentations-2j0f">5 quick tips for giving better presentations</a>　·　材料 <code>67013CB3</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-SL2"># S · 用八分钟讲清两套原型先试哪套
 
@@ -980,7 +1175,10 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**现场切换检查。** 站在观众的角度走一遍现场流程。先看字读不读得清，再试切换窗口，最后练习怎样让大家知道主讲已经结束。
+**现场切换检查。** 站在观众的位置看一遍演示。字太小可以只放大正文。要从幻灯片切到操作界面时，先确认观众看到的是哪块屏幕，再练习怎样回到讲述。
+
+- 观众画面 → 字太小时调 → 正文字号（Resize the font · `font size`）
+- 观众画面 → 切换演示时核对 → 投屏模式（Keyboard shortcuts · `switch to mirroring`）
 
 ## 做法
 
@@ -1004,7 +1202,11 @@ select option:disabled{color:#70867f}
 
 **你来定**　现场是否演示真机，失败时使用哪份获准展示的截图。
 
-**怎样验收**　交回逐次切换的提词卡和备用方案。设备与可见性未经现场试过就标待测。</textarea>
+**怎样验收**　每次切换前后都知道观众该看到什么。区分已经试过的操作和待测的备用方案。
+
+**交回格式**　切换点｜切入句｜观众画面｜返回句｜备用截图或替代说法
+
+**材料不足**　未在现场设备上试过就标“待测”。没有备用截图时，给能口述的替代句，别引用不存在的文件。</textarea>
 <script>
 const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('[data-key]')],keys=buttons.map(b=>b.dataset.key);
 let primary=keys.includes(location.hash.slice(1))?location.hash.slice(1):keys[0],secondary=primary===keys[1]?keys[2]:keys[1],dual=false,timer;

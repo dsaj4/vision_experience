@@ -23,7 +23,7 @@ class CollaborationTests(unittest.TestCase):
             cls.rows = list(csv.DictReader(f))
 
     def test_methods_and_reviews(self):
-        self.assertEqual(self.db["dataset_version"], "0.3")
+        self.assertEqual(self.db["dataset_version"], "0.4")
         self.assertEqual(set(self.db["methods"]), set(self.db["reviews"]))
         for row in self.rows:
             key = row["方法编号"]
@@ -49,7 +49,7 @@ class CollaborationTests(unittest.TestCase):
         self.assertGreater(self.db["reviews"]["P2"]["total"],self.db["reviews"]["P6"]["total"])
 
     def test_reader_and_bundle(self):
-        with ZipFile(ROOT/"vision-experience-0.3.zip") as bundle:
+        with ZipFile(ROOT/"vision-experience-0.4.zip") as bundle:
             for p in ("继续协作.html","handoff/cases.json","handoff/assist.js","handoff/discover.py",
                       "docs/协作适用性.md","handoff/examples/W10.md","handoff/examples/L2.md"):
                 self.assertEqual(bundle.read(p),(ROOT/p).read_bytes().replace(b"\r\n",b"\n"))
@@ -75,6 +75,7 @@ class CollaborationTests(unittest.TestCase):
     def test_fallback_is_explicit(self):
         case = self.db["reviews"]["S2"]["queries"][0]
         limits = HTTPError("https://api.openalex.org/works",429,"Limit",{},None)
+        self.addCleanup(limits.close)
         good = {"title":["Assertion-Evidence Slides"],"DOI":"example"}
         unrelated = {"title":["Claims Investigation"],"DOI":"other"}
         reply = {"message":{"items":[good,unrelated,good]}}

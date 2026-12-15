@@ -32,6 +32,6 @@ python dataset-tools/pack.py
 python dataset-tools/pack.py --check
 ```
 
-第一条校验新增场景的评分、局部上限、来源、材料 ID 和结构，再生成目录和离线 HTML。修改论文卡片时先运行 `python paper-writing/dataset/build.py`。第二条读取三组方法和[协作评审表](../handoff/协作评审.csv)，刷新总索引、[对接数据](../handoff/dataset.json)、五份样例、[继续协作](../继续协作.html)和 `vision-experience-0.3.zip`。最后一条只检查现有交付物与原件是否一致。以上命令不发起搜索。交接包内有[读取示例](../handoff/README.md)，构建脚本留在项目中。
+第一条校验新增场景的评分、局部上限、来源、材料 ID 和结构，再生成目录和离线 HTML。修改论文卡片时先运行 `python paper-writing/dataset/build.py`。第二条读取三组方法和[协作评审表](../handoff/协作评审.csv)，刷新总索引、[对接数据](../handoff/dataset.json)、五份样例、[方法提炼](../方法提炼.html)、[继续协作](../继续协作.html)和 `vision-experience-0.4.zip`。最后一条只检查现有交付物与原件是否一致。以上命令不发起搜索。交接包内有[读取示例](../handoff/README.md)，构建脚本留在项目中。
 
-每张 Markdown 卡末尾的五行协作说明是指令的内容来源。调整后要重新构建。新增方法还需同步协作评审表、`handoff/discover.py` 中的主题和 `handoff/assist.js` 中的选用条件。改页面外观编辑 `dataset-tools/assist.html.in`，浏览器和命令行共用同一套选法。
+每张 Markdown 卡的“结构”段写原理和带出处的关系，末尾七项写协作要点、交回内容和缺材料时的做法。字段由 [extract.py](../handoff/extract.py) 统一解析，具体写法见[提炼指南](../docs/方法提炼指南.md)。调整后要重新构建。新增方法还需同步协作评审表、`handoff/discover.py` 中的主题和 `handoff/assist.js` 中的选用条件。两张离线页的模板是 `dataset-tools/extract.html.in` 和 `dataset-tools/assist.html.in`，浏览器和命令行共用同一套选法。

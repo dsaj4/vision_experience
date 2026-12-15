@@ -80,7 +80,7 @@ class HandoffTests(unittest.TestCase):
             self.assertIn(self.data["methods"][key]["source"]["url"], s)
 
     def test_sources_match_methods_and_archive(self):
-        with ZipFile(ROOT/"vision-experience-0.3.zip") as z:
+        with ZipFile(ROOT/"vision-experience-0.4.zip") as z:
             rows = list(csv.DictReader(io.StringIO(z.read("sources/原文索引.csv").decode("utf-8-sig"))))
             self.assertEqual(len(rows), len(self.data["methods"]))
             self.assertEqual({r["方法"] for r in rows}, set(self.data["methods"]))
@@ -108,7 +108,7 @@ class HandoffTests(unittest.TestCase):
         raw = subprocess.check_output([sys.executable, str(ROOT/"handoff/read.py"), "s", "s2"],
                                       cwd=ROOT/"tests")
         self.assertEqual(json.loads(raw), select(self.data, "S", "S2"))
-        with ZipFile(ROOT/"vision-experience-0.3.zip") as z:
+        with ZipFile(ROOT/"vision-experience-0.4.zip") as z:
             self.assertIsNone(z.testzip())
             self.assertEqual(json.loads(z.read("handoff/dataset.json")), self.data)
             for p in z.namelist():

@@ -58,7 +58,7 @@ select option:disabled{color:#70867f}
 </style>
 </head>
 <body><main id="main">
-<header class="tb"><div><div class="sup">任务 W　 /　网站开发　 ·　 W-0.3</div><h1>三天内上线一个单页官网</h1></div><div class="small">11 套完整方法　·　2 项局部补充　·　每份只用一个来源</div></header>
+<header class="tb"><div><div class="sup">任务 W　 /　网站开发　 ·　 W-0.4</div><h1>三天内上线一个单页官网</h1></div><div class="small">11 套完整方法　·　2 项局部补充　·　每份只用一个来源</div></header>
 <details><summary>简介、截图和试用链接已备，三天内交公开网址　 <small>看任务和选法</small></summary><blockquote>
 <p>我会用 AI，手头只有一份产品简介、几张截图和现成的试用链接。三天后，得让大家能从官网点进去试用。</p>
 </blockquote>
@@ -85,7 +85,12 @@ select option:disabled{color:#70867f}
 <dialog id="raw"><div class="tb"><b>任务与当前方法</b><button id="done">关闭</button></div><textarea aria-label="Markdown 文本" readonly id="out"></textarea></dialog>
 <div id="notice" role="status" hidden></div>
 <template id="card-W2"><div class="meta"><span>W2　·　完整方法　·　网站设计七步法</span><span>主分 9 / 10</span></div><h2 class="name">三天做一个官网，先定下哪些内容不做</h2><p class="lead">产品还没讲清楚，大家已经想加定价页、博客和注册表单了。三天时间，哪些得先放一放？</p><h2>结构</h2>
-<p><strong>网站设计七步法。</strong> 先想清楚谁会来、希望他做什么，再决定页面放什么。七个环节里，最容易被低估的是划范围。等线框和文案都画好了再删功能，前面的时间就白费了。</p>
+<p><strong>网站设计七步法。</strong> 先问访客来做什么，再用这个目标筛页面和功能。范围定下来，才知道哪些内容要在线框上留位置，新需求会把哪项工作挤出日程。</p>
+<ul>
+<li>访客目标 → 用来筛选 → 交付范围（第 1–2 步 · <code>define the scope</code>）</li>
+<li>交付范围 → 决定怎样安排 → 项目日程（第 2 步 · <code>timeline for building</code>）</li>
+<li>交付范围 → 用来绘制 → 站点图（第 3 步 · <code>scope well-defined</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>用一句话说清访客为什么来，你希望他看完怎么做。团队里如果有两种不同的答案，先把分歧说清楚。（第 1 步）</li>
@@ -101,7 +106,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　产品简介、截图说明、试用地址或 AI 已列的页面方案</p>
 <p><strong>AI 先做</strong>　沿着访客从看懂用途到打开试用的路径，逐段筛现有方案。给出保留、合并和暂缓项，把保留项排成单页，直接写首屏一句话和按钮文案。已有试用入口就沿用，不额外建注册流程。</p>
 <p><strong>你来定</strong>　哪些素材可以公开，哪些内容必须在首版出现。</p>
-<p><strong>怎样验收</strong>　交回带取舍理由的页面顺序和首屏改稿。每个保留项都服务访客判断或试用。缺链接时标待补，不假设发布平台。</p>
+<p><strong>怎样验收</strong>　用户从首屏知道产品做什么，沿保留的区块能走到试用入口。每个延期项都有理由。</p>
+<p><strong>交回格式</strong>　原区块｜取舍与理由｜单页顺序｜首屏改稿｜按钮文案</p>
+<p><strong>材料不足</strong>　没有试用地址时，照常整理页面和文案，把按钮目标标为待填。工具未定也可以先划范围。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 1</small><p>从访客目标推到内容和动作，含多设备测试与发布后改进。示例分散。</p></details><div class="src"><p><strong>来源</strong>　Matt Meazey · Webflow · <a rel="noopener noreferrer" target="_blank" href="https://webflow.com/blog/the-web-design-process-in-7-simple-steps">7 simple steps to the web design process</a>　·　材料 <code>55E39346</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-W2"># W · 三天内上线一个单页官网
 
@@ -125,7 +132,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**网站设计七步法。** 先想清楚谁会来、希望他做什么，再决定页面放什么。七个环节里，最容易被低估的是划范围。等线框和文案都画好了再删功能，前面的时间就白费了。
+**网站设计七步法。** 先问访客来做什么，再用这个目标筛页面和功能。范围定下来，才知道哪些内容要在线框上留位置，新需求会把哪项工作挤出日程。
+
+- 访客目标 → 用来筛选 → 交付范围（第 1–2 步 · `define the scope`）
+- 交付范围 → 决定怎样安排 → 项目日程（第 2 步 · `timeline for building`）
+- 交付范围 → 用来绘制 → 站点图（第 3 步 · `scope well-defined`）
 
 ## 做法
 
@@ -150,8 +161,17 @@ select option:disabled{color:#70867f}
 
 **你来定**　哪些素材可以公开，哪些内容必须在首版出现。
 
-**怎样验收**　交回带取舍理由的页面顺序和首屏改稿。每个保留项都服务访客判断或试用。缺链接时标待补，不假设发布平台。</textarea><template id="card-W3"><div class="meta"><span>W3　·　完整方法　·　预览、修改和发布</span><span>主分 8 / 10</span></div><h2 class="name">用 v0 做出第一版，改好再发布</h2><p class="lead">我能用 v0，也有发布权限。想尽快点开一版看看，再告诉它哪里要改。</p><h2>结构</h2>
-<p><strong>预览、修改和发布。</strong> 描述需求后就能在预览里试。后续修改有两种入口，可以直接选中页面元素，也可以标出相关代码。预览改好了，还得把这次改动发布出去。</p>
+**怎样验收**　用户从首屏知道产品做什么，沿保留的区块能走到试用入口。每个延期项都有理由。
+
+**交回格式**　原区块｜取舍与理由｜单页顺序｜首屏改稿｜按钮文案
+
+**材料不足**　没有试用地址时，照常整理页面和文案，把按钮目标标为待填。工具未定也可以先划范围。</textarea><template id="card-W3"><div class="meta"><span>W3　·　完整方法　·　预览、修改和发布</span><span>主分 8 / 10</span></div><h2 class="name">用 v0 做出第一版，改好再发布</h2><p class="lead">我能用 v0，也有发布权限。想尽快点开一版看看，再告诉它哪里要改。</p><h2>结构</h2>
+<p><strong>预览、修改和发布。</strong> 在 v0 预览里找出一处与要求不符的地方。样式问题可以直接点选元素，代码问题可以标出相关行。两条路改动的都是预览版本，线上要另行更新。</p>
+<ul>
+<li>点选页面元素 → 应用样式改动，生成 → 新版本（Iterate · Design Mode · <code>Select elements</code>）</li>
+<li>选中代码行 → 附修改意见，生成 → 新版本（Iterate · Review code · <code>select lines</code>）</li>
+<li>新版本 → 发布更改后才更新 → 线上页面（Ship · <code>Publish Changes</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>新建对话或项目，说清楚要做什么页面、希望看到哪些部分。拿到第一版，先按最初的要求检查一遍。（Quickstart、Prompt）</li>
@@ -167,7 +187,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　已确认可在 v0 使用的素材、页面要求或现有预览</p>
 <p><strong>AI 先做</strong>　对照现有要求和 v0 预览，只为第一处偏差写一条可直接提交的修改指令，写清位置、期望变化和要保留的内容。还没有预览时，用已批准的材料起草单页生成指令。</p>
 <p><strong>你来定</strong>　确认素材上传范围、公开发布权限和最终上线版本。</p>
-<p><strong>怎样验收</strong>　交回 v0 指令和桌面、手机的复测项。未获确认不上传、不发布。预览可见与正式网址可用分开记录。</p>
+<p><strong>怎样验收</strong>　一条指令只解决当前偏差。分开记录预览和正式地址的结果，上传和发布都等我确认。</p>
+<p><strong>交回格式</strong>　目标位置｜可提交的指令｜必须保留的内容｜双端复测项</p>
+<p><strong>材料不足</strong>　没有预览时，只用已获准的内容起草首版指令。发布权限或材料许可不明就停在草稿。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 1　检查与修正 2　可对照示例 1</small><p>有落地页提示示例、局部修改和发布路径。未教如何核实产品主张及试用目标。</p></details><div class="src"><p><strong>来源</strong>　v0 Docs · Vercel · <a rel="noopener noreferrer" target="_blank" href="https://v0.app/docs/quickstart">Quickstart</a>　·　材料 <code>229917AD</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-W3"># W · 三天内上线一个单页官网
 
@@ -191,7 +213,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**预览、修改和发布。** 描述需求后就能在预览里试。后续修改有两种入口，可以直接选中页面元素，也可以标出相关代码。预览改好了，还得把这次改动发布出去。
+**预览、修改和发布。** 在 v0 预览里找出一处与要求不符的地方。样式问题可以直接点选元素，代码问题可以标出相关行。两条路改动的都是预览版本，线上要另行更新。
+
+- 点选页面元素 → 应用样式改动，生成 → 新版本（Iterate · Design Mode · `Select elements`）
+- 选中代码行 → 附修改意见，生成 → 新版本（Iterate · Review code · `select lines`）
+- 新版本 → 发布更改后才更新 → 线上页面（Ship · `Publish Changes`）
 
 ## 做法
 
@@ -216,8 +242,16 @@ select option:disabled{color:#70867f}
 
 **你来定**　确认素材上传范围、公开发布权限和最终上线版本。
 
-**怎样验收**　交回 v0 指令和桌面、手机的复测项。未获确认不上传、不发布。预览可见与正式网址可用分开记录。</textarea><template id="card-W4"><div class="meta"><span>W4　·　完整方法　·　分步搭建与验收</span><span>主分 10 / 10</span></div><h2 class="name">用 Framer 搭单页，每做完一段就试试窄屏</h2><p class="lead">电脑上的三张图排得很齐，一到手机上，图里的字就看不清了。</p><h2>结构</h2>
-<p><strong>分步搭建与验收。</strong> 教程用一家虚构诊所串起建站过程。先写访客想找的信息，再把页面搭起来。每一步都有个小测试，能在发布前发现布局和链接问题。</p>
+**怎样验收**　一条指令只解决当前偏差。分开记录预览和正式地址的结果，上传和发布都等我确认。
+
+**交回格式**　目标位置｜可提交的指令｜必须保留的内容｜双端复测项
+
+**材料不足**　没有预览时，只用已获准的内容起草首版指令。发布权限或材料许可不明就停在草稿。</textarea><template id="card-W4"><div class="meta"><span>W4　·　完整方法　·　分步搭建与验收</span><span>主分 10 / 10</span></div><h2 class="name">用 Framer 搭单页，每做完一段就试试窄屏</h2><p class="lead">电脑上的三张图排得很齐，一到手机上，图里的字就看不清了。</p><h2>结构</h2>
+<p><strong>分步搭建与验收。</strong> 同一排卡片在桌面上放得下，换到手机就可能挤成几条窄缝。先用共用样式搭页面，只有放不下的地方才在相应宽度单独改，再回看其他宽度。</p>
+<ul>
+<li>桌面布局 → 在较窄的屏幕上允许 → 局部覆盖（步骤 4 · <code>as an override</code>）</li>
+<li>局部覆盖 → 卡片过窄时改成 → 纵向排列（步骤 4 · <code>direction to vertical</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>列出访客想了解的服务、地址和预约方式，写好每段内容。把区块纵向堆叠，拖动桌面画布边缘，看它们能否跟着伸缩。（步骤 1–2）</li>
@@ -233,7 +267,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　Framer 的页面结构、桌面与窄屏截图或对应预览</p>
 <p><strong>AI 先做</strong>　逐段对照两个宽度，选最妨碍读图或点击的一处。标出组件及可能影响它的父层，给出只改该断点的设置建议和预期画面。</p>
 <p><strong>你来定</strong>　关键信息的优先级，手机上能否裁掉截图边缘。</p>
-<p><strong>怎样验收</strong>　交回组件位置、改动和两种宽度的复查项。没看到的断点标未测，别顺带修改桌面样式。</p>
+<p><strong>怎样验收</strong>　目标宽度下图文完整，按钮可点。对照原桌面样式，确认其他宽度没有被连带改动。</p>
+<p><strong>交回格式</strong>　设备宽度｜组件与父层｜局部改动｜预期效果｜回查项</p>
+<p><strong>材料不足</strong>　只看到一种宽度时，指出可见问题，另一端列为待测。优先索取出问题那一端的截图和宽度。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 2</small><p>同一个诊所案例贯穿，每步都有观察结果，含断点纠错、真实地址与更新。</p></details><div class="src"><p><strong>来源</strong>　Padding · <a rel="noopener noreferrer" target="_blank" href="https://padding.tech/tutorials/build-a-one-page-site-in-framer">Build and publish a one-page site in Framer</a>　·　材料 <code>3EDA29E6</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-W4"># W · 三天内上线一个单页官网
 
@@ -257,7 +293,10 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**分步搭建与验收。** 教程用一家虚构诊所串起建站过程。先写访客想找的信息，再把页面搭起来。每一步都有个小测试，能在发布前发现布局和链接问题。
+**分步搭建与验收。** 同一排卡片在桌面上放得下，换到手机就可能挤成几条窄缝。先用共用样式搭页面，只有放不下的地方才在相应宽度单独改，再回看其他宽度。
+
+- 桌面布局 → 在较窄的屏幕上允许 → 局部覆盖（步骤 4 · `as an override`）
+- 局部覆盖 → 卡片过窄时改成 → 纵向排列（步骤 4 · `direction to vertical`）
 
 ## 做法
 
@@ -282,8 +321,17 @@ select option:disabled{color:#70867f}
 
 **你来定**　关键信息的优先级，手机上能否裁掉截图边缘。
 
-**怎样验收**　交回组件位置、改动和两种宽度的复查项。没看到的断点标未测，别顺带修改桌面样式。</textarea><template id="card-W12"><div class="meta"><span>W12　·　完整方法　·　按用途选建站方式</span><span>主分 8 / 10</span></div><h2 class="name">页面该放什么，想清楚了再选工具</h2><p class="lead">我会用 AI，手里只有简介和截图。现在就要决定用哪个建站工具吗？</p><h2>结构</h2>
-<p><strong>按用途选建站方式。</strong> 先写清访客看完应该做什么。页面要放的内容定下来，才好判断一个模板够不够用，后面又由谁来维护。</p>
+**怎样验收**　目标宽度下图文完整，按钮可点。对照原桌面样式，确认其他宽度没有被连带改动。
+
+**交回格式**　设备宽度｜组件与父层｜局部改动｜预期效果｜回查项
+
+**材料不足**　只看到一种宽度时，指出可见问题，另一端列为待测。优先索取出问题那一端的截图和宽度。</textarea><template id="card-W12"><div class="meta"><span>W12　·　完整方法　·　按用途选建站方式</span><span>主分 8 / 10</span></div><h2 class="name">页面该放什么，想清楚了再选工具</h2><p class="lead">我会用 AI，手里只有简介和截图。现在就要决定用哪个建站工具吗？</p><h2>结构</h2>
+<p><strong>按用途选建站方式。</strong> 先说清访客看完要做什么。只需要展示信息和跳转，模板可能就够用。有真实业务功能时，得另查工具能否实现、谁能维护。</p>
+<ul>
+<li>网站目标 → 决定 → 页面结构（第一步 · <code>不同目标会决定</code>）</li>
+<li>网站目标 → 影响 → 工具选择（第三步 · <code>工具选择取决于目标</code>）</li>
+<li>页面结构 → 确认后逐块撰写 → 文案（第二步 · <code>确认结构后</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>展示作品、联系商家、预约服务，访客做的事不同，页面要给的信息也不同。先挑出最希望访客完成的一件事。（第一步）</li>
@@ -299,7 +347,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　页面清单、已有工具、维护人和交付限制</p>
 <p><strong>AI 先做</strong>　按每个区块要完成的动作，标出只展示、已有链接可用和确实需要交互的部分。用现有权限和维护条件排除不适合的路线，列出必要时才需要换工具的原因。</p>
 <p><strong>你来定</strong>　可接受的维护成本，以及是否必须拿到源文件。</p>
-<p><strong>怎样验收</strong>　交回候选路线、各自能复用的材料和第一项阻碍。缺乏依据的价格或权限留空。</p>
+<p><strong>怎样验收</strong>　每条保留的路线都能完成主要动作，也说明了谁能维护。缺乏依据的价格或权限留空。</p>
+<p><strong>交回格式</strong>　区块与动作｜可复用材料｜候选路线｜第一项阻碍</p>
+<p><strong>材料不足</strong>　不清楚是否需要处理真实数据时，分别写出静态和交互方案，只问会改变路线的那项需求。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 1　可对照示例 1</small><p>明确目标、文案、选型、移动端与上线验收。缺少具体部署操作和贯穿案例。</p></details><div class="src"><p><strong>来源</strong>　AI Tools Guide · 作者标为草稿 · <a rel="noopener noreferrer" target="_blank" href="https://ai.aporet.com/blog/ai-website-builder-beginner-guide">AI 做网站怎么开始：新手从页面需求到上线检查</a>　·　材料 <code>506B4F6D</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-W12"># W · 三天内上线一个单页官网
 
@@ -323,7 +373,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**按用途选建站方式。** 先写清访客看完应该做什么。页面要放的内容定下来，才好判断一个模板够不够用，后面又由谁来维护。
+**按用途选建站方式。** 先说清访客看完要做什么。只需要展示信息和跳转，模板可能就够用。有真实业务功能时，得另查工具能否实现、谁能维护。
+
+- 网站目标 → 决定 → 页面结构（第一步 · `不同目标会决定`）
+- 网站目标 → 影响 → 工具选择（第三步 · `工具选择取决于目标`）
+- 页面结构 → 确认后逐块撰写 → 文案（第二步 · `确认结构后`）
 
 ## 做法
 
@@ -348,8 +402,17 @@ select option:disabled{color:#70867f}
 
 **你来定**　可接受的维护成本，以及是否必须拿到源文件。
 
-**怎样验收**　交回候选路线、各自能复用的材料和第一项阻碍。缺乏依据的价格或权限留空。</textarea><template id="card-W10"><div class="meta"><span>W10　·　完整方法　·　小步修改与复查</span><span>主分 9 / 10</span></div><h2 class="name">让 AI 一次只改一两处</h2><p class="lead">刚把字号调好，按钮又跑偏了。怎么越改问题越多？</p><h2>结构</h2>
-<p><strong>小步修改与复查。</strong> 每次把反馈缩到一个具体位置。改完既看这次有没有改对，也看看上一轮已经满意的地方还在不在。</p>
+**怎样验收**　每条保留的路线都能完成主要动作，也说明了谁能维护。缺乏依据的价格或权限留空。
+
+**交回格式**　区块与动作｜可复用材料｜候选路线｜第一项阻碍
+
+**材料不足**　不清楚是否需要处理真实数据时，分别写出静态和交互方案，只问会改变路线的那项需求。</textarea><template id="card-W10"><div class="meta"><span>W10　·　完整方法　·　小步修改与复查</span><span>主分 9 / 10</span></div><h2 class="name">让 AI 一次只改一两处</h2><p class="lead">刚把字号调好，按钮又跑偏了。怎么越改问题越多？</p><h2>结构</h2>
+<p><strong>小步修改与复查。</strong> 把反馈缩到预览里能指给别人看的一处。改完先看目标有没有变对，再看上轮调好的间距或布局有没有被连带改掉。</p>
+<ul>
+<li>页面预览 → 选出一两处问题，写成 → 具体反馈（第三步 · <code>每次只改一两处</code>）</li>
+<li>具体反馈 → 改完回看 → 页面预览（第三步 · <code>每次改完看一眼</code>）</li>
+<li>页面预览 → 还要检查 → 原有间距与布局（第三步 · <code>之前调好的间距</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>分清网站主要用来展示内容，还是要让访客操作一个应用。再看工具能怎样预览、怎样上线。（第一步）</li>
@@ -365,7 +428,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　已有页面代码、预览或截图，以及这一轮的反馈</p>
 <p><strong>AI 先做</strong>　从反馈中定位一个元素，只修这一处。能读到代码就给最小差异，只有截图就给定位明确的编辑指令。列出上轮已确认、这次必须保持的内容，尤其是链接与相邻组件。</p>
 <p><strong>你来定</strong>　这次改动的范围和必须保留的视觉效果。</p>
-<p><strong>怎样验收</strong>　交回局部补丁或编辑指令，附目标位置和相邻元素的复查结果。对照手机和桌面，不能实际打开的写未测，不整页重建。</p>
+<p><strong>怎样验收</strong>　补丁只触及目标元素，邻近内容和按钮目的地保持不变。手机、桌面分别写实测或未测。</p>
+<p><strong>交回格式</strong>　元素位置｜修改片段或指令｜保留项｜手机与桌面复查</p>
+<p><strong>材料不足</strong>　只有截图就按可见文字和相邻元素定位，给编辑指令。看不到源码时不写假文件名或行号。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 1</small><p>有具体改动示例、手机预览与上线后逐项点验，部分来自个人站经验。</p></details><div class="src"><p><strong>来源</strong>　奇连 AI · <a rel="noopener noreferrer" target="_blank" href="https://iqilian.com/learn/yong-ai-zuo-geren-wangzhan/">用 AI 从 0 做一个个人网站（实战）</a>　·　材料 <code>D419111C</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-W10"># W · 三天内上线一个单页官网
 
@@ -389,7 +454,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**小步修改与复查。** 每次把反馈缩到一个具体位置。改完既看这次有没有改对，也看看上一轮已经满意的地方还在不在。
+**小步修改与复查。** 把反馈缩到预览里能指给别人看的一处。改完先看目标有没有变对，再看上轮调好的间距或布局有没有被连带改掉。
+
+- 页面预览 → 选出一两处问题，写成 → 具体反馈（第三步 · `每次只改一两处`）
+- 具体反馈 → 改完回看 → 页面预览（第三步 · `每次改完看一眼`）
+- 页面预览 → 还要检查 → 原有间距与布局（第三步 · `之前调好的间距`）
 
 ## 做法
 
@@ -414,8 +483,16 @@ select option:disabled{color:#70867f}
 
 **你来定**　这次改动的范围和必须保留的视觉效果。
 
-**怎样验收**　交回局部补丁或编辑指令，附目标位置和相邻元素的复查结果。对照手机和桌面，不能实际打开的写未测，不整页重建。</textarea><template id="card-W5"><div class="meta"><span>W5　·　完整方法　·　四段交接与排错</span><span>主分 10 / 10</span></div><h2 class="name">几个 AI 接着做同一个网站，怎么知道改的是哪一版</h2><p class="lead">本地明明改了，怎么预览和正式网址看上去都还是昨天那版？</p><h2>结构</h2>
-<p><strong>四段交接与排错。</strong> 作者做个人站时，用不同工具整理需求、试原型、改代码和发布。出错时，先分清眼前看的是源文件、上一次打包的结果，还是已经上线的版本。</p>
+**怎样验收**　补丁只触及目标元素，邻近内容和按钮目的地保持不变。手机、桌面分别写实测或未测。
+
+**交回格式**　元素位置｜修改片段或指令｜保留项｜手机与桌面复查
+
+**材料不足**　只有截图就按可见文字和相邻元素定位，给编辑指令。看不到源码时不写假文件名或行号。</textarea><template id="card-W5"><div class="meta"><span>W5　·　完整方法　·　四段交接与排错</span><span>主分 10 / 10</span></div><h2 class="name">几个 AI 接着做同一个网站，怎么知道改的是哪一版</h2><p class="lead">本地明明改了，怎么预览和正式网址看上去都还是昨天那版？</p><h2>结构</h2>
+<p><strong>四段交接与排错。</strong> 作者改了源文件，预览却还是旧页面。他的预览命令读的是上次构建的目录。先查各环节实际读取的版本，能避免把正确的代码重改一遍。</p>
+<ul>
+<li>源文件 → 重新构建后写入 → 构建目录（踩坑记录 · 坑 2 · <code>改完代码先</code>）</li>
+<li>构建目录 → 提供预览实际读取的 → 页面版本（踩坑记录 · 坑 2 · <code>serve dist/</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>先和 ChatGPT 讨论网站要做什么、放什么、喜欢哪种风格。自己做出选择，把确定的要求整理成一份说明。（Step 1）</li>
@@ -431,7 +508,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　不同 AI 交出的文件、预览、构建输出或部署记录</p>
 <p><strong>AI 先做</strong>　选本轮改过的一处文字或链接作标记，依次对照源文件、构建目录、预览和线上版本。定位最后一次能看到新内容的地方，仅针对下一个环节给出验证办法。</p>
 <p><strong>你来定</strong>　哪个版本才是发布目标，是否允许重新构建或部署。</p>
-<p><strong>怎样验收</strong>　交回各环节的可见标记、证据位置和第一个不一致点。证据不足时标待查，不覆盖文件或触发发布。</p>
+<p><strong>怎样验收</strong>　用同一处新旧内容定位前后两个环节的差异。只给检查办法，不覆盖文件或触发发布。</p>
+<p><strong>交回格式</strong>　环节｜可见标记｜证据位置｜首个差异｜下一项检查</p>
+<p><strong>材料不足</strong>　只看到线上旧版时，先索取同一标记在构建产物里的结果。未确定读的是哪个目录前不覆盖源码。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 2</small><p>同一站点的实践复盘含需求澄清、原型、本地构建、部署和具体故障。</p></details><div class="src"><p><strong>来源</strong>　Alex Huang · 个人实践 · <a rel="noopener noreferrer" target="_blank" href="https://alex-huang.dev/posts/ai-website-one-day-zh/">从零开始免费部署你的个站，只需要一个下午。以及为何你也该试试</a>　·　材料 <code>7A604039</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-W5"># W · 三天内上线一个单页官网
 
@@ -455,7 +534,10 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**四段交接与排错。** 作者做个人站时，用不同工具整理需求、试原型、改代码和发布。出错时，先分清眼前看的是源文件、上一次打包的结果，还是已经上线的版本。
+**四段交接与排错。** 作者改了源文件，预览却还是旧页面。他的预览命令读的是上次构建的目录。先查各环节实际读取的版本，能避免把正确的代码重改一遍。
+
+- 源文件 → 重新构建后写入 → 构建目录（踩坑记录 · 坑 2 · `改完代码先`）
+- 构建目录 → 提供预览实际读取的 → 页面版本（踩坑记录 · 坑 2 · `serve dist/`）
 
 ## 做法
 
@@ -480,8 +562,17 @@ select option:disabled{color:#70867f}
 
 **你来定**　哪个版本才是发布目标，是否允许重新构建或部署。
 
-**怎样验收**　交回各环节的可见标记、证据位置和第一个不一致点。证据不足时标待查，不覆盖文件或触发发布。</textarea><template id="card-W8"><div class="meta"><span>W8　·　完整方法　·　不同起点，共用一套编辑流程</span><span>主分 9 / 10</span></div><h2 class="name">挑好 Wix 模板后，哪些地方该换掉</h2><p class="lead">模板很好看，可它自带的价格表、客户评价和商城，我一个都用不上。</p><h2>结构</h2>
-<p><strong>不同起点，共用一套编辑流程。</strong> Wix 可以从模板、AI 或已有文件起步。起点不同，后面都得逐页检查内容和导航，尤其要单独看手机版。</p>
+**怎样验收**　用同一处新旧内容定位前后两个环节的差异。只给检查办法，不覆盖文件或触发发布。
+
+**交回格式**　环节｜可见标记｜证据位置｜首个差异｜下一项检查
+
+**材料不足**　只看到线上旧版时，先索取同一标记在构建产物里的结果。未确定读的是哪个目录前不覆盖源码。</textarea><template id="card-W8"><div class="meta"><span>W8　·　完整方法　·　不同起点，共用一套编辑流程</span><span>主分 9 / 10</span></div><h2 class="name">挑好 Wix 模板后，哪些地方该换掉</h2><p class="lead">模板很好看，可它自带的价格表、客户评价和商城，我一个都用不上。</p><h2>结构</h2>
+<p><strong>不同起点，共用一套编辑流程。</strong> 选模板能省去从空白页起步的时间，也会带来示例文案和多余页面。按访客实际要找的内容删改，再沿手机菜单走一遍，看入口还能不能找到。</p>
+<ul>
+<li>网站页面 → 按需保留以满足 → 访客需求（第 03 节 · <code>serves your visitors</code>）</li>
+<li>网站页面 → 用业务材料替换 → 模板占位内容（第 05 节 · <code>placeholder text</code>）</li>
+<li>网站页面 → 在手机上简化 → 导航路径（第 04 节 · <code>Make navigation simple</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>先想好访客来看什么、看完要做什么。手里已经有合适的素材，就用它决定从哪种方式起步。（01–02）</li>
@@ -497,7 +588,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　Wix 模板文案、截图和获准公开的产品资料</p>
 <p><strong>AI 先做</strong>　把模板区块与现有材料一一对照。为能核实的部分写替换稿，标明要删除的示例评价、价格和空链接，再对照手机菜单检查各入口。</p>
 <p><strong>你来定</strong>　哪些产品说法和用户评价已经获准公开。</p>
-<p><strong>怎样验收</strong>　交回原区块、替换文本与来源，另列未验证的移动端导航。没有依据的卖点不保留。</p>
+<p><strong>怎样验收</strong>　替换后的卖点能回到提供的材料。模板示例和空入口没有混进正式内容。</p>
+<p><strong>交回格式</strong>　原区块｜保留或删除｜替换稿｜材料来源｜手机入口</p>
+<p><strong>材料不足</strong>　没有真实价格、评价或案例时，先撤下对应占位内容。缺移动端画面就把菜单跳转列为未核。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 1</small><p>不同建站入口汇合到内容、移动端与发布，含分场景例子和预览调整。</p></details><div class="src"><p><strong>来源</strong>　Amanda Weiner · Wix Blog · <a rel="noopener noreferrer" target="_blank" href="https://www.wix.com/blog/how-to-make-a-website">How to make a Wix website in a few easy steps</a>　·　材料 <code>93A11763</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-W8"># W · 三天内上线一个单页官网
 
@@ -521,7 +614,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**不同起点，共用一套编辑流程。** Wix 可以从模板、AI 或已有文件起步。起点不同，后面都得逐页检查内容和导航，尤其要单独看手机版。
+**不同起点，共用一套编辑流程。** 选模板能省去从空白页起步的时间，也会带来示例文案和多余页面。按访客实际要找的内容删改，再沿手机菜单走一遍，看入口还能不能找到。
+
+- 网站页面 → 按需保留以满足 → 访客需求（第 03 节 · `serves your visitors`）
+- 网站页面 → 用业务材料替换 → 模板占位内容（第 05 节 · `placeholder text`）
+- 网站页面 → 在手机上简化 → 导航路径（第 04 节 · `Make navigation simple`）
 
 ## 做法
 
@@ -546,8 +643,17 @@ select option:disabled{color:#70867f}
 
 **你来定**　哪些产品说法和用户评价已经获准公开。
 
-**怎样验收**　交回原区块、替换文本与来源，另列未验证的移动端导航。没有依据的卖点不保留。</textarea><template id="card-W9"><div class="meta"><span>W9　·　完整方法　·　发布设置与后续管理</span><span>主分 7 / 10</span></div><h2 class="name">用现有的 Mailchimp 账号发布落地页</h2><p class="lead">营销团队已有账号，只想给访客一个能转发、能点进产品的页面。</p><h2>结构</h2>
-<p><strong>发布设置与后续管理。</strong> 先把落地页关联到合适的受众，再选模板、改内容。这里有个容易忽略的限制，发布后不能再更换关联的受众。</p>
+**怎样验收**　替换后的卖点能回到提供的材料。模板示例和空入口没有混进正式内容。
+
+**交回格式**　原区块｜保留或删除｜替换稿｜材料来源｜手机入口
+
+**材料不足**　没有真实价格、评价或案例时，先撤下对应占位内容。缺移动端画面就把菜单跳转列为未核。</textarea><template id="card-W9"><div class="meta"><span>W9　·　完整方法　·　发布设置与后续管理</span><span>主分 7 / 10</span></div><h2 class="name">用现有的 Mailchimp 账号发布落地页</h2><p class="lead">营销团队已有账号，只想给访客一个能转发、能点进产品的页面。</p><h2>结构</h2>
+<p><strong>发布设置与后续管理。</strong> 在 Mailchimp 里，内部页名会带出一个可以再改的公开标题。关联的受众一旦发布就不能改。点发布前，先分清哪些设置还有回头路。</p>
+<ul>
+<li>落地页 → 发布后不能更换 → 关联受众（Before you start · <code>can’t change the audience</code>）</li>
+<li>落地页 → 创建时填写 → 内部页名（Create · <code>name your new landing page</code>）</li>
+<li>内部页名 → 自动带出可修改的 → 公开标题（Edit your page title · <code>auto-generates</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>新建落地页，给它起个团队成员认得出的内部名称，再选好关联受众。（Before you start、Create）</li>
@@ -563,7 +669,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　Mailchimp 设置摘要、公开标题和两个目标地址</p>
 <p><strong>AI 先做</strong>　整理内部名称、公开标题、落地页网址、试用目标和受众标识，交叉检查是否混用了两个地址。单列发布前要确认的受众设置和不需要的采集项。</p>
 <p><strong>你来定</strong>　受众关联是否正确，是否同意收集任何额外信息。</p>
-<p><strong>怎样验收</strong>　交回发布前核对表，列出误跳回首页的风险和未核项。不上传联系人，不改后台设置。</p>
+<p><strong>怎样验收</strong>　核对分享地址和试用地址是否混用，标出误跳回首页的入口。不上传联系人，不改后台设置。</p>
+<p><strong>交回格式</strong>　内部名称｜公开标题｜分享网址和试用目标｜受众｜未核项</p>
+<p><strong>材料不足</strong>　看不到受众设置时，只核对现有标题和地址，注明发布前还缺哪个设置值。无需提交联系人。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 1　检查与修正 1　可对照示例 1</small><p>提供页面配置示例及预览、发布、撤下路径。用途依赖平台，访客判断指导较少。</p></details><div class="src"><p><strong>来源</strong>　Mailchimp 帮助中心 · <a rel="noopener noreferrer" target="_blank" href="https://mailchimp.com/help/create-a-landing-page/">Create a Landing Page</a>　·　材料 <code>AD23F890</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-W9"># W · 三天内上线一个单页官网
 
@@ -587,7 +695,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**发布设置与后续管理。** 先把落地页关联到合适的受众，再选模板、改内容。这里有个容易忽略的限制，发布后不能再更换关联的受众。
+**发布设置与后续管理。** 在 Mailchimp 里，内部页名会带出一个可以再改的公开标题。关联的受众一旦发布就不能改。点发布前，先分清哪些设置还有回头路。
+
+- 落地页 → 发布后不能更换 → 关联受众（Before you start · `can’t change the audience`）
+- 落地页 → 创建时填写 → 内部页名（Create · `name your new landing page`）
+- 内部页名 → 自动带出可修改的 → 公开标题（Edit your page title · `auto-generates`）
 
 ## 做法
 
@@ -612,8 +724,16 @@ select option:disabled{color:#70867f}
 
 **你来定**　受众关联是否正确，是否同意收集任何额外信息。
 
-**怎样验收**　交回发布前核对表，列出误跳回首页的风险和未核项。不上传联系人，不改后台设置。</textarea><template id="card-W6"><div class="meta"><span>W6　·　完整方法　·　功能开发与测试</span><span>主分 9 / 10</span></div><h2 class="name">从一次点击开始，写出能测试和发布的网页</h2><p class="lead">上线后同事还要接着改代码。我怎么让他知道，交给他的这一版确实能用？</p><h2>结构</h2>
-<p><strong>功能开发与测试。</strong> 教程从一个天气查询框讲起。输入一个城市名，页面应该显示什么？如果输入一串乱码呢？把这两种情况说清楚，就知道要写什么，也知道上线前该怎么测。</p>
+**怎样验收**　核对分享地址和试用地址是否混用，标出误跳回首页的入口。不上传联系人，不改后台设置。
+
+**交回格式**　内部名称｜公开标题｜分享网址和试用目标｜受众｜未核项
+
+**材料不足**　看不到受众设置时，只核对现有标题和地址，注明发布前还缺哪个设置值。无需提交联系人。</textarea><template id="card-W6"><div class="meta"><span>W6　·　完整方法　·　功能开发与测试</span><span>主分 9 / 10</span></div><h2 class="name">从一次点击开始，写出能测试和发布的网页</h2><p class="lead">上线后同事还要接着改代码。我怎么让他知道，交给他的这一版确实能用？</p><h2>结构</h2>
+<p><strong>功能开发与测试。</strong> 给同一个输入框喂两种值。正常城市名用来检查天气能否显示，一串乱码用来检查请求失败后用户能否看懂提示。功能对不对，两条路径都得走。</p>
+<ul>
+<li>查询输入 → 城市名有效时显示 → 天气结果（How to test · <code>valid city name</code>）</li>
+<li>查询输入 → 输入无效时显示 → 错误提示（How to test · <code>gibberish</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>列出用户会输入什么、结果从哪里来、页面要显示哪些信息。建好项目目录，准备 HTML、CSS 和 JavaScript 文件。（Starting with the Website Idea、Set Up）</li>
@@ -629,7 +749,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　已有按钮代码、预期试用地址和项目的测试方式</p>
 <p><strong>AI 先做</strong>　从当前按钮提取点击行为，补一个正确跳转和一个地址缺失的用例。沿用现有测试工具，指出实现不符的最小位置。只有需求时先写成可执行的人工测试步骤。</p>
 <p><strong>你来定</strong>　空地址应禁用入口还是阻止发布。</p>
-<p><strong>怎样验收</strong>　交回两条用例、预期与实测。未运行的标未测。已有普通链接能完成任务时不新增后端。</p>
+<p><strong>怎样验收</strong>　正常和异常用例各有可观察的结果。普通链接能完成任务就不新增后端。</p>
+<p><strong>交回格式</strong>　用例与输入｜预期行为｜实际观察｜状态｜最小修订</p>
+<p><strong>材料不足</strong>　拿不到可运行页面时，写出两条可执行的测试和预期结果，实测栏标“未测”。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 1　可对照示例 2</small><p>天气站案例贯穿到托管，正常与错误输入有不同预期。需要基本代码能力。</p></details><div class="src"><p><strong>来源</strong>　Kunal Nalawade · freeCodeCamp · <a rel="noopener noreferrer" target="_blank" href="https://www.freecodecamp.org/news/how-to-build-a-website-from-scratch-start-to-finish-walkthrough/">How to Build a Website from Scratch – Start to Finish Walkthrough</a>　·　材料 <code>7BEC081F</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-W6"># W · 三天内上线一个单页官网
 
@@ -653,7 +775,10 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**功能开发与测试。** 教程从一个天气查询框讲起。输入一个城市名，页面应该显示什么？如果输入一串乱码呢？把这两种情况说清楚，就知道要写什么，也知道上线前该怎么测。
+**功能开发与测试。** 给同一个输入框喂两种值。正常城市名用来检查天气能否显示，一串乱码用来检查请求失败后用户能否看懂提示。功能对不对，两条路径都得走。
+
+- 查询输入 → 城市名有效时显示 → 天气结果（How to test · `valid city name`）
+- 查询输入 → 输入无效时显示 → 错误提示（How to test · `gibberish`）
 
 ## 做法
 
@@ -678,8 +803,17 @@ select option:disabled{color:#70867f}
 
 **你来定**　空地址应禁用入口还是阻止发布。
 
-**怎样验收**　交回两条用例、预期与实测。未运行的标未测。已有普通链接能完成任务时不新增后端。</textarea><template id="card-W11"><div class="meta"><span>W11　·　完整方法　·　本地预览与两种发布方式</span><span>主分 8 / 10</span></div><h2 class="name">把单页模板改成一个能交给同事的 HTML 文件</h2><p class="lead">我想先发给同事一份双击就能看的样稿。大家都觉得可以了，再挂到网上。</p><h2>结构</h2>
-<p><strong>本地预览与两种发布方式。</strong> 示例作品集把结构、样式和少量脚本放在一个文件里。先看懂各部分管什么，替换自己的内容，最后决定怎么托管。</p>
+**怎样验收**　正常和异常用例各有可观察的结果。普通链接能完成任务就不新增后端。
+
+**交回格式**　用例与输入｜预期行为｜实际观察｜状态｜最小修订
+
+**材料不足**　拿不到可运行页面时，写出两条可执行的测试和预期结果，实测栏标“未测”。</textarea><template id="card-W11"><div class="meta"><span>W11　·　完整方法　·　本地预览与两种发布方式</span><span>主分 8 / 10</span></div><h2 class="name">把单页模板改成一个能交给同事的 HTML 文件</h2><p class="lead">我想先发给同事一份双击就能看的样稿。大家都觉得可以了，再挂到网上。</p><h2>结构</h2>
+<p><strong>本地预览与两种发布方式。</strong> 先把作品集导出为一个能在本地打开的入口文件，确认替换过的内容都在，再选发布方式。要保留版本就用仓库，只交现成页面也能上传文件夹。</p>
+<ul>
+<li>入口文件 → 双击检查 → 本地预览（Step 5 · <code>Double-click the file</code>）</li>
+<li>入口文件 → 提交仓库发布到 → GitHub Pages（Step 6 · Option A · <code>Option A: GitHub Pages</code>）</li>
+<li>入口文件 → 连同文件夹上传到 → Netlify（Step 6 · Option B · <code>drag the folder</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>顺着导航链接找页面中的对应区块。看清页首、介绍、项目和联系方式各在哪里，再动手替换。（Step 1）</li>
@@ -695,7 +829,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　已有 HTML、资源路径和需要替换的真实内容</p>
 <p><strong>AI 先做</strong>　找出模板占位符、绝对本机路径和缺失资源。沿用现有样式给出 index.html 的局部修改及需要一起交付的文件清单，保留真实试用链接。</p>
 <p><strong>你来定</strong>　允许随文件交付哪些素材，以及是否需要脱机查看。</p>
-<p><strong>怎样验收</strong>　交回修改片段和相对路径清单。标明哪些资源还依赖联网，换机验证前不声称已经可移植。</p>
+<p><strong>怎样验收</strong>　每处本机路径都有相对路径或明确的联网依赖。换机验证过才能写“可离线打开”。</p>
+<p><strong>交回格式</strong>　文件位置｜修改片段｜随附资源｜联网依赖｜换机检查</p>
+<p><strong>材料不足</strong>　只看到入口文件时，列出引用到的资源和相对路径。未提供的文件标“未见”，不承诺离线可用。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 1　检查与修正 1　可对照示例 2</small><p>一个作品集模板贯穿代码替换、本地打开及两种发布方式，检查主要限于预览。</p></details><div class="src"><p><strong>来源</strong>　Abdur Rehman · HixCode · <a rel="noopener noreferrer" target="_blank" href="https://hixcode.com/blog/how-to-make-a-portfolio-website-with-html-and-css/">How to Make a Portfolio Website with HTML &amp; CSS (Free Template)</a>　·　材料 <code>83CF30CE</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-W11"># W · 三天内上线一个单页官网
 
@@ -719,7 +855,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**本地预览与两种发布方式。** 示例作品集把结构、样式和少量脚本放在一个文件里。先看懂各部分管什么，替换自己的内容，最后决定怎么托管。
+**本地预览与两种发布方式。** 先把作品集导出为一个能在本地打开的入口文件，确认替换过的内容都在，再选发布方式。要保留版本就用仓库，只交现成页面也能上传文件夹。
+
+- 入口文件 → 双击检查 → 本地预览（Step 5 · `Double-click the file`）
+- 入口文件 → 提交仓库发布到 → GitHub Pages（Step 6 · Option A · `Option A: GitHub Pages`）
+- 入口文件 → 连同文件夹上传到 → Netlify（Step 6 · Option B · `drag the folder`）
 
 ## 做法
 
@@ -744,8 +884,17 @@ select option:disabled{color:#70867f}
 
 **你来定**　允许随文件交付哪些素材，以及是否需要脱机查看。
 
-**怎样验收**　交回修改片段和相对路径清单。标明哪些资源还依赖联网，换机验证前不声称已经可移植。</textarea><template id="card-W7"><div class="meta"><span>W7　·　完整方法　·　分阶段确认与交接</span><span>主分 8 / 10</span></div><h2 class="name">网站上线后，谁来接手</h2><p class="lead">文案要等同事确认，网站以后还要换人维护。哪些事现在就得说好？</p><h2>结构</h2>
-<p><strong>分阶段确认与交接。</strong> 客户项目里，设计稿要有人确认，正式环境要有人试，最后还得有人能改。每个阶段结束时，都要让接手的人知道拿到的是什么。</p>
+**怎样验收**　每处本机路径都有相对路径或明确的联网依赖。换机验证过才能写“可离线打开”。
+
+**交回格式**　文件位置｜修改片段｜随附资源｜联网依赖｜换机检查
+
+**材料不足**　只看到入口文件时，列出引用到的资源和相对路径。未提供的文件标“未见”，不承诺离线可用。</textarea><template id="card-W7"><div class="meta"><span>W7　·　完整方法　·　分阶段确认与交接</span><span>主分 8 / 10</span></div><h2 class="name">网站上线后，谁来接手</h2><p class="lead">文案要等同事确认，网站以后还要换人维护。哪些事现在就得说好？</p><h2>结构</h2>
+<p><strong>分阶段确认与交接。</strong> 上线当天，客户可能看得到页面，却不知道明天怎么换图。设计阶段留下双方认可的版本，上线后再把源文件和操作方法一起交给维护者。</p>
+<ul>
+<li>项目交接 → 移交 → 源文件（第 5 节 Post-Launch · <code>Packaging source files</code>）</li>
+<li>项目交接 → 说明 → 使用方法（第 5 节 Post-Launch · <code>instructions for use</code>）</li>
+<li>项目交接 → 按需安排 → 维护培训（第 5 节 Post-Launch · <code>required training</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>开工前列清需求、交付范围和现有素材。哪些第三方资源需要授权，谁能开通访问权限，也在这时问清。（第 1 节 Planning）</li>
@@ -761,7 +910,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　已有发布记录、素材批注和维护说明</p>
 <p><strong>AI 先做</strong>　把已确认内容整理成一页交接稿，写明在哪里替换首图和试用地址，如何检查改动已经生效。分开列出有明确确认记录的项目和待办。</p>
 <p><strong>你来定</strong>　谁能授权发布，谁负责后续维护。</p>
-<p><strong>怎样验收</strong>　交回维护入口、操作和复核方式。无人确认的责任项留空，不把账号口令写进交接稿。</p>
+<p><strong>怎样验收</strong>　接手人照着说明能找到入口，改完知道去哪儿核对。交接稿不含账号口令。</p>
+<p><strong>交回格式</strong>　维护事项｜操作入口｜替换方法｜复核办法｜责任人与状态</p>
+<p><strong>材料不足</strong>　没有确认记录就把责任人留空，标出待认领的事项。交接稿只记入口和权限需求。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 1　检查与修正 2　可对照示例 1</small><p>覆盖委托、开发、上线和归档，按阶段校验修改。产品论据只有一般性提示。</p></details><div class="src"><p><strong>来源</strong>　Luke Reimer · Smashing Magazine · <a rel="noopener noreferrer" target="_blank" href="https://www.smashingmagazine.com/2011/06/following-a-web-design-process/">Following A Web Design Process</a>　·　材料 <code>201EC315</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-W7"># W · 三天内上线一个单页官网
 
@@ -785,7 +936,11 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**分阶段确认与交接。** 客户项目里，设计稿要有人确认，正式环境要有人试，最后还得有人能改。每个阶段结束时，都要让接手的人知道拿到的是什么。
+**分阶段确认与交接。** 上线当天，客户可能看得到页面，却不知道明天怎么换图。设计阶段留下双方认可的版本，上线后再把源文件和操作方法一起交给维护者。
+
+- 项目交接 → 移交 → 源文件（第 5 节 Post-Launch · `Packaging source files`）
+- 项目交接 → 说明 → 使用方法（第 5 节 Post-Launch · `instructions for use`）
+- 项目交接 → 按需安排 → 维护培训（第 5 节 Post-Launch · `required training`）
 
 ## 做法
 
@@ -810,8 +965,16 @@ select option:disabled{color:#70867f}
 
 **你来定**　谁能授权发布，谁负责后续维护。
 
-**怎样验收**　交回维护入口、操作和复核方式。无人确认的责任项留空，不把账号口令写进交接稿。</textarea><template id="card-WL1"><div class="meta"><span>WL1　·　局部补充　·　按页面功能逐项检查</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">上线前，把每个试用按钮都点一遍</h2><p class="lead">预览里点得通，发给别人却打不开。还有哪些入口容易漏掉？</p><h2>结构</h2>
-<p><strong>按页面功能逐项检查。</strong> 先查所有页面都得用的地址和链接，再看有没有表单、脚本或统计工具。每多接入一项，就多试一项。</p>
+**怎样验收**　接手人照着说明能找到入口，改完知道去哪儿核对。交接稿不含账号口令。
+
+**交回格式**　维护事项｜操作入口｜替换方法｜复核办法｜责任人与状态
+
+**材料不足**　没有确认记录就把责任人留空，标出待认领的事项。交接稿只记入口和权限需求。</textarea><template id="card-WL1"><div class="meta"><span>WL1　·　局部补充　·　按页面功能逐项检查</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">上线前，把每个试用按钮都点一遍</h2><p class="lead">预览里点得通，发给别人却打不开。还有哪些入口容易漏掉？</p><h2>结构</h2>
+<p><strong>按页面功能逐项检查。</strong> 同一个目标可能藏在文字、按钮和图片里。把每个入口都点一遍，对照最后打开的地址。页面有表单时，还要查提交结果去了哪里。</p>
+<ul>
+<li>落地页 → 逐个点击核对 → 链接去向（Test Page Links · <code>redirect to the right</code>）</li>
+<li>落地页 → 有表单才检查 → 字段与提交（Double-check Your Form Fields · <code>added a form</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>核对发布地址。如果页面连接了客户管理系统，或嵌了自定义脚本、转化追踪，分别跑一次测试。（Domain、Integration、Scripts）</li>
@@ -826,7 +989,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　现有 HTML、已上线页面的链接清单或测试记录</p>
 <p><strong>AI 先做</strong>　枚举首屏、页中、页尾的试用入口，对照预期地址找出空值、占位符和意外回跳。只给异常入口的修改片段，保留其他链接。</p>
 <p><strong>你来定</strong>　哪个网址是正式试用入口，哪些跳转是预期行为。</p>
-<p><strong>怎样验收</strong>　交回入口位置、预期目标、实际目标与复测状态。静态地址正确不能当作实际打开成功。</p>
+<p><strong>怎样验收</strong>　每个异常都能对回具体入口。核过地址和实际点开两种状态分开写。</p>
+<p><strong>交回格式</strong>　入口位置｜预期地址｜实际去向｜异常修订｜复测状态</p>
+<p><strong>材料不足</strong>　只能读到静态链接时，给出地址差异和待点击清单。跳转结果保留为未测。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 1　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 1</small><p>逐个点验真实落点，并能按表单、脚本和测试污染处理。仅负责发布检查。</p></details><div class="src"><p><strong>来源</strong>　Unbounce · Classic Builder 文档 · <a rel="noopener noreferrer" target="_blank" href="https://documentation.unbounce.com/hc/en-us/articles/360038986372-Classic-Builder-Pre-Launch-Checklist">Classic Builder Pre-Launch Checklist</a>　·　材料 <code>983A9EC8</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-WL1"># W · 三天内上线一个单页官网
 
@@ -850,7 +1015,10 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**按页面功能逐项检查。** 先查所有页面都得用的地址和链接，再看有没有表单、脚本或统计工具。每多接入一项，就多试一项。
+**按页面功能逐项检查。** 同一个目标可能藏在文字、按钮和图片里。把每个入口都点一遍，对照最后打开的地址。页面有表单时，还要查提交结果去了哪里。
+
+- 落地页 → 逐个点击核对 → 链接去向（Test Page Links · `redirect to the right`）
+- 落地页 → 有表单才检查 → 字段与提交（Double-check Your Form Fields · `added a form`）
 
 ## 做法
 
@@ -874,8 +1042,16 @@ select option:disabled{color:#70867f}
 
 **你来定**　哪个网址是正式试用入口，哪些跳转是预期行为。
 
-**怎样验收**　交回入口位置、预期目标、实际目标与复测状态。静态地址正确不能当作实际打开成功。</textarea><template id="card-WL2"><div class="meta"><span>WL2　·　局部补充　·　从功能追问实际用处</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">把首屏的功能清单改成一句用户看得懂的话</h2><p class="lead">首屏写了好几个功能，读完还是不知道这东西能帮我做什么。</p><h2>结构</h2>
-<p><strong>从功能追问实际用处。</strong> 把自己放在第一次来访的人那一边。每看到一个功能，就追问“那对我有什么用？”能用事实回答的那句，往往更适合放在首屏。</p>
+**怎样验收**　每个异常都能对回具体入口。核过地址和实际点开两种状态分开写。
+
+**交回格式**　入口位置｜预期地址｜实际去向｜异常修订｜复测状态
+
+**材料不足**　只能读到静态链接时，给出地址差异和待点击清单。跳转结果保留为未测。</textarea><template id="card-WL2"><div class="meta"><span>WL2　·　局部补充　·　从功能追问实际用处</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">把首屏的功能清单改成一句用户看得懂的话</h2><p class="lead">首屏写了好几个功能，读完还是不知道这东西能帮我做什么。</p><h2>结构</h2>
+<p><strong>从功能追问实际用处。</strong> 对着一句功能介绍连问两次“那又怎样”。先说用户现在能做什么，再说省掉了哪件麻烦事。第二个答案往往更适合放在首屏。</p>
+<ul>
+<li>产品功能 → 让用户能做 → 具体动作（So What 示例 · <code>edit simultaneously</code>）</li>
+<li>具体动作 → 追问实际改变，得到 → 用户收益（So What 示例 · <code>human payoff</code>）</li>
+</ul>
 <h2>做法</h2>
 <ul>
 <li>先写清谁在什么情况下能得到什么结果。只读第一句话，看看能不能说出产品是做什么的。（One-Sentence Value Proposition）</li>
@@ -890,7 +1066,9 @@ select option:disabled{color:#70867f}
 <p><strong>接手材料</strong>　现有首屏、产品功能说明和能佐证用途的截图</p>
 <p><strong>AI 先做</strong>　找出首屏里只列功能却没说明用途的一句。根据已知使用者和截图改成一句能看懂的用途说明，再补一句与现有试用动作一致的按钮文案。</p>
 <p><strong>你来定</strong>　最想服务哪类访客，哪些效益有数据支持。</p>
-<p><strong>怎样验收</strong>　交回原句、替换句和证据位置。未经测量的提速比例、排名和客户评价不得写进文案。</p>
+<p><strong>怎样验收</strong>　陌生人只看这一句也能说出产品有什么用。按钮文案和点击后的实际动作相符。</p>
+<p><strong>交回格式</strong>　原句｜可证实的用途｜替换句｜证据位置｜按钮文案</p>
+<p><strong>材料不足</strong>　没有效果数据时就写能演示的动作，去掉量化承诺。按钮只描述已确认的下一步。</p>
 <details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 1　可执行性 2　目标与依据 2　检查与修正 1　可对照示例 2</small><p>示例逐层从功能推到收益并要求有依据。只解决文案，不涵盖实现和部署。</p></details><div class="src"><p><strong>来源</strong>　Christopher Hoeben · DEV Community · <a rel="noopener noreferrer" target="_blank" href="https://dev.to/unfairhq/how-to-write-a-high-converting-saas-landing-page-as-a-solo-founder-no-copywriter-needed-5g8m">How to Write a High-Converting SaaS Landing Page as a Solo Founder (No Copywriter Needed)</a>　·　材料 <code>A7EF611F</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-WL2"># W · 三天内上线一个单页官网
 
@@ -914,7 +1092,10 @@ select option:disabled{color:#70867f}
 
 ## 结构
 
-**从功能追问实际用处。** 把自己放在第一次来访的人那一边。每看到一个功能，就追问“那对我有什么用？”能用事实回答的那句，往往更适合放在首屏。
+**从功能追问实际用处。** 对着一句功能介绍连问两次“那又怎样”。先说用户现在能做什么，再说省掉了哪件麻烦事。第二个答案往往更适合放在首屏。
+
+- 产品功能 → 让用户能做 → 具体动作（So What 示例 · `edit simultaneously`）
+- 具体动作 → 追问实际改变，得到 → 用户收益（So What 示例 · `human payoff`）
 
 ## 做法
 
@@ -938,7 +1119,11 @@ select option:disabled{color:#70867f}
 
 **你来定**　最想服务哪类访客，哪些效益有数据支持。
 
-**怎样验收**　交回原句、替换句和证据位置。未经测量的提速比例、排名和客户评价不得写进文案。</textarea>
+**怎样验收**　陌生人只看这一句也能说出产品有什么用。按钮文案和点击后的实际动作相符。
+
+**交回格式**　原句｜可证实的用途｜替换句｜证据位置｜按钮文案
+
+**材料不足**　没有效果数据时就写能演示的动作，去掉量化承诺。按钮只描述已确认的下一步。</textarea>
 <script>
 const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('[data-key]')],keys=buttons.map(b=>b.dataset.key);
 let primary=keys.includes(location.hash.slice(1))?location.hash.slice(1):keys[0],secondary=primary===keys[1]?keys[2]:keys[1],dual=false,timer;

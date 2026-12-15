@@ -6,6 +6,7 @@
 /*.zip
 !/vision-experience-0.2.zip
 !/vision-experience-0.3.zip
+!/vision-experience-0.4.zip
 
 # Local tools and secrets
 __pycache__/

@@ -59,7 +59,7 @@ def load_cards(folder, x, order):
         assert re.findall(r"^## (.+)$", body, re.M) == ["结构", "做法", "用于任务 "+x, "接着当前对话做"]
         assert body.startswith("## 结构\n\n**"+r["组织结构"]+"。**")
         assert all(body.count(t) == 1 for t in ["**先试试**", "**注意**"])
-        assert len(re.findall(r"^- .+（[^（）]+）$", body, re.M)) >= 3 and "待补原文" not in raw
+        assert len(re.findall(r"^- .+（[^（）]+）$", body.split("## 做法")[1].split("## 用于任务")[0], re.M)) >= 3 and "待补原文" not in raw
         assert raw.count("](http") == 1 and ref.startswith("**来源**")
         assert f"[{r['原题']}]({r['原链接']})" in ref and r["材料ID"] in ref
         assert r["作者或机构"] in ref and r["核对日期"] in ref
@@ -80,7 +80,7 @@ def build(x):
     fname = name.replace(" ", "")+"方法集.html"
     intro = guidance.split("\n\n")[0]
     heading = name + (" " if x == "S" else "") + "方法集"
-    index = [f"# {heading} · {x}-0.3", "", task.split("\n\n")[1], "",
+    index = [f"# {heading} · {x}-0.4", "", task.split("\n\n")[1], "",
         f"[把当前进度交给 AI](../../继续协作.html#{x})　·　[协作适用性](../../docs/协作适用性.md)", "",
         f"[打开离线阅读页]({fname})　·　[共同任务](任务-{x}.md)　·　[使用说明](使用说明.md)　·　[材料筛选表](材料筛选.csv)",
         "", intro, "", f"本批有 {len(full)} 套完整方法和 {len(local)} 项局部补充。筛选表收录 {total} 条线索，其中 {scored} 条有足够的正文可供评分，其余 {total-scored} 条暂时留空。下面按使用场合选。"]

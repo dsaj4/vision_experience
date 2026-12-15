@@ -62,16 +62,14 @@ class Model:
             raise Unavailable("bad_model_output") from None
 
     def search(self, query):
-        content = ("Search the web for these public keywords. Prefer original, practical guides "
-                   "from universities, official documentation or professional bodies. "
-                   "Return OK only.\n" + query)
+        content = "请联网搜索：" + query + "。列出相关原始网页的标题，优先英文权威实操指南。"
         for multi in ([True, False] if self._multi else [False]):
             path = "multimodal-generation/generation" if multi else "text-generation/generation"
             body = {
                 "input": {"messages": [{"role": "user", "content": [{"text": content}] if multi else content}]},
                 "parameters": {
                     "result_format": "message", "enable_thinking": False,
-                    "enable_search": True, "max_tokens": 48,
+                    "enable_search": True, "max_tokens": 100,
                     "search_options": {"forced_search": True, "enable_source": True},
                 },
             }

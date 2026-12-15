@@ -1,0 +1,160 @@
+"""Stateless discovery. The client owns the conversation, the catalog stays read-only."""
+from concurrent.futures import ThreadPoolExecutor
+import time
+
+from .context import fallback, interpret, rewrite, sanitize
+from .evidence import Evidence, review
+from .library import candidate
+from .method import compose, local_evidence, requested_diagram, reviewed_fallback
+from .model import Model
+from .net import Unavailable, stamp
+from .reader import read_all
+from .search import search, shortlist
+
+ERRORS = {
+    "no_model": "没有配置服务端模型，无法进行语义检索与提炼。",
+    "query_filtered": "检索词未通过隐私检查，没有对外搜索。",
+    "bad_model_output": "模型未返回可用的结构化内容。",
+    "no_primary": "没有一篇来源提供可核对的完整方法。",
+    "thin": "主来源能支持的步骤不足。",
+    "unsupported_step": "有关键步骤无法对应到原文做法。",
+    "incomplete": "缺少可执行的步骤或交接内容。",
+}
+
+
+def validate_request(payload):
+    if not isinstance(payload, dict) or not set(payload).issubset({"context", "history", "include_supplements"}):
+        raise ValueError("只接收 context、history 和 include_supplements。")
+    context, history = payload.get("context"), payload.get("history", [])
+    if not isinstance(context, str) or not context.strip() or len(context) > 6000:
+        raise ValueError("请用 1 至 6000 字描述目标。")
+    if (not isinstance(history, list) or len(history) > 8
+            or any(not isinstance(s, str) or len(s) > 6000 for s in history)):
+        raise ValueError("history 只可包含前面 8 轮以内的用户描述。")
+    supplements = payload.get("include_supplements", False)
+    if not isinstance(supplements, bool):
+        raise ValueError("include_supplements 需要布尔值。")
+    return [sanitize(s) for s in [*history, context]], supplements
+
+
+def discover(payload, *, library=True, offline=False, model=None, emit=lambda event: None):
+    messages, supplements = validate_request(payload)
+    model = model or Model(offline)
+    start = time.monotonic()
+    trace = {"started_at": stamp(), "mode": "offline" if offline else "live", "searches": [],
+             "leads": [], "issues": [], "library": {"enabled": library}, "stages": []}
+    result = {"method": None, "agent": None, "sources": [], "evidence": [], "trace": trace}
+    def update(stage, text, **fields):
+        trace["stages"].append({"name": stage, "at": stamp()})
+        emit({"type": "progress", "stage": stage, "text": text, **fields})
+
+    def problem(stage, exc):
+        code = str(exc)
+        trace["issues"].append({"stage": stage, "code": code,
+                                "detail": ERRORS.get(code, f"服务未能完成这一步（{code}）。")})
+
+    def finish(status, notice):
+        trace.update(seconds=round(time.monotonic() - start, 2), usage=model.usage)
+        return {**result, "status": status, "notice": notice}
+
+    update("understand", "梳理你要完成的事和眼下的条件")
+    try:
+        task = interpret(model, messages)
+        trace["understanding"] = "semantic"
+    except Unavailable as exc:
+        problem("understand", exc)
+        trace["understanding"] = "limited"
+        task = fallback(messages)
+    queries, alternate = task.pop("queries", []), task.pop("alternate", "")
+    if alternate and len(queries) < 3:
+        queries.insert(1, {"angle": "method", "q": alternate})
+        alternate = ""
+    result["task"] = task
+    if not task["clear"]:
+        return finish("needs_context", task["question"])
+
+    update("plan", "确定检索方向", task=task, queries=queries)
+    evidence = Evidence()
+    documents, seen = [], set()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        lookup = pool.submit(candidate, task, messages, enabled=library, supplements=supplements)
+        for cycle in (1, 2):
+            if not queries or offline:
+                break
+            update("search", "检索公开经验" if cycle == 1 else "关键依据不足，换一组词再查一次",
+                   queries=queries)
+            logs, rows = search(model, queries, cycle)
+            trace["searches"].extend(logs)
+            trace["leads"].extend(rows)
+            picks = shortlist(rows, seen, 8 if cycle == 1 else 5)
+            if picks:
+                update("read", f"去重后打开 {len(picks)} 个原文入口")
+                docs = read_all(picks, documents)
+                documents.extend(docs)
+                if docs:
+                    update("verify", f"核对 {len(docs)} 份正文的出处、步骤与适用条件")
+                    try:
+                        evidence.extend(review(model, task, docs))
+                    except Unavailable as exc:
+                        problem("verify", exc)
+                        break
+            if (evidence.has_route() or cycle == 2
+                    or all(log["status"] == "error" for log in logs)):
+                break
+            if not alternate:
+                try:
+                    alternate = rewrite(model, task, queries, messages)
+                except Unavailable as exc:
+                    problem("rewrite", exc)
+                    break
+            if not alternate:
+                break
+            queries = [{"angle": "method", "q": alternate}]
+        local, match_reason = lookup.result()
+    trace["library"].update(reason=match_reason, id=local["id"] if local else None)
+    if local and local["scope"] != "full":
+        result["supplement"] = {k: v for k, v in local.items() if k != "relations"}
+        local = None
+    if local:
+        local_evidence(local, evidence)
+    method, agent = None, None
+    if (evidence.has_route() and not offline and trace["understanding"] == "semantic"):
+        update("compose", "把有依据的动作串成方法，整理人和 AI 的分工")
+        try:
+            method, agent = compose(model, task, evidence, local, update)
+        except Unavailable as exc:
+            problem("compose", exc)
+    if local and not method:
+        method, agent = reviewed_fallback(local)
+        trace["reviewed_fallback"] = True
+
+    result.update(method=method, agent=agent)
+    used = set(agent["references"]) if agent else set()
+    for point in evidence.points.values():
+        result["evidence"].append({**point, "used": point["ref"] in used})
+    used_sources = {p["source"] for p in result["evidence"] if p["used"]}
+    for key, source in evidence.sources.items():
+        result["sources"].append({**source, "used": key in used_sources})
+    result["sources"].sort(key=lambda x: (x["key"] != (method or {}).get("primary"), not x["used"]))
+    logs = trace["searches"]
+    trace["network"] = ("not_requested" if not logs else "error" if all(
+        log["status"] == "error" for log in logs) else "partial" if any(
+        log["status"] == "error" for log in logs) else "ok")
+    if method:
+        if requested_diagram(messages[-1]):
+            result["diagram"] = (local["relations"] if local and method["primary"] == local["id"] else
+                                 [{"from": a["title"], "label": "应用顺序", "to": b["title"], "refs": a["refs"]}
+                                  for a, b in zip(method["steps"], method["steps"][1:])])
+        if any(s["used"] and s["origin"] == "live" for s in result["sources"]):
+            return finish("ready", "实时提炼 · 待审")
+        return finish("ready", "已审来源 · 本轮应用建议")
+    if trace["issues"]:
+        issue = trace["issues"][-1]
+        status = "evidence_gap" if issue["code"] in (
+            "unsupported_step", "no_primary", "incomplete", "thin", "query_filtered") else "model_unavailable"
+        return finish(status, issue["detail"])
+    if trace["network"] == "error" or (not documents and trace["leads"] and all(
+            row.get("code") in ("network", "dns", "timeout") for row in trace["leads"]
+            if row.get("code")) and any(row.get("code") for row in trace["leads"])):
+        return finish("network_error", "搜索或原文网络连接失败，这轮未取得可核查的经验。")
+    return finish("evidence_gap", evidence.gap or "暂时缺少可核对的完整做法。以下线索不能当作方法依据。")

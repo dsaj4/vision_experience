@@ -6,7 +6,7 @@ import re
 import socket
 import time
 from dataclasses import dataclass
-from urllib.parse import quote, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import quote, urljoin, urlsplit, urlunsplit
 
 import certifi
 import requests
@@ -18,7 +18,7 @@ MAX_BODY = 3 * 1024 * 1024
 MAX_HOPS = 3
 PROVIDERS = {
     "dashscope.aliyuncs.com", "www.bing.com", "api.openalex.org", "api.crossref.org",
-    "dns.google", "cloudflare-dns.com",
+    "dns.google", "cloudflare-dns.com", "dns.alidns.com", "search.yahoo.co.jp",
 }
 
 
@@ -129,7 +129,8 @@ def resolve(host, deadline):
     if values and not all(ipaddress.ip_address(v) in ipaddress.ip_network("198.18.0.0/15")
                           for v in values):
         return checked_ips(values)
-    for endpoint in ("https://dns.google/resolve", "https://cloudflare-dns.com/dns-query"):
+    for endpoint in ("https://dns.google/resolve", "https://dns.alidns.com/resolve",
+                     "https://cloudflare-dns.com/dns-query"):
         try:
             response = provider(endpoint, params={"name": host, "type": "A"},
                                 accept="application/dns-json", limit=65536,

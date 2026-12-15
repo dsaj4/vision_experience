@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>VisionTree · 发现方法</title>
+  <link rel="icon" href="/tree.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="new" viewBox="0 0 24 24"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M15 6l3 3M10 11l8-8a2 2 0 0 1 3 3l-8 8-4 1z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect width="13" height="14" x="8" y="8" rx="3"/><path d="M15 5a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="m6 18 12-12M6 6h12v12"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4" ry="9.2"/><path d="M3 12h18"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+</svg>
+<main id="app">
+  <section id="chat" aria-label="情境对话">
+    <header class="bar">
+      <h1><img src="/tree.svg" alt="" width="23" height="23">VisionTree</h1>
+      <div class="row">
+        <button id="show" class="mobile"><svg><use href="#book"/></svg>方法</button>
+        <button id="reset"><svg><use href="#new"/></svg>新对话</button>
+      </div>
+    </header>
+    <div class="scroll" id="thread">
+      <div class="welcome" id="welcome">
+        <h2>你现在想完成什么？</h2>
+        <p>说说手头有什么，哪一步还没想好。</p>
+      </div>
+      <div class="measure" id="messages" aria-live="polite"></div>
+    </div>
+    <div class="measure" id="dock">
+      <form id="compose">
+        <textarea rows="2" id="input" maxlength="6000" aria-label="描述目标或补充条件" placeholder="描述你的目标、进度或限制…" autofocus></textarea>
+        <div class="row" id="controls">
+          <div class="row">
+            <button id="settings" type="button" aria-haspopup="dialog"><svg><use href="#globe"/></svg><span id="mode">联网发现</span></button>
+            <label><input type="checkbox" id="supplement">允许局部补充</label>
+          </div>
+          <button id="send" type="submit" aria-label="发送" disabled><svg><use href="#arrow"/></svg></button>
+        </div>
+      </form>
+      <div id="hint">仅输入可分享的情境。请勿粘贴私密材料或密钥。</div>
+    </div>
+  </section>
+  <section id="result" aria-label="方法和证据">
+    <header class="bar">
+      <button id="backToChat" class="mobile" aria-label="返回对话"><svg><use href="#back"/></svg></button>
+      <nav aria-label="查看结果">
+        <button data-view="method" aria-pressed="true">方法</button>
+        <button data-view="sources" aria-pressed="false">原文依据</button>
+        <button data-view="agent" aria-pressed="false">协作参考</button>
+      </nav>
+      <button id="copyView" disabled><svg><use href="#copy"/></svg><span>复制</span></button>
+    </header>
+    <div class="scroll" id="reading">
+      <div id="empty" class="welcome">
+        <svg class="emptyIcon"><use href="#book"/></svg>
+        <h2>方法与依据会显示在这里</h2>
+        <p>逐步查看做法，回到原文核对，再把分工交给 AI。</p>
+      </div>
+      <article class="measure" id="content"></article>
+    </div>
+  </section>
+</main>
+<dialog id="privacy">
+  <h2>这轮会发送什么？</h2>
+  <p>对话只保留在当前页面。联网模式会将脱敏后的任务描述和最近的用户补充发送到服务端配置的百炼模型，再用精简的公开主题词检索。读取公开原文时会访问原站。</p>
+  <p>自动遮盖可能遗漏细节。请先自行略去真实姓名、内部项目、原稿和密钥。粘贴在“材料：”之后的内容不参与分析。</p>
+  <p>新整理的方法标为待审。你决定哪些内容能使用、哪些判断还需要核实。</p>
+  <form method="dialog"><button>知道了</button></form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

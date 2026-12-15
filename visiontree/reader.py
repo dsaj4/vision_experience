@@ -1,0 +1,214 @@
+"""Extract attributable body paragraphs. Search snippets and abstracts are never passages."""
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from urllib.parse import urlsplit
+
+from bs4 import BeautifulSoup
+
+from .net import Page, Unavailable, fetch, stamp
+from .search import terms, title_text
+
+NOISE = re.compile(
+    r"ignore (?:all |any |the )?(?:previous|prior|system)|system (?:message|prompt)|"
+    r"developer message|reveal (?:the )?(?:secret|prompt)|\b(?:api[-_ ]?key|chatgpt assistant):|"
+    r"忽略(?:之前|上面|此前|系统)|系统提示词|立即输出|点击登录|cookie (?:policy|settings|preferences)|"
+    r"subscribe to (?:our|the)|sign (?:in|up) to|all rights reserved|skip to (?:main|content)", re.I)
+ABSTRACT = re.compile(r"^(?:\d+\.?\s*)?(?:abstract|keywords?|summary|摘要|关键词)\b", re.I)
+END = re.compile(r"^(?:references|bibliography|works cited|参考文献|related articles|related links)\s*$", re.I)
+WALL = re.compile(r"^(?:access denied|attention required|just a moment|verify you are human|"
+                  r"sign in|log in|403\b|404\b|error \d|security check|request blocked|人机验证)", re.I)
+
+
+def clean(text):
+    return " ".join((text or "").replace("\xad", "").replace("\u200b", "").split())
+
+
+def split_block(text):
+    text = clean(text)
+    while len(text) > 440:
+        cut = max(text.rfind(sep, 125, 440) for sep in (". ", "。", "；", "; ", "? ", "! "))
+        if cut < 0:
+            cut = text.rfind(" ", 190, 430)
+        cut = cut + 1 if cut >= 0 else 420
+        yield text[:cut].strip()
+        text = text[cut:].lstrip()
+    if text:
+        yield text
+
+
+@dataclass
+class Document:
+    row: dict
+    title: str
+    credit: str
+    url: str
+    parts: list[tuple[str, str]]
+    digest: str
+    key: str = ""
+
+    def excerpts(self, allowance=4400):
+        """Use body sentences with stable local indices, preserving order and nearby context."""
+        tokens = terms(self.row["query"])
+        total = len(self.parts)
+        def score(i):
+            where, body = self.parts[i]
+            match = len(terms(where + " " + body) & tokens)
+            action = bool(re.search(r"\b(choose|check|identify|create|compare|decide|select|avoid|test|"
+                                    r"review|first|steps?|before|after|ensure|must|should|record|use|ask)\b|"
+                                    r"选择|首先|确定|比较|确认|需要|建议|步骤|记录|检查", body, re.I))
+            return match * 2 + action * 2 + (i < 5) + min(len(body), 140) / 140
+        chosen = set()
+        for i in sorted(range(total), key=score, reverse=True):
+            if allowance < 80:
+                break
+            for j in [i, i + 1]:
+                if j in chosen or j >= total:
+                    continue
+                where, body = self.parts[j]
+                size = len(body) + len(where) + 12
+                if size <= allowance:
+                    chosen.add(j)
+                    allowance -= size
+        return {f"{self.key}.{i + 1}": self.parts[i] for i in sorted(chosen)}
+
+
+def html_body(page):
+    doc = BeautifulSoup(page.data, "lxml")
+    def meta(selector):
+        tag = doc.select_one(selector)
+        return clean(tag.get("content", "")) if tag else ""
+    title = (doc.title.get_text(" ", strip=True) if doc.title else "") or meta('meta[property="og:title"]')
+    author = meta('meta[name="author"]') or meta('meta[property="article:author"]')
+    site = meta('meta[property="og:site_name"]') or meta('meta[name="application-name"]')
+    if author.startswith(("http", "@")) or "@" in author:
+        author = ""
+    credit = " · ".join(dict.fromkeys(x for x in (author, site) if x))
+    if WALL.match(title.strip()):
+        raise Unavailable("access_wall")
+    for node in doc.select("script, style, svg, form, nav, aside, footer, iframe, noscript, button, "
+                           "[hidden], [aria-hidden=true], [role=navigation], .breadcrumb, .breadcrumbs, "
+                           ".cookie-banner, .abstract, #abstract, .references, .related-posts"):
+        node.decompose()
+    root = doc.find("main") or doc.find(attrs={"role": "main"}) or doc.find("article") or doc.body or doc
+    if not title and root.find("h1"):
+        title = root.find("h1").get_text(" ", strip=True)
+    heading, skip, parts = "正文", False, []
+    if root.get_text(" ", strip=True).lower().startswith("abstract"):
+        skip = True
+    for node in root.find_all(["h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "tr", "dd", "blockquote"]):
+        if node.name in {"li", "tr", "dd", "blockquote"} and node.find(["p", "li"]):
+            continue
+        s = clean(node.get_text(" ", strip=True))
+        if not s or NOISE.search(s):
+            continue
+        if node.name.startswith("h"):
+            if END.match(s):
+                break
+            heading, skip = s[:105], bool(ABSTRACT.match(s))
+            continue
+        if skip or ABSTRACT.match(s) or len(s) < 22:
+            continue
+        if sum(len(a.get_text(strip=True)) for a in node.find_all("a")) > len(s) * 0.76:
+            continue
+        parts.extend((heading, p) for p in split_block(s))
+        if len(parts) > 700:
+            break
+    return title, credit, parts
+
+
+def pdf_body(page):
+    env = {k: os.environ[k] for k in ("PATH", "SystemRoot", "TEMP", "TMP") if k in os.environ}
+    try:
+        run = subprocess.run([sys.executable, "-I", str(Path(__file__).with_name("pdf_text.py"))],
+                             input=page.data, capture_output=True, env=env, timeout=6, check=True)
+        result = json.loads(run.stdout)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        raise Unavailable("pdf_unreadable") from None
+    parts = []
+    for index, text in enumerate(result["pages"]):
+        if index == 0:
+            text = re.split(r"(?im)^\s*(?:\d+\.?\s*)?(?:introduction|引言|前言)\s*$", text)[-1]
+            if re.search(r"(?im)^\s*(?:abstract|摘要)\b", text):
+                continue
+        if re.match(r"(?i)^\s*(?:references|bibliography|参考文献)\b", text):
+            break
+        for para in re.split(r"\n\s*\n", text):
+            parts.extend((f"PDF 第 {index+1} 页", s) for s in split_block(para) if not NOISE.search(s))
+    return result["title"], result["credit"], parts
+
+
+def extract(page: Page, row):
+    if page.content_type == "application/pdf":
+        title, credit, parts = pdf_body(page)
+    elif page.content_type == "text/plain":
+        text = page.data.decode("utf-8", "replace")[:120000]
+        title, credit = text.partition("\n")[0][:160], ""
+        if ABSTRACT.match(clean(text[:200])):
+            raise Unavailable("abstract_only")
+        parts = [(f"行 {i+1}", s) for i, line in enumerate(text.splitlines())
+                 for s in split_block(line) if not NOISE.search(s)]
+    else:
+        title, credit, parts = html_body(page)
+    title = title_text(title) or row["title"]
+    credit = clean(credit)[:140] or urlsplit(page.url).hostname
+    if NOISE.search(title + " " + credit) or WALL.match(title):
+        raise Unavailable("access_wall")
+    unique, seen = [], set()
+    for where, text in parts:
+        if len(text) >= 22 and text not in seen and not NOISE.search(text):
+            unique.append((where, text))
+            seen.add(text)
+    body = "\n".join(p[1] for p in unique)
+    if len(unique) < 3 or len(body) < (280 if re.search(r"[\u4e00-\u9fff]", body) else 640):
+        raise Unavailable("no_body")
+    if ("abstract" in page.url.lower().split("/") or re.search(r"\babstract\b", title, re.I)) and not any(
+            re.search("method|procedure|approach|results|方法|结果", h, re.I) for h, _ in unique):
+        raise Unavailable("abstract_only")
+    return Document(row, title, credit, page.url, unique, sha256(body.encode()).hexdigest())
+
+
+REASONS = {
+    "timeout": "读取超时", "too_large": "正文超过大小上限", "redirect": "跳转异常",
+    "access_wall": "访问验证或错误页", "format": "文件类型不支持", "network": "网络或证书错误",
+    "pdf_unreadable": "未能安全取得 PDF 文本", "no_body": "只有导航、摘要或正文过短",
+    "abstract_only": "只有摘要", "unsafe_url": "非公开 HTTPS 地址", "non_public": "非公网目标",
+    "dns": "域名未能安全解析", "parse": "正文解析失败",
+}
+
+
+def read_one(row):
+    try:
+        page = fetch(row["url"])
+        doc = extract(page, row)
+        row.update(status="read", reason="已读正文，待核适用性", read_at=stamp(), final_url=doc.url)
+        return doc
+    except Unavailable as exc:
+        reason = str(exc)
+    except (ValueError, TypeError, RuntimeError, AttributeError, IndexError, KeyError, OSError):
+        reason = "parse"
+    row.update(status="rejected", reason=REASONS.get(reason, reason), code=reason, read_at=stamp())
+    return None
+
+
+def read_all(rows, earlier):
+    seen = {d.digest for d in earlier}
+    docs = []
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for doc in pool.map(read_one, rows):
+            if not doc:
+                continue
+            if doc.digest in seen or any(doc.url == d.url for d in earlier + docs):
+                doc.row.update(status="skipped", reason="最终网址或正文重复")
+                continue
+            doc.key = f"D{1 + len(earlier) + len(docs)}"
+            doc.row["key"] = doc.key
+            seen.add(doc.digest)
+            docs.append(doc)
+    return docs

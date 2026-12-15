@@ -27,10 +27,13 @@ def verify():
     for cmd in (
         (PY, "-m", "pip", "check"),
         ("node", "--check", "handoff/assist.js"),
+        ("node", "--check", "handoff/demo.js"),
+        ("node", "--check", "dataset-tools/demo-panels.js"),
         ("node", "--check", "visiontree/ui/app.js"),
         (PY, "-m", "unittest", "discover", "-s", "tests", "-q"),
         (PY, "dev/check_ui.py"),
         (PY, "dataset-tools/pack.py", "--check"),
+        (PY, "dev/check_demo.py"),
         (PY, "sources/audit.py"),
     ):
         print("\n>", " ".join((Path(cmd[0]).name, *cmd[1:])), flush=True)

@@ -9,6 +9,8 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from zipfile import ZipFile
 
+from handoff.release import ARCHIVE
+
 from handoff.discover import discover, fetch
 from handoff.read import load, select
 
@@ -49,9 +51,10 @@ class CollaborationTests(unittest.TestCase):
         self.assertGreater(self.db["reviews"]["P2"]["total"],self.db["reviews"]["P6"]["total"])
 
     def test_reader_and_bundle(self):
-        with ZipFile(ROOT/"vision-experience-0.5.1.zip") as bundle:
+        with ZipFile(ROOT/ARCHIVE) as bundle:
             for p in ("继续协作.html","协作工具.html","handoff/conversations.json","handoff/excerpts.json",
                       "handoff/cases.json","handoff/assist.js","handoff/discover.py",
+                      "handoff/demo.js","handoff/replays.json","handoff/demo-notes.json",
                       "docs/协作适用性.md","handoff/examples/W10.md","handoff/examples/L2.md"):
                 self.assertEqual(bundle.read(p),(ROOT/p).read_bytes().replace(b"\r\n",b"\n"))
             html = bundle.read("协作工具.html").decode()
@@ -61,7 +64,7 @@ class CollaborationTests(unittest.TestCase):
                 self.assertIn(row["这轮目标"],html)
 
     def test_chat_sources_and_conversations(self):
-        with ZipFile(ROOT/"vision-experience-0.5.1.zip") as bundle:
+        with ZipFile(ROOT/ARCHIVE) as bundle:
             html = bundle.read("继续协作.html").decode()
             self.assertNotIn("@@", html)
             self.assertIn(bundle.read("handoff/assist.js").decode().strip(), html)

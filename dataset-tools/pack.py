@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 from handoff.discover import plan
 from handoff.extract import parse_body, reading_copy
 from handoff.paper import compile_paper
+from handoff.release import ARCHIVE, VERSION
 SCENARIOS = [
     ("W", "网站开发", "website-development"),
     ("P", "论文写作", "paper-writing"),
@@ -21,7 +22,6 @@ SCENARIOS = [
 ]
 REVIEW = "docs/网站与汇报-人工复核.md"
 INDEX = "方法总索引.csv"
-ARCHIVE = "vision-experience-0.5.1.zip"
 DATA = "handoff/dataset.json"
 EXAMPLES = ("W2", "W10", "P2", "L2", "S2")
 RATINGS = "handoff/协作评审.csv"
@@ -57,7 +57,8 @@ def collect():
              "handoff/README.md", "handoff/read.py", "sources/README.md", "sources/原文索引.csv",
              "sources/download.py", "sources/requirements.txt", RATINGS, "handoff/assist.js",
              "handoff/cases.json", "handoff/discover.py", "docs/协作适用性.md",
-             "handoff/excerpts.json", "handoff/conversations.json",
+             "handoff/excerpts.json", "handoff/conversations.json", "handoff/demo.js", "handoff/release.py",
+             "handoff/replays.json", "handoff/demo-notes.json",
              "handoff/extract.py", "docs/方法提炼指南.md", "docs/单篇提炼指令.md",
              "sources/audit.py", "sources/人工定位.csv", "handoff/paper.py",
              "paper-writing/协作参考.md", "docs/从原文到写作路线.md"]
@@ -67,9 +68,11 @@ def collect():
         sources = {row["方法"]: row for row in entries}
         assert len(entries) == len(sources)
     paths.extend("sources/"+s["公开副本"] for s in sources.values() if s["公开副本"])
-    guide = ["# VisionTree 0.5.1 · 阶段一展示", "",
-             "解压后打开[模拟对话](继续协作.html)。左侧切换论文、网站或汇报情境，右侧对照原文和方法论。"
-             "标题链接到原站。输入框按本地规则匹配，不会发给模型。", "",
+    guide = [f"# VisionTree {VERSION} · 阶段一展示", "",
+             "解压后打开[模拟对话](继续协作.html)。从中国近代增长论文开始，在左下角切换实测案例。"
+             "多轮对话点「继续回放」。右侧可核对原文、查看执行步骤、生成协作指令和下载交付 JSON。", "",
+             "回放来自历史测试，解说与交付建议经编辑整理。离线页面不调用模型或执行检索。"
+             "论文、网站和汇报标签保留模拟对话和本地匹配。点击外部原文链接才会访问原站。", "",
              "从[论文写作](协作工具.html#P)进入四条写作路线。可以先读一种写法，或直接用自己的材料。路线和示例由团队整理。"
              "详情见[整理说明](docs/从原文到写作路线.md)和[协作参考](paper-writing/协作参考.md)。", "",
              "整理经验时打开[方法提炼](方法提炼.html)，先看一张卡怎样从原文走到当前任务，再试着换一篇材料。另有[提炼指南](docs/方法提炼指南.md)和[可复制指令](docs/单篇提炼指令.md)。", "",
@@ -204,6 +207,23 @@ def export_files(index):
             copy = source["公开副本"]
             passages[key] = dict(text=excerpts[key], copy=("sources/"+copy if copy else ""))
     fields.update(PASSAGES=script_json(passages), STORIES=script_json(stories))
+    replays = json.loads(read(ROOT/"handoff/replays.json"))
+    notes = json.loads(read(ROOT/"handoff/demo-notes.json"))
+    assert replays.keys() == notes.keys()
+    for key, recording in replays.items():
+        assert len(recording["turns"]) == len(notes[key]["turns"]) > 0
+        for row, story in zip(recording["turns"], notes[key]["turns"]):
+            assert row["input"] and story["reply"]
+            if row["status"] == "ready":
+                if "steps" in row:
+                    assert len(story["steps"]) == len(row["steps"]) >= 2
+                    assert all(s["source"] in {p["key"] for p in row["sources"]} for s in row["steps"])
+                else:
+                    assert row["primary"] in data["methods"]
+            else:
+                assert "primary" not in row
+    fields.update(REPLAYS=script_json(replays), NOTES=script_json(notes), DEMO=read(ROOT/"handoff/demo.js"),
+                  PANELS=read(ROOT/"dataset-tools/demo-panels.js"), PANELSTYLE=read(ROOT/"dataset-tools/demo-panels.css"))
     html = re.sub(r"@@([A-Z]+)@@", lambda m: fields[m[1]], read(ROOT/"dataset-tools/demo.html.in"))
     files[PAGE] = (html+"\n").encode()
     reading = {}

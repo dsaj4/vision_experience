@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<title>模拟对话 · VisionTree</title>
+<title>模拟对话与交付 · VisionTree</title>
 <style>
 :root{--bg:#fff;--fg:#202021;--secondary:#55575c;--muted:#707278;--line:#e7e7e8;--faint:#f7f7f8;--bubble:#f2f2f3;--accent:#28634b;--quote:#c8cbcd;--shadow:0 8px 28px #0000000c,0 2px 6px #00000005;--head:60px;color-scheme:light}
 *{box-sizing:border-box}
@@ -143,6 +143,7 @@ dialog .bar strong{font-size:14px}
 @media(prefers-color-scheme:dark){
  :root{--bg:#202123;--fg:#ececec;--secondary:#c6c7c9;--muted:#a8aaad;--bubble:#303134;--faint:#292a2c;--line:#393b40;--quote:#56595d;--accent:#8fd3b4;--shadow:0 6px 18px #0002;color-scheme:dark}
 }
+@@PANELSTYLE@@
 </style>
 </head>
 <body>
@@ -163,21 +164,34 @@ dialog .bar strong{font-size:14px}
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6 18 18M6 18 18 6"/></symbol>
 <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.5 7"/></symbol>
+<symbol id="i-work" viewBox="0 0 24 24"><path d="m3 6 1.4 1.4L7 4.6M10 6h11M3 12l1.4 1.4L7 10.6M10 12h11M3 18l1.4 1.4L7 16.6M10 18h11"/></symbol>
+<symbol id="i-package" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+<symbol id="i-nodes" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5m-7 5v-5h14v5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4c0 1.3.7 2 2 2h12c1.3 0 2-.7 2-2v-4"/></symbol>
 </svg>
 <main id="app" data-view="chat">
 <section id="chat" aria-label="模拟对话">
 <header class="bar">
 <h1><svg aria-hidden="true"><use href="#i-chat"/></svg>模拟对话</h1>
 <nav class="row" id="tasks" aria-label="任务场景">
+<button data-task="R">实测回放</button>
 <button data-task="P">论文写作</button>
 <button data-task="W">网站开发</button>
 <button data-task="S">汇报 PPT</button>
 </nav>
-<button id="mobileMatch">查看匹配<svg aria-hidden="true"><use href="#i-right"/></svg></button>
+<button id="mobileMatch">详情<svg aria-hidden="true"><use href="#i-right"/></svg></button>
 </header>
-<div id="log" class="scroll"><div role="log" aria-live="polite" aria-label="当前对话" class="chatwidth" id="messages"></div></div>
+<div id="log" class="scroll">
+<div class="chatwidth" id="replayHead" hidden>
+  <button id="openCases" aria-label="浏览实测案例"><span id="topic"></span><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+  <div id="stamp" class="caption"></div>
+</div>
+<div role="log" aria-live="polite" aria-label="当前对话" class="chatwidth" id="messages"></div>
+</div>
 <div id="dock">
 <form class="chatwidth" id="compose">
+<div id="cue" hidden></div>
 <textarea id="input" aria-label="描述你的进度，按回车匹配本地方法" placeholder="描述你的进度，匹配本地方法…" rows="1" maxlength="4000"></textarea>
 <div class="controls">
 <div class="row" style="min-width:0;gap:7px">
@@ -193,15 +207,21 @@ dialog .bar strong{font-size:14px}
 <div class="row" style="gap:6px">
 <button class="icon" type="button" id="reset" title="恢复原始模拟对话" aria-label="恢复原始模拟对话" hidden><svg aria-hidden="true"><use href="#i-reset"/></svg></button>
 <button type="submit" id="send" aria-label="发送并在本地匹配" disabled title="发送并在本地匹配"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+<button type="button" id="play" hidden></button>
 </div>
 </div>
 </form></div>
 </section>
-<section id="result" aria-label="原文与方法论">
+<section id="result" aria-label="原文、执行与交付">
 <header class="bar">
-<h1><button class="icon" id="back" aria-label="返回模拟对话"><svg aria-hidden="true"><use href="#i-left"/></svg></button><svg aria-hidden="true"><use href="#i-source"/></svg>原文与方法论</h1>
+<button class="icon" id="back" aria-label="返回模拟对话"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+<nav id="panels" class="row" aria-label="本轮详情">
+<button data-panel="method" aria-controls="methodView"><svg aria-hidden="true"><use href="#i-source"/></svg>原文与方法</button>
+<button data-panel="work" aria-controls="workView"><svg aria-hidden="true"><use href="#i-work"/></svg>执行步骤</button>
+<button data-panel="handoff" aria-controls="handoffView"><svg aria-hidden="true"><use href="#i-package"/></svg>交付内容</button>
+</nav>
 <div class="row actions">
-<button id="copyMethod" title="复制方法论及出处"><svg aria-hidden="true"><use href="#i-copy"/></svg>复制方法</button>
+<button class="icon" id="copyMethod" title="复制方法论及出处" aria-label="复制方法论及出处"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
 <div class="pop">
 <button id="moreBtn" class="icon" title="更多工具" aria-label="更多工具" aria-expanded="false" aria-controls="more"><svg aria-hidden="true"><use href="#i-more"/></svg></button>
 <nav id="more" class="menu" aria-label="更多工具" hidden>
@@ -211,18 +231,29 @@ dialog .bar strong{font-size:14px}
 </nav></div></div>
 </header>
 <div class="scroll" id="reading" tabindex="0">
-<section id="empty" hidden><h2>还需要一点信息</h2><p id="question"></p></section>
 <article id="content" aria-live="polite">
-<div class="caption"><svg aria-hidden="true"><use href="#i-page"/></svg>匹配原文<span class="separator"></span><span id="location"></span></div>
-<h2 id="sourceTitle"><a id="sourceLink" target="_blank" rel="noopener noreferrer"></a></h2>
-<div class="byline"><span id="author"></span><a id="local" target="_blank" rel="noopener noreferrer" hidden></a></div>
-<blockquote id="passage"><p id="original"></p><p id="translation"></p></blockquote>
+<div id="methodView">
+<section id="empty" hidden><h2 id="emptyTitle"></h2><p id="question"></p></section>
+<div id="paper">
 <section id="method">
-<div class="caption"><svg aria-hidden="true"><use href="#i-method"/></svg>方法论<span class="separator"></span>团队整理</div>
+<div id="badge" class="caption"></div>
 <h2 id="methodTitle"></h2><p id="principle"></p>
 <ol id="steps"></ol>
 <button id="routeLink" hidden></button>
 </section>
+<section id="origins">
+<div class="caption"><svg aria-hidden="true"><use href="#i-page"/></svg><span id="originCaption">原文依据</span><span class="separator"></span><span id="location"></span></div>
+<h2 id="sourceTitle"><a id="sourceLink" target="_blank" rel="noopener noreferrer"></a></h2>
+<div class="byline"><span id="author"></span><a id="local" target="_blank" rel="noopener noreferrer" hidden></a></div>
+<blockquote id="passage"><p id="original"></p><p id="translation"></p></blockquote>
+<div id="otherPoints"></div>
+</section>
+<p id="caseNote" class="note"></p>
+</div>
+<div id="methodNext"></div>
+</div>
+<section id="workView" hidden></section>
+<section id="handoffView" hidden></section>
 </article>
 </div>
 </section>
@@ -233,8 +264,12 @@ dialog .bar strong{font-size:14px}
 @@ENGINE@@
 </script>
 <script>
+@@DEMO@@
+</script>
+<script>
 'use strict'
 const db=@@DATA@@, examples=@@CASES@@, stories=@@STORIES@@, passages=@@PASSAGES@@
+const recordings=@@REPLAYS@@, notes=@@NOTES@@
 
 const $=id=>document.getElementById(id)
 const node=(tag,t='')=>{const b=document.createElement(tag);b.textContent=t;return b}
@@ -245,8 +280,8 @@ function icon(id){
   return svg
 }
 const tasks=[...document.querySelectorAll('[data-task]')]
-const selections={P:[],W:[],S:[]},chosen={},sessions=new Map()
-let active,session,current,methodText,menuTrigger,timer
+const selections={R:Demo.scenarios(recordings,notes),P:[],W:[],S:[]},chosen={},sessions=new Map()
+let active,session,current,menuTrigger,timer,panel='method'
 for(const version of ['base','earlier','variant']){
   for(const example of examples){
     if(version!=='base'&&!example[version])continue
@@ -256,7 +291,7 @@ for(const version of ['base','earlier','variant']){
     const label=version==='base'?meta.title:version==='earlier'?'从图表找论文主线':c.label
     const messages=version==='base'&&meta.opening?[meta.opening,meta.ask,meta.material,meta.reply]:
       [c.context,version==='earlier'?'先发一张你觉得最关键的图。它比较了什么，两组采用的标准一样吗？':meta.ask,c.material,c.example]
-    selections[c.task_id].push({id,label,c,messages})
+    selections[c.task_id].push({id,label,c,messages,task:c.task_id})
   }
 }
 function closeMenu(focus=false){
@@ -274,7 +309,9 @@ for(const id of ['selectCase','moreBtn']){
     menuTrigger=button
     const popup=$(button.getAttribute('aria-controls'))
     popup.hidden=false;button.setAttribute('aria-expanded','true')
-    popup.querySelector('[aria-pressed=true],a')?.focus({preventScroll:true})
+    const chosenItem=popup.querySelector('[aria-pressed=true],a')
+    chosenItem?.focus({preventScroll:true})
+    if(chosenItem)popup.scrollTop=Math.max(0,chosenItem.offsetTop-popup.clientHeight/2)
   }
 }
 document.addEventListener('click',e=>{if(!menuTrigger?.parentElement.contains(e.target)||e.target.closest('.menu a'))closeMenu()})
@@ -312,53 +349,9 @@ function showPane(view){
     else $('mobileMatch').focus({preventScroll:true})
   }
 }
-function showMatch(result){
-  const holder=$('reading'),m=result.method
-  current=result
-  $('content').hidden=!m;$('empty').hidden=!!m;$('copyMethod').hidden=!m
-  $('continue').href='协作工具.html#'+(m?.id||(active.c.task_id==='P'?'work':active.c.task_id))
-  $('inspect').href='方法提炼.html'+(m?'#'+m.id:'')
-  holder.scrollTop=0
-  if(!m){
-    $('question').textContent=result.question.includes('局部方法')?'可在对话中选择“这次也考虑局部修订”，再查看匹配到的原文。':result.question
-    return
-  }
-  const src=m.source,excerpt=passages[m.id],story=stories[m.id]
-  const [location,quote,translation]=excerpt.text
-  $('location').textContent=location
-  $('sourceLink').replaceChildren(src.title,icon('ext'))
-  $('sourceLink').href=src.url
-  $('sourceLink').title='打开原文网站'
-  $('author').textContent=src.credit
-  $('local').hidden=!excerpt.copy
-  if(excerpt.copy){
-    $('local').href=excerpt.copy
-    $('local').replaceChildren(excerpt.copy.endsWith('.pdf')?'阅读 PDF':'离线原文',icon('ext'))
-  }
-  $('original').lang=translation?'en':'zh-CN'
-  $('original').textContent=quote
-  $('translation').hidden=!translation
-  $('translation').textContent=translation?'译文　'+translation:''
-  $('methodTitle').textContent=story?.method||m.name
-  $('principle').textContent=m.summary.principle
-  const steps=story?.steps||m.actions_md.split('\n').filter(Boolean).map(line=>
-    ['',line.replace(/^(?:-|\d+\.)\s+/,'').replace(/（[^（）]+）\s*$/,'')])
-  $('steps').replaceChildren()
-  const parts=[$('methodTitle').textContent,m.summary.principle]
-  steps.forEach(([title,body],i)=>{
-    const li=node('li')
-    if(title)li.append(node('h3',title))
-    li.append(node('p',body))
-    $('steps').append(li)
-    parts.push((i+1)+'. '+(title?title+'\n':'')+body)
-  })
-  parts.push('整理依据　'+src.credit+' · '+src.title+' · '+location+'\n'+src.url)
-  methodText=parts.join('\n\n')
-  $('routeLink').hidden=!result.route_id
-  if(result.route_id)$('routeLink').replaceChildren('阅读完整写作路线',icon('right'))
-}
+@@PANELS@@
 function readRoute(){
-  const route=db.paper.routes[current.route_id],article=$('story')
+  const route=db.paper.routes[current.result.route_id],article=$('story')
   $('fullTitle').textContent=route.credit
   article.replaceChildren(node('h2',route.title),node('p',route.intro))
   for(const section of route.sections){
@@ -375,63 +368,66 @@ function readRoute(){
   }
   $('full').showModal();$('full').scrollTop=0
 }
-function addMessage(role,body,result){
+function addMessage(role,body,view) {
   const group=node('div')
   group.className='message '+role
   group.setAttribute('aria-label',role==='user'?'用户':'助手')
-  if(result?.method){
-    const ref=node('button')
-    ref.className='match'
-    ref.append(icon('match'),'匹配到 1 篇原文',icon('right'))
-    ref.title=result.method.source.title
-    ref.onclick=()=>{showMatch(result);showPane('source');$('reading').focus({preventScroll:true})}
-    group.append(ref)
+  if(view) {
+    const text=view.job?(view.trace?'选用 ':'匹配到 ')+view.sources.length+' 篇原文':statusHeadline(view)
+    const info=action(text,()=>moveTo(view,'method'),'match','match')
+    info.dataset.turn=view.turnId
+    if(view.trace?.seconds) info.append(' · '+view.trace.seconds+' 秒')
+    info.append(icon('right'))
+    info.title=view.sources?.[0].title || view.reason
+    group.append(info)
   }
   for(const p of body.split('\n\n'))group.append(p.startsWith('> ')?node('blockquote',p.slice(2)):node('p',p))
-  if(result){
-    const btn=node('button')
-    btn.title='复制回复';btn.className='icon copyReply';btn.setAttribute('aria-label','复制回复')
-    btn.append(icon('copy'));btn.onclick=()=>copy(body.replace(/^> /gm,''))
-    group.append(btn)
+  if(view){
+    if(view.ask) group.append(node('p',view.ask))
+    const tools=line('div','','toolrow')
+    tools.append(action('执行步骤',()=>moveTo(view,'work'),'','work'),
+      action(view.hold || !view.job?'暂停原因':'交付内容',()=>moveTo(view,'handoff'),'','package'))
+    const btn=action('',()=>copy([body.replace(/^> /gm,''),view.ask].filter(Boolean).join('\n\n')),'icon copyReply','copy')
+    btn.title='复制回复';btn.setAttribute('aria-label','复制回复')
+    tools.append(btn);group.append(tools)
   }
   $('messages').append(group)
 }
+function localView(result,i) {
+  return Demo.local(result,passages,stories,active.id+'-'+i)
+}
 function renderThread(){
   const [start,ask,material,reply]=active.messages
-  const r=VisionTree.prepare(db,{task_id:active.c.task_id,context:start,material,include_supplements:active.c.include_supplements})
+  const r=VisionTree.prepare(db,{task_id:active.task,context:start,material,include_supplements:active.c.include_supplements})
+  const v=localView(r,0)
   $('messages').replaceChildren()
   addMessage('user',start)
   addMessage('assistant',ask)
   addMessage('user',material)
-  addMessage('assistant',reply,r)
-  showMatch(r)
+  addMessage('assistant',reply,v)
+  showMatch(v)
   for(const item of session.history)renderTurn(item)
   $('reset').hidden=!session.history.length
   $('log').scrollTop=session.history.length?$('log').scrollHeight:0
 }
 function renderTurn({input,result}){
-  const m=result.method
+  const v=localView(result,session.history.findIndex(t=>t.result===result)+1)
   addMessage('user',input)
-  if(m){
-    const job=result.reference?.collaboration||m.collaboration
-    addMessage('assistant',result.reason+'\n\n'+job.action,result)
-  }else{
+  if(v.job) addMessage('assistant',result.reason+'\n\n'+v.job.action,v)
+  else {
     const allow=result.question.includes('局部方法')
-    addMessage('assistant',allow?'这一步只涉及局部修订。要把这类经验也纳入本次匹配吗？':result.question)
+    addMessage('assistant',allow?'这一步只涉及局部修订。要把这类经验也纳入本次匹配吗？':result.question,v)
     if(allow){
-      const opt=node('button','这次也考虑局部修订')
-      opt.className='match'
-      opt.onclick=()=>{
+      const opt=action('这次也考虑局部修订',()=>{
         const item=session.history.find(turn=>turn.result===result)
         if(!item)return
-        item.result=VisionTree.prepare(db,{task_id:active.c.task_id,context:input,include_supplements:true})
+        item.result=VisionTree.prepare(db,{task_id:active.task,context:input,include_supplements:true})
         renderThread()
-        showMatch(item.result)
-      }
+      },'match')
       $('messages').lastChild.append(opt)
     }
   }
-  showMatch(result)
+  showMatch(v)
 }
 function inputState(){
   $('input').style.height='auto'
@@ -439,35 +435,79 @@ function inputState(){
   $('send').disabled=!$('input').value.trim()
   session.draft=$('input').value
 }
-function pick(c){
+function replayThread() {
+  $('messages').replaceChildren()
+  $('topic').textContent=active.label
+  const date=active.turns[0].trace.started.slice(0,10).replaceAll('-','.')
+  $('stamp').replaceChildren(icon('clock'),date+' · 历史实测，离线回放 · 解说经整理')
+  if(active.turns.length>1) $('stamp').append(' · 第 '+session.count+' / '+active.turns.length+' 轮')
+  for(let i=0;i<session.count;i++){
+    const v=session.views[i] ||= Demo.playback(active,i,db,passages)
+    addMessage('user',active.turns[i].input)
+    addMessage('assistant',v.response,v)
+  }
+  showMatch(session.views[session.count-1])
+  $('log').scrollTop=session.count>1?$('log').scrollHeight:0
+  const next=active.turns[session.count], cue=$('cue')
+  cue.replaceChildren()
+  $('reset').hidden=session.count===1
+  if(next) {
+    cue.append(line('div','下一轮 · 已记录的用户补充','caption'),node('div',next.input))
+    $('play').replaceChildren('继续回放',icon('up'))
+  } else {
+    const links=line('div','','links')
+    const picks=selections.R.filter(s=>s!==active && s.group!==active.group).slice(0,2)
+    const adjacent=selections.R.find(s=>s!==active && s.group===active.group)
+    if(adjacent) picks.unshift(adjacent)
+    for(const s of picks) {
+      const b=action(s.label.split(' · ')[0],()=>pick(s),'')
+      b.title=s.label;links.append(b)
+    }
+    cue.append(line('div','试试其他案例','caption'),links)
+    $('play').replaceChildren('下一例',icon('right'))
+  }
+}
+function pick(c) {
   closeMenu()
-  const task=c.c.task_id,items=selections[task]
+  const task=c.task, items=selections[task], replay=task==='R'
   chosen[task]=active=c
-  session=sessions.get(c.id)||{history:[],draft:''};sessions.set(c.id,session)
+  session=sessions.get(c.id)||{history:[],draft:'',count:1,views:[]}
+  sessions.set(c.id,session)
+  $('app').dataset.replay=String(replay)
+  $('replayHead').hidden=$('cue').hidden=$('play').hidden=!replay
+  $('input').hidden=$('send').hidden=replay
   showPane('chat')
   for(const b of tasks)b.setAttribute('aria-pressed',String(task===b.dataset.task))
-  $('caseName').textContent=c.label
+  $('caseName').textContent=replay?'全部回放':c.label
   $('position').textContent=(items.indexOf(c)+1)+' / '+items.length
-  $('cases').replaceChildren(node('small','选择模拟情境'))
+  $('cases').replaceChildren()
+  let last
   for(const item of items){
-    const b=node('button',item.label)
-    b.type='button';b.setAttribute('aria-pressed',String(c===item))
+    const title=item.group||'选择模拟情境'
+    if(last!==title) $('cases').append(node('small',title))
+    last=title
+    const b=action(item.label,()=>{pick(item);$('selectCase').focus()},'')
+    b.setAttribute('aria-pressed',String(c===item))
+    if(item.turns?.length>1) b.append(node('span',item.turns.length+' 轮'))
     if(c===item)b.append(icon('check'))
-    b.onclick=()=>{pick(item);$('selectCase').focus()}
     $('cases').append(b)
   }
-  $('input').value=session.draft
-  inputState()
-  renderThread()
+  if(replay) replayThread()
+  else {
+    $('input').value=session.draft
+    inputState()
+    renderThread()
+  }
   document.title=c.label+' · VisionTree'
   history.replaceState(null,'','#demo-'+c.id)
 }
 function advance(n){
-  const items=selections[active.c.task_id]
+  const items=selections[active.task]
   pick(items[(items.indexOf(active)+n+items.length)%items.length])
 }
 function send(input){
-  const result=VisionTree.prepare(db,{task_id:active.c.task_id,context:input})
+  if (active.task==='R') return
+  const result=VisionTree.prepare(db,{task_id:active.task,context:input})
   const item={input,result}
   session.history.push(item)
   renderTurn(item)
@@ -475,7 +515,17 @@ function send(input){
   $('input').value='';inputState()
   $('log').scrollTop=$('log').scrollHeight
 }
+$('openCases').onclick=e=>{
+  e.stopPropagation()
+  $('selectCase').click()
+}
+$('play').onclick=()=>{
+  if(session.count>=active.turns.length) return advance(1)
+  session.count++
+  replayThread()
+}
 for(const b of tasks)b.onclick=()=>pick(chosen[b.dataset.task]||selections[b.dataset.task][0])
+for(const b of document.querySelectorAll('[data-panel]'))b.onclick=()=>showPanel(b.dataset.panel)
 $('prev').onclick=()=>advance(-1)
 $('next').onclick=()=>advance(1)
 $('input').oninput=inputState
@@ -489,15 +539,22 @@ $('compose').onsubmit=e=>{
   const text=$('input').value.trim()
   if(text)send(text)
 }
-$('reset').onclick=()=>{session.history=[];renderThread()}
-$('copyMethod').onclick=()=>copy(methodText)
+$('reset').onclick=()=>{
+  if(active.task==='R'){
+    session.count=1;session.views=[]
+    replayThread()
+  }else{
+    session.history=[];renderThread()
+  }
+}
+$('copyMethod').onclick=copyView
 $('mobileMatch').onclick=()=>showPane('source')
 $('back').onclick=()=>showPane('chat')
 $('routeLink').onclick=readRoute
 $('close').onclick=()=>$('full').close()
 $('full').onclick=e=>{
   const box=$('full').getBoundingClientRect()
-  if(e.target===$('full')&&(e.clientX<box.left||e.clientY<box.top||e.clientX>box.right||e.clientY>box.bottom))$('full').close()
+  if(e.target===$('full')&&(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom))$('full').close()
 }
 function loadPage(){
   const key=location.hash.slice(1)
@@ -505,7 +562,7 @@ function loadPage(){
     location.replace('协作工具.html#'+key);return
   }
   const deep=Object.values(selections).flat().find(v=>'demo-'+v.id===key)
-  pick(deep||(Object.hasOwn(selections,key)?selections[key][0]:selections.P[0]))
+  pick(deep||(Object.hasOwn(selections,key)?selections[key][0]:selections.R[0]))
 }
 window.addEventListener('hashchange',loadPage)
 loadPage()

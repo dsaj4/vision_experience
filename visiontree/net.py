@@ -150,6 +150,23 @@ class Page:
     data: bytes
 
 
+def page_type(url, header):
+    types = {part.split(";")[0].strip().lower() for part in header.split(",")}
+    if len(types) == 1:
+        value = types.pop()
+        if value in {"text/html", "application/xhtml+xml", "text/plain", "application/pdf"}:
+            return value
+        if value == "application/octet-stream" and urlsplit(url).path.lower().endswith(".pdf"):
+            return "application/pdf"
+    raise Unavailable("format")
+
+
+def page_from_bytes(url, kind, raw):
+    if kind == "application/pdf" and not re.match(rb"%PDF-[12]\.[0-9]", raw[:10]):
+        raise Unavailable("format")
+    return Page(url, kind, raw)
+
+
 def read_ip(url, ip, deadline):
     host = urlsplit(url).hostname
     tls = dict(server_hostname=host, assert_hostname=host, cert_reqs="CERT_REQUIRED",
@@ -171,12 +188,10 @@ def read_ip(url, ip, deadline):
                 return public_url(urljoin(url, location))
             if response.status != 200:
                 raise Unavailable(f"http_{response.status}")
-            content_type = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
-            if content_type not in {"text/html", "application/xhtml+xml", "text/plain", "application/pdf"}:
-                raise Unavailable("format")
+            content_type = page_type(url, response.headers.get("Content-Type", ""))
             check_length(response.headers, MAX_BODY)
             raw = collect(response.stream(16384, decode_content=True), deadline, MAX_BODY)
-            return Page(url, content_type, raw)
+            return page_from_bytes(url, content_type, raw)
     except urllib3.exceptions.TimeoutError:
         raise Unavailable("timeout") from None
     except (urllib3.exceptions.HTTPError, OSError, ValueError):

@@ -136,9 +136,9 @@ def discover(payload, *, library=True, offline=False, model=None, emit=lambda ev
         update("compose", "把有依据的动作串成方法，整理人和 AI 的分工")
         try:
             if local:
-                method, agent = use_reviewed(model, task, local, evidence, update)
+                method, agent = use_reviewed(model, task, local, update)
             else:
-                method, agent = compose(model, task, evidence, update)
+                method, agent = compose(model, task, evidence, update, active)
         except Unavailable as exc:
             problem("compose", exc)
     if local and not method:

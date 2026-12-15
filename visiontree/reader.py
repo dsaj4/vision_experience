@@ -8,11 +8,11 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
-from .net import Page, Unavailable, fetch, stamp
+from .net import Page, Unavailable, fetch, public_url, stamp
 from .search import terms, title_text
 
 NOISE = re.compile(
@@ -24,6 +24,25 @@ ABSTRACT = re.compile(r"^(?:\d+\.?\s*)?(?:abstract|keywords?|summary|摘要|关�
 END = re.compile(r"^(?:references|bibliography|works cited|参考文献|related articles|related links)\s*$", re.I)
 WALL = re.compile(r"^(?:access denied|attention required|just a moment|verify you are human|"
                   r"sign in|log in|403\b|404\b|error \d|security check|request blocked|人机验证)", re.I)
+RECORD = re.compile(r"/(?:records?|handle|items?|abs|abstract|full_record|details|metadata)/", re.I)
+
+
+def publication_link(page):
+    """Follow only an explicitly advertised full text, at most once, via the same public reader."""
+    if page.content_type not in ("text/html", "application/xhtml+xml"):
+        return ""
+    tree = BeautifulSoup(page.data, "lxml")
+    for tag in tree.select('meta[name="citation_pdf_url" i], link[rel~=alternate][type="application/pdf" i]'):
+        target = tag.get("content") or tag.get("href")
+        if not target:
+            continue
+        try:
+            url = public_url(urljoin(page.url, target.strip()))
+        except (Unavailable, ValueError):
+            continue
+        if url != page.url:
+            return url
+    return ""
 
 
 def clean(text):
@@ -116,6 +135,12 @@ def html_body(page):
     credit = " · ".join(dict.fromkeys(x for x in (author, site) if x))
     if WALL.match(title.strip()):
         raise Unavailable("access_wall")
+    if RECORD.search(urlsplit(page.url).path) and (
+            meta('meta[name="citation_title" i]') or meta('meta[name="citation_pdf_url" i]')
+            or doc.select_one('link[type="application/pdf" i], .abstract, #abstract')
+            or any(re.fullmatch(r"description|abstract|摘要|资源描述|文件列表", h.get_text(strip=True), re.I)
+                   for h in doc.find_all(["h2", "h3"]))):
+        raise Unavailable("record_only")
     # Some library guides wrap both the tab strip and substantial tab panels
     # in a single navigation container. A panel is content, not a menu.
     for node in doc.select("nav, [role=navigation]"):
@@ -220,7 +245,8 @@ REASONS = {
     "timeout": "读取超时", "too_large": "正文超过大小上限", "redirect": "跳转异常",
     "access_wall": "访问验证或错误页", "format": "文件类型不支持", "network": "网络或证书错误",
     "pdf_unreadable": "未能安全取得 PDF 文本", "no_body": "只有导航、摘要或正文过短",
-    "abstract_only": "只有摘要", "unsafe_url": "非公开 HTTPS 地址", "non_public": "非公网目标",
+    "abstract_only": "只有摘要", "record_only": "仅资源说明或题录，未获得正文",
+    "unsafe_url": "非公开 HTTPS 地址", "non_public": "非公网目标",
     "dns": "域名未能安全解析", "parse": "正文解析失败",
 }
 
@@ -228,7 +254,19 @@ REASONS = {
 def read_one(row):
     try:
         page = fetch(row["url"])
-        doc = extract(page, row)
+        try:
+            doc = extract(page, row)
+        except Unavailable as exc:
+            if str(exc) not in ("record_only", "abstract_only", "no_body"):
+                raise
+            pdf = publication_link(page)
+            if not pdf:
+                raise
+            row.update(landing_url=page.url, document_url=pdf)
+            full = fetch(pdf, timeout=10)
+            if full.content_type != "application/pdf":
+                raise Unavailable("record_only")
+            doc = extract(full, row)
         row.update(status="read", reason="已读正文，待核适用性", read_at=stamp(), final_url=doc.url)
         return doc
     except Unavailable as exc:

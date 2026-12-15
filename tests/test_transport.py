@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from visiontree.context import public_query, sanitize
-from visiontree.net import Unavailable, checked_ips, collect, fetch, public_url
+from visiontree.net import Unavailable, checked_ips, collect, fetch, page_from_bytes, page_type, public_url
 
 
 class BoundaryTest(unittest.TestCase):
@@ -41,3 +41,15 @@ class BoundaryTest(unittest.TestCase):
             collect([b"123", b"45"], float("inf"), 4)
         with self.assertRaisesRegex(Unavailable, "timeout"):
             collect([b"123"], 0, 4)
+
+    def test_declared_binary_requires_both_pdf_suffix_and_signature(self):
+        url = "https://repository.edu/files/guide.pdf?download=1"
+        mime = page_type(url, "application/octet-stream, application/octet-stream")
+        self.assertEqual(mime, "application/pdf")
+        self.assertEqual(page_from_bytes(url, mime, b"%PDF-1.7").content_type, "application/pdf")
+        with self.assertRaises(Unavailable):
+            page_type("https://example.org/file", "application/octet-stream")
+        with self.assertRaises(Unavailable):
+            page_type(url, "application/pdf, text/html")
+        with self.assertRaises(Unavailable):
+            page_from_bytes(url, mime, b"<html>not the expected file")

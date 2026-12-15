@@ -1,10 +1,11 @@
 """Synthetic unit fixtures, never used by live discovery."""
 import unittest
+from unittest.mock import patch
 
 from visiontree.evidence import validate
 from visiontree.method import apply_checks, validate_method
 from visiontree.net import Page, Unavailable
-from visiontree.reader import extract
+from visiontree.reader import extract, read_one
 
 PARTS = [
     "Identify the objective before you choose a method. Document what is known and unknown.",
@@ -72,6 +73,26 @@ class ReadingTest(unittest.TestCase):
         self.assertEqual(doc.parts[0], ("Workflow", PARTS[0]))
         self.assertNotIn("Menu", str(doc.parts))
         self.assertNotIn("Summary", str(doc.parts))
+
+    def test_repository_description_is_never_used_as_a_paper(self):
+        record_url = "https://repository.edu/records/101"
+        pdf_url = "https://repository.edu/files/source.pdf"
+        row = {"url": record_url, "title": "test"}
+        record = Page(record_url, "text/html",
+                      b'<meta name="citation_pdf_url" content="/files/source.pdf">' + body())
+        with self.assertRaisesRegex(Unavailable, "record_only"):
+            extract(record, row)
+        full = Page(pdf_url, "application/pdf", b"fixture")
+        with patch("visiontree.reader.fetch", side_effect=[record, full]) as read, patch(
+                "visiontree.reader.pdf_body", return_value=("Full", "Publisher", get_doc().parts)):
+            doc = read_one(row)
+        self.assertEqual(read.call_args_list[1].args, (pdf_url,))
+        self.assertEqual(doc.url, pdf_url)
+        self.assertEqual(row["landing_url"], record_url)
+        internal = Page(record_url, "text/html", record.data.replace(b"/files/source.pdf", b"https://127.0.0.1/x"))
+        with patch("visiontree.reader.fetch", return_value=internal) as read:
+            self.assertIsNone(read_one({"url": record_url}))
+            read.assert_called_once()
 
     def test_claim_correction_not_model_reattribution(self):
         evidence = select(get_doc())

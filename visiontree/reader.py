@@ -85,16 +85,46 @@ def html_body(page):
         tag = doc.select_one(selector)
         return clean(tag.get("content", "")) if tag else ""
     title = (doc.title.get_text(" ", strip=True) if doc.title else "") or meta('meta[property="og:title"]')
-    author = meta('meta[name="author"]') or meta('meta[property="article:author"]')
-    site = meta('meta[property="og:site_name"]') or meta('meta[name="application-name"]')
+    author = (meta('meta[name="citation_author"]') or meta('meta[name="author"]')
+              or meta('meta[name="dc.creator" i]') or meta('meta[property="article:author"]'))
+    site = (meta('meta[property="og:site_name"]') or meta('meta[name="citation_journal_title"]')
+            or meta('meta[name="dc.publisher" i]') or meta('meta[name="application-name"]'))
+    for node in doc.select('script[type="application/ld+json"]')[:5]:
+        if author and site:
+            break
+        try:
+            data = json.loads(node.get_text()[:80000])
+        except (ValueError, RecursionError):
+            continue
+        if isinstance(data, dict):
+            data = data.get("@graph", [data])
+        for obj in data[:24] if isinstance(data, list) else []:
+            if not isinstance(obj, dict) or obj.get("@type") not in (
+                    "Article", "BlogPosting", "WebPage", "HowTo", "ScholarlyArticle", "TechArticle"):
+                continue
+            def name(field):
+                value = obj.get(field)
+                if isinstance(value, list) and value:
+                    value = value[0]
+                if isinstance(value, dict):
+                    value = value.get("name")
+                return clean(value) if isinstance(value, str) and len(value) < 100 else ""
+            author = author or name("author")
+            site = site or name("publisher")
     if author.startswith(("http", "@")) or "@" in author:
         author = ""
     credit = " · ".join(dict.fromkeys(x for x in (author, site) if x))
     if WALL.match(title.strip()):
         raise Unavailable("access_wall")
-    for node in doc.select("script, style, svg, form, nav, aside, footer, iframe, noscript, button, "
-                           "[hidden], [aria-hidden=true], [role=navigation], .breadcrumb, .breadcrumbs, "
-                           ".cookie-banner, .abstract, #abstract, .references, .related-posts"):
+    # Some library guides wrap both the tab strip and substantial tab panels
+    # in a single navigation container. A panel is content, not a menu.
+    for node in doc.select("nav, [role=navigation]"):
+        if node.parent and not node.select_one('[role=tabpanel], .tab-pane, article'):
+            node.decompose()
+    for node in doc.select("script, style, svg, form, aside, footer, iframe, noscript, button, "
+                           "[hidden], [aria-hidden=true], [role=tablist], .nav, .breadcrumb, .breadcrumbs, "
+                           ".cookie-banner, .abstract, #abstract, .references, .related-posts, "
+                           "[class~='abstract' i], [id^='abstract-' i], [role=doc-abstract]"):
         node.decompose()
     root = doc.find("main") or doc.find(attrs={"role": "main"}) or doc.find("article") or doc.body or doc
     if not title and root.find("h1"):
@@ -113,7 +143,9 @@ def html_body(page):
                 break
             heading, skip = s[:105], bool(ABSTRACT.match(s))
             continue
-        if skip or ABSTRACT.match(s) or len(s) < 22:
+        if ABSTRACT.match(s):
+            skip = True
+        if skip or len(s) < 22:
             continue
         if sum(len(a.get_text(strip=True)) for a in node.find_all("a")) > len(s) * 0.76:
             continue

@@ -65,6 +65,7 @@ class ScriptedModel:
         return [dict(url=URL, title="Decision process guide", metadata=self.citation_only)]
 
     broad_search = search
+    guide_search = search
 
 
 class FlowTest(unittest.TestCase):

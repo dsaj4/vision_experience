@@ -138,6 +138,8 @@ def search(model, queries, cycle):
     jobs.append(("院校原站", yahoo, {**method, "q": method["q"] + " site:edu"}, cycle))
     if method.get("sites"):
         jobs.append(("专业机构", lambda q: model.within_sites(q, method["sites"]), method, cycle))
+    if cycle == 2:
+        jobs.append(("机构指南", model.guide_search, method, cycle))
     for index, item in enumerate(queries):
         if item["angle"] == "case":
             jobs.append(("OpenAlex", openalex, item, cycle))
@@ -171,7 +173,7 @@ def rank(row):
         score += 2
     if row["channel"].startswith("百炼"):
         score += 1
-    if row["channel"] == "专业机构":
+    if row["channel"] in ("专业机构", "机构指南"):
         score += 3
     if re.search(r"reddit|quora|zhihu|medium\.com|baidu\.com|csdn|scribd|pinterest|docin|doc88|sohu\.com|163\.com", host):
         score -= 5

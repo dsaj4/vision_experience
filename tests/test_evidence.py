@@ -59,6 +59,20 @@ class ReadingTest(unittest.TestCase):
             with self.assertRaises(Unavailable):
                 extract(Page("https://institution.org/abstract", "text/html", html), {"title": "title"})
 
+    def test_tabbed_guide_keeps_procedure_not_menu_or_abstract(self):
+        raw = (b'<title>Academic guide</title><main><div role="navigation">'
+               b'<div role="tablist"><p>Menu should not appear in the source body.</p></div>'
+               b'<div role="tabpanel"><h2>First</h2><p>Abstract</p><p>Summary must disappear.</p>'
+               b'<h3>Workflow</h3>' + b''.join(b'<p>'+s.encode()+b'</p>' for s in PARTS)
+               + b'<p>' + b'Real guidance from an institutional reference. '*10 + b'</p></div></div>'
+               b'<script type="application/ld+json">{"@type":"HowTo", "author":{"name":"Guide owner"}}'
+               b'</script></main>')
+        doc = extract(Page("https://institution.org/tabs", "text/html", raw), {"query": "guide"})
+        self.assertEqual(doc.credit, "Guide owner")
+        self.assertEqual(doc.parts[0], ("Workflow", PARTS[0]))
+        self.assertNotIn("Menu", str(doc.parts))
+        self.assertNotIn("Summary", str(doc.parts))
+
     def test_claim_correction_not_model_reattribution(self):
         evidence = select(get_doc())
         apply_checks(evidence, {"D1.1": {"status": "correct", "text": "corrected"},

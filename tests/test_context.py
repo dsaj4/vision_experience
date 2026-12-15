@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 
-from visiontree.context import normalize, sanitize
+from visiontree.context import anchored, normalize, sanitize
 from visiontree.library import candidate
 from visiontree.method import requested_diagram
 from visiontree.pipeline import discover
@@ -58,6 +58,12 @@ class ContextTest(unittest.TestCase):
         task = normalize({"goal": "建站", "next": "继续", "tool": "v0"}, messages + ["现在不用 v0。"])
         self.assertFalse(task["tool"])
 
+    def test_anchor_normalizes_punctuation_but_rejects_new_claims(self):
+        messages = [sanitize("甲方回复快，乙方信息完整。")]
+        self.assertEqual(anchored("甲方回复快，乙方信息完整", messages), "甲方回复快,乙方信息完整")
+        self.assertFalse(anchored("乙方回复快，甲方信息完整", messages))
+        self.assertFalse(anchored("［已省略］", ["［已省略］"]))
+
     def test_human_review_gates(self):
         self.assertEqual(local(CASES["slides-conflict"]), "S2")
         self.assertIsNone(local(CASES["slides-partial"]))
@@ -76,6 +82,11 @@ class ContextTest(unittest.TestCase):
             self.assertEqual(result["status"], "model_unavailable")
             self.assertFalse(result["trace"]["library"]["enabled"])
             self.assertFalse(result["sources"])
+
+    def test_incidental_web_reference_is_not_a_site_project(self):
+        self.assertIsNone(local("我从网站下载了公开照片，想按人物与主题整理相册。"))
+        self.assertEqual(local("需要搭个网站，先定建设范围。"), "W2")
+        self.assertNotEqual(local(CASES["website-consent"], "之前的权限全被收回。"), "W3")
 
     def test_diagram_is_opt_in(self):
         for text in ("已经画好了流程图", "我有图表", "只核对图1", "不要关系图", "要继续做第二张截图"):

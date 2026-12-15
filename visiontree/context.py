@@ -16,7 +16,7 @@ PRIVATE = re.compile(
     r"```[\s\S]*?(?:```|$)|`[^`\n]+`|(?:https?://|www\.|file:|[a-z]:\\)\S+|"
     r"[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:[\w.-]+\.)+[a-z]{2,}(?:/\S*)?|"
     r"(?:手机号?|电话|联系人|姓名|学号|邮箱|客户名?|项目代号|身份证|口令|密码|密钥|"
-    r"家庭住址|通讯地址|详细地址|我住在|工号|账号|银行卡号|订单号|"
+    r"家庭住址|通讯地址|详细地址|地址(?=[:：])|我住在|工号|账号|银行卡号|订单号|"
     r"secret|passw(?:or)?d|api[_ -]?key|token|bearer)\s*(?:是|为|[:=：])?\s*[^，。；\n,;]+|"
     r"(?:sk|pk|ghp|github_pat|xoxb)[_-][\w.-]+|[a-z0-9=+/_-]{24,}|"
     r"\+?\d[\d \-()]{5,}\d|(?:我叫|我姓|我的名字是)\s*[a-z\u4e00-\u9fff]{2,12}|"
@@ -64,14 +64,15 @@ goal、domain保持用户的原意，题材不能当成已选定的具体问题�
 只用原文连续短句，保留完整的否定、先后和限制。无则空数组。
 交付物、工作动作或具体困境，有其中之一就行动。卡在前期、还不知道方向、提出先后顺序、
 指出多个问题但没说最终交付形式，都可先找解决当前难点的方法。仅当连要办的事都不清楚才 clear=false。
-明确目标中有会改变领域的多义词时，可选一个暂定解释写在assumption并用question区分；不要询问无关偏好。
+明确目标中存在多种对象、口径或学科含义时，不能擅自加限定词。选一个暂定解释写在assumption并用question区分；
+用具体可能性问，不要询问无关偏好。已明确更正过的概念不要再问。
 主动作是用户要进行的工作，绝不是系统为他搜索资料这个动作。若用户有“先做A再做B”的要求，problem必须以A怎样引导B为主，
 不要跳到后续才会用到的素材处理技术。提炼出领域之外也能理解的专业难题，
 说清从已有输入到哪一项具体决策或产物，保留使方法有效的对象类型，删除特定项目和叙述题材。
 不要输出身份、单位名称、私密材料、联系方式。不要臆测额外要求。
 {"clear":true,"goal":"用户要交付的成果，保持用户的题材原词","domain":"题材或领域原词",
 "stage":"眼下进度，区分已经做了和打算做","phase":"explore|scope|build|review|deliver 选一个",
-"tool":"用户指定本次要使用的软件或平台的原名，必须是原话；未选、否定或仅考虑则空串",
+"tool":"用户明确有权使用或已指定的软件或平台原名，必须是原话；未选、否定或仅考虑则空串",
 "available":["用户原话，肯定已有的材料或权限"],"missing":["用户原话，包含否定词或仅有的限制"],
 "constraints":["用户原话，先后依赖或限制"],"problem":"跨题材的专业难题，需通过哪项操作做出什么关键判断",
 "next":"用户当前的下一步和理由，不能略过前置条件","bridge":"方法必须教会的核心过程，用从什么输入经什么判断到什么阶段成果来表述",
@@ -98,6 +99,20 @@ def short(value, limit=170):
     return " ".join(value.split())[:limit] if isinstance(value, str) else ""
 
 
+def anchored(value, messages, limit=100):
+    """Use the same Unicode normalization for the user's text and the model's quote."""
+    text = unicodedata.normalize("NFKC", short(value, limit))
+    if not text or MASK in text or "[已省略]" in text:
+        return ""
+    # Whitespace and full-width punctuation often change in Chinese model output.
+    pattern = r"\s*".join(map(re.escape, re.sub(r"\s+", "", text)))
+    for message in reversed(messages):
+        match = re.search(pattern, message)
+        if match:
+            return match.group()
+    return ""
+
+
 def one_question(value):
     text = re.split(r"[?？]", short(value, 90))[0].strip()
     return text + "？" if text else ""
@@ -112,8 +127,8 @@ def facts(key, values, messages):
     found = []
     clauses = [c.strip() for msg in messages for c in re.split(r"[,，。;；!?？!\n]", msg)]
     for value in values[:6] if isinstance(values, list) else []:
-        text = short(value, 90)
-        if not text or MASK in text or not any(text in m for m in messages):
+        text = anchored(value, messages, 90)
+        if not text:
             continue
         clause = next((c for c in reversed(clauses) if text in c), text)
         prefix = clause.partition(text)[0]
@@ -125,7 +140,7 @@ def facts(key, values, messages):
         elif key == "available":
             if NEGATION.search(prefix[-7:]) or NEGATION.search(text):
                 continue
-            if (re.search(r"(?:想|打算|准备|希望|计划|需要|应该|假设|如果).{0,5}$", prefix)
+            if (re.search(r"(?:想|打算|准备|希望|计划|需要|应该|假设|如果|要求|先从|再从).{0,5}$", prefix)
                     or re.search(r"打算|计划|希望|课题是|想要|要完成|要求|先.{0,6}再|内要|^(?:先|再|要|想|准备)", text)):
                 continue
         if text not in found:
@@ -145,9 +160,14 @@ def normalize(raw, messages):
     if task["changed_project"]:
         messages = messages[-1:]
     clauses = [c for msg in messages for c in re.split(r"[,，。;；!？?]", msg)]
+    if not tool:
+        named = re.findall(r"(?:能用|可用|可以用|已选定|正在用|可以使用|我用|改用|已选用)\s*"
+                           r"([A-Za-z][A-Za-z0-9-]{1,25})(?![A-Za-z0-9-])", messages[-1])
+        if len(named) == 1:
+            tool = named[0]
     latest = next((s for s in reversed(clauses) if tool and tool.lower() in s.lower()), "")
     task["tool"] = tool if (latest and tool.upper() != "AI" and MASK not in tool
-                              and not re.search(r"不用|不能用|无权|没选|未选|不允许|放弃|不用|考虑|暂不|禁止|还没", latest)) else ""
+                              and not re.search(r"不用|不能用|无权|没选|未选|不允许|放弃|考虑|暂不|禁止|还没|如果|假如", latest)) else ""
     goals = raw.get("milestones")
     task["milestones"] = [short(s, 70) for s in goals[:4] if short(s)] if isinstance(goals, list) else []
     for key in ("available", "missing", "constraints"):
@@ -159,6 +179,8 @@ def normalize(raw, messages):
     if task["tool"]:
         task["missing"] = [s for s in task["missing"] if not re.search(
             r"(工具|平台|软件).{0,4}(没选|未定|未选|待定)", s)]
+        if re.search(r"未.{0,5}(平台|工具)|平台.{0,5}(没|未)", task["stage"]) and task["available"]:
+            task["stage"] = "已说明" + "、".join(task["available"])
     return task
 
 
@@ -176,9 +198,8 @@ def interpret(model, messages):
                 # Independent of catalog membership. Unknown final format need not
                 # prevent work on an explicitly described, reversible first step.
                 partial = model.ask(MINIMUM, data, 480)
-                anchor = short(partial.get("anchor"), 100)
-                if (partial.get("actionable") is True and len(anchor) >= 2 and MASK not in anchor
-                        and any(anchor in m for m in messages)):
+                anchor = anchored(partial.get("anchor"), messages)
+                if partial.get("actionable") is True and len(anchor) >= 2:
                     result = normalize({**raw, **partial, "clear": True, "question": "",
                                         "outcome": partial.get("goal"), "milestones": []}, messages)
                     result["provisional"] = True

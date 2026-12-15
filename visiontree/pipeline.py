@@ -75,7 +75,8 @@ def discover(payload, *, library=True, offline=False, model=None, emit=lambda ev
     documents, seen = [], set()
     with ThreadPoolExecutor(max_workers=1) as pool:
         active = messages[-1:] if task.get("changed_project") else messages
-        lookup = pool.submit(candidate, task.copy(), active, enabled=library, supplements=supplements)
+        lookup = pool.submit(candidate, task.copy(), active, enabled=library, supplements=supplements,
+                             model=model if trace["understanding"] == "semantic" else None)
         queries = []
         if not offline and trace["understanding"] == "semantic":
             try:
@@ -125,10 +126,10 @@ def discover(payload, *, library=True, offline=False, model=None, emit=lambda ev
         local_evidence(local, evidence)
         # Keep the actual retrieval trace, but align the final brief with the
         # selected, reviewed decision rather than an earlier working hypothesis.
-        task.update(next=local["agent"]["action"], problem=local["agent"]["goal"],
+        task.update(next=local["agent"]["action"], problem=local["agent"]["goal"], bridge=local["reason"],
                     milestones=local["agent"]["output"])
         if task.get("provisional"):
-            task.update(goal=local["agent"]["goal"], outcome=local["agent"]["check"],
+            task.update(goal=local["agent"]["goal"], outcome=local["agent"]["check"], question="",
                         assumption="先处理当前能核对的环节，后续取舍由你确认。")
     method, agent = None, None
     if (evidence.has_route() and not offline and trace["understanding"] == "semantic"):

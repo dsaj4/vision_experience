@@ -73,7 +73,11 @@ class Model:
         return self._search("Find authoritative instructions on " + query + ". Titles only.",
                             "max", sites)
 
-    def _search(self, content, strategy, sites=None):
+    def guide_search(self, query):
+        return self._search("Please search for the step-by-step tutorial: " + query + ". Titles only.",
+                            "turbo", scope="优先查找权威机构、大学、专业协会编写的操作手册或官方教程。")
+
+    def _search(self, content, strategy, sites=None, scope=None):
         for multi in ([True, False] if self._multi else [False]):
             path = "multimodal-generation/generation" if multi else "text-generation/generation"
             body = {
@@ -87,6 +91,8 @@ class Model:
             }
             if sites:
                 body["parameters"]["search_options"]["assigned_site_list"] = sites
+            if scope:
+                body["parameters"]["search_options"]["intention_options"] = {"prompt_intervene": scope}
             try:
                 result = self._call(NATIVE + path, body, min(self.timeout, 19))
             except Unavailable as exc:

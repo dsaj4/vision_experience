@@ -224,7 +224,7 @@ function renderAgent(r) {
   }
   const a = r.agent
   content.append(el('div', '本轮应用建议 · 由你做最终判断', 'caption'), el('h2', a.goal),
-    description([['需要的材料', a.input], ['AI 来做', a.action], ['由你决定', a.decision], ['交回内容', a.output],
+    description([['第一份成果', r.method.first], ['需要的材料', a.input], ['AI 来做', a.action], ['由你决定', a.decision], ['交回内容', a.output],
       ['交回前核对', a.check], ['停在哪里', a.stop]]))
   content.append(el('h3', '方法依据'))
   for (const ref of a.references) content.append(button(ref, () => showView('sources', ref), 'cite'))
@@ -248,11 +248,12 @@ function answer(turn, r) {
   turn.button.append(symbol('right'))
   box.append(turn.button)
   if (r.method) {
-    box.append(el('p', r.method.fit), el('p', r.method.first, 'first'))
-    if (r.method.plan) box.append(el('p', r.method.plan))
+    box.append(el('p', r.method.fit))
     if (r.task.assumption) box.append(el('p', '暂定理解 · ' + r.task.assumption, 'secondary'))
+    box.append(el('p', r.method.first, 'first'))
+    if (r.method.plan) box.append(el('p', r.method.plan))
     if (r.task.question) box.append(el('p', r.task.question))
-    if (r.agent?.decision) box.append(el('p', '留给你判断 · ' + r.agent.decision, 'secondary'))
+    else if (r.agent?.decision) box.append(el('p', '留给你判断 · ' + r.agent.decision, 'secondary'))
   } else {
     box.append(el('p', r.notice))
     if (r.task.next) box.append(el('p', '临时建议（无来源）· ' + r.task.next, 'secondary'))

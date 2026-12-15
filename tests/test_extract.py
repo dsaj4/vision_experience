@@ -131,7 +131,7 @@ class ExtractionTests(unittest.TestCase):
 
     def test_shipped_markdown_sources_need_no_local_download(self):
         data = load()
-        with ZipFile(ROOT/"vision-experience-0.5.zip") as z:
+        with ZipFile(ROOT/"vision-experience-0.5.1.zip") as z:
             for key, directory in [("S5", "presentation"), ("S6", "presentation"), ("P9", "paper-writing")]:
                 with self.subTest(method=key):
                     draft = z.read(f"{directory}/dataset/methods/{key}.md").decode()
@@ -141,7 +141,7 @@ class ExtractionTests(unittest.TestCase):
                     self.assertEqual(card["source"]["url"], data["methods"][key]["source"]["url"])
 
     def test_review_page_and_draft_tool_in_release(self):
-        with ZipFile(ROOT/"vision-experience-0.5.zip") as z:
+        with ZipFile(ROOT/"vision-experience-0.5.1.zip") as z:
             page = z.read("方法提炼.html").decode()
             for path in ("docs/方法提炼指南.md", "docs/单篇提炼指令.md", "handoff/extract.py",
                          "sources/audit.py", "sources/人工定位.csv", "方法提炼.html"):

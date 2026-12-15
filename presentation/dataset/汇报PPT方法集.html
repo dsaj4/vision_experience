@@ -59,7 +59,7 @@ select option:disabled{color:#70867f}
 </head>
 <body><main id="main">
 <header class="tb"><div><div class="sup">任务 S　 /　汇报 PPT　 ·　 S-0.5</div><h1>用八分钟讲清两套原型先试哪套</h1></div><div class="small">11 套完整方法　·　3 项局部补充　·　每份只用一个来源</div></header>
-<p><a href="../../继续协作.html#S">用自己的材料继续协作</a></p>
+<p><a href="../../协作工具.html#S">用自己的材料继续协作</a></p>
 <details><summary>两套原型的测试与访谈已备，八分钟内请团队决定试点　 <small>看任务和选法</small></summary><blockquote>
 <p>两套原型都做了测试，访谈记录也在。我只有八分钟给产品和研发汇报，想请他们听完就能决定先试哪套。</p>
 </blockquote>
@@ -73,7 +73,7 @@ select option:disabled{color:#70867f}
 <nav id="menu" aria-label="按当前难点选择方法"><h3>先比较这三份</h3><button data-key="S1"><b>S1</b><span>材料太多，主旨未定</span></button><button data-key="S2"><b>S2</b><span>图表能支持结论吗</span></button><button data-key="S6"><b>S6</b><span>八分钟讲不完</span></button><h3>更多完整方法</h3><button data-key="S4"><b>S4</b><span>有判断，缺决策请求</span></button><button data-key="S12"><b>S12</b><span>担心建议被当成个人偏好</span></button><button data-key="S3"><b>S3</b><span>产品与研发背景不同</span></button><button data-key="S5"><b>S5</b><span>会后还要转发</span></button><button data-key="S9"><b>S9</b><span>访谈和指标各讲各的</span></button><button data-key="S10"><b>S10</b><span>不知道该做报告还是提案</span></button><button data-key="S11"><b>S11</b><span>评审会随时追问细节</span></button><button data-key="S8"><b>S8</b><span>排练总超时</span></button><h3>局部补充</h3><button data-key="S7" data-local><b>S7</b><span>研发担心实现代价</span></button><button data-key="SL1" data-local><b>SL1</b><span>准备接受质疑</span></button><button data-key="SL2" data-local><b>SL2</b><span>演示时容易卡住</span></button></nav>
 <section>
 <div class="tools">
-<a id="resume" href="../../继续协作.html#S">用我的材料继续</a>
+<a id="resume" href="../../协作工具.html#S">用我的材料继续</a>
 <button id="compare" aria-pressed="false">并排比较</button>
 <select id="second" aria-label="比较对象" hidden><option value="S1">S1 · 材料太多，主旨未定</option><option value="S2">S2 · 图表能支持结论吗</option><option value="S6">S6 · 八分钟讲不完</option><option value="S4">S4 · 有判断，缺决策请求</option><option value="S12">S12 · 担心建议被当成个人偏好</option><option value="S3">S3 · 产品与研发背景不同</option><option value="S5">S5 · 会后还要转发</option><option value="S9">S9 · 访谈和指标各讲各的</option><option value="S10">S10 · 不知道该做报告还是提案</option><option value="S11">S11 · 评审会随时追问细节</option><option value="S8">S8 · 排练总超时</option><option value="S7">S7 · 研发担心实现代价</option><option value="SL1">SL1 · 准备接受质疑</option><option value="SL2">SL2 · 演示时容易卡住</option></select>
 <button id="copy" class="filled right">复制任务与方法</button><button id="copySecond" hidden>复制对照方法</button>
@@ -1104,7 +1104,7 @@ function draw(){
  $('second').hidden=$('other').hidden=$('copySecond').hidden=!dual;
  $('second').value=secondary;
  for(const op of $('second').options)op.disabled=op.value===primary;
- $('resume').href='../../继续协作.html#'+primary;
+ $('resume').href='../../协作工具.html#'+primary;
  $('copy').textContent='复制示例与 '+primary;
  $('copySecond').textContent='复制任务与 '+secondary;
  show('one',primary);if(dual)show('two',secondary);

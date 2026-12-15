@@ -53,7 +53,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 </head>
 <body><main id="main">
 <header class="tb"><div><div class="sup">任务 P　 /　论文写作　 ·　 P-0.5</div><h1>从实验材料到论文初稿</h1></div><div class="small">11 套整稿方法　·　2 项局部补充　·　每份只用一个来源</div></header>
-<p><a href="../../继续协作.html#P">先读四条完整写作路线</a>　·　<a href="../../继续协作.html#work">按手里的材料继续写</a></p>
+<p><a href="../../协作工具.html#P">先读四条完整写作路线</a>　·　<a href="../../协作工具.html#work">按手里的材料继续写</a></p>
 <details><summary>一周内交导师初稿，已有图表，主线还没理清　 <small>看任务和选法</small></summary><blockquote>
 <p>用户实验做完了，分析和图表也有了。可这篇论文到底要讲什么，我还没想清楚。一周后就要交整篇初稿了。</p>
 </blockquote>
@@ -67,7 +67,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 <nav id="menu" aria-label="按写作难点选择"><h3>先比较这三份</h3><button data-key="P2"><b>P2</b><span>主线未定</span></button><button data-key="P7"><b>P7</b><span>解释不稳</span></button><button data-key="P4"><b>P4</b><span>难以下笔</span></button><h3>更多整稿方法</h3><button data-key="P11"><b>P11</b><span>素材零散</span></button><button data-key="P5"><b>P5</b><span>需导师把关</span></button><button data-key="P6"><b>P6</b><span>时间紧</span></button><button data-key="P1"><b>P1</b><span>顺序不清</span></button><button data-key="P10"><b>P10</b><span>卡在引言</span></button><button data-key="P12"><b>P12</b><span>指标很多</span></button><button data-key="P9"><b>P9</b><span>需要追溯</span></button><button data-key="P8"><b>P8</b><span>另有质性材料</span></button><h3>已有草稿时</h3><button data-key="L2"><b>L2</b><span>草稿结构</span></button><button data-key="L1"><b>L1</b><span>句段表达</span></button></nav>
 <section>
 <div class="tools">
-<a id="resume" href="../../继续协作.html#P">用我的材料继续</a>
+<a id="resume" href="../../协作工具.html#P">用我的材料继续</a>
 <button id="compare" aria-pressed="false">并排比较</button>
 <select id="second" aria-label="比较对象" hidden><option value="P2">P2 · 主线未定</option><option value="P7">P7 · 解释不稳</option><option value="P4">P4 · 难以下笔</option><option value="P11">P11 · 素材零散</option><option value="P5">P5 · 需导师把关</option><option value="P6">P6 · 时间紧</option><option value="P1">P1 · 顺序不清</option><option value="P10">P10 · 卡在引言</option><option value="P12">P12 · 指标很多</option><option value="P9">P9 · 需要追溯</option><option value="P8">P8 · 另有质性材料</option><option value="L2">L2 · 草稿结构</option><option value="L1">L1 · 句段表达</option></select>
 <button id="copy" class="filled right">复制任务与方法</button><button id="copySecond" hidden>复制对照方法</button>
@@ -1042,7 +1042,7 @@ function draw(){
  $('second').hidden=$('other').hidden=$('copySecond').hidden=!dual;
  $('second').value=secondary;
  for(const op of $('second').options)op.disabled=op.value===primary;
- $('resume').href='../../继续协作.html#'+primary;
+ $('resume').href='../../协作工具.html#'+primary;
  $('copy').textContent='复制示例与 '+primary;
  $('copySecond').textContent='复制任务与 '+secondary;
  show('one',primary);if(dual)show('two',secondary);

@@ -92,7 +92,7 @@ textarea{resize:vertical;line-height:1.58;min-height:64px}
 <p id="principle"></p>
 <a id="credit" target="_blank" rel="noopener noreferrer"></a>
 <details class="rule" id="original"><summary>展开原文做法与出处</summary><div id="actions"></div></details>
-<div class="links"><a id="card">完整卡片 ↗</a><a href="继续协作.html#P">读四条论文写作路线 ↗</a></div>
+<div class="links"><a id="card">完整卡片 ↗</a><a href="协作工具.html#P">读四条论文写作路线 ↗</a></div>
 </article>
 <article class="box">
 <div class="heading"><span class="num warm">02</span><h2>一种进度下的协作示例</h2><small>团队建议</small></div>
@@ -136,7 +136,7 @@ textarea{resize:vertical;line-height:1.58;min-height:64px}
 </section>
 </div>
 </section>
-<footer><span>VisionTree 0.5　·　离线使用　·　刷新清空本页材料</span><span><a href="docs/方法提炼指南.md">提炼指南</a>　·　<a href="docs/单篇提炼指令.md">指令原件</a>　·　<a href="继续协作.html">继续协作</a></span></footer>
+<footer><span>VisionTree 0.5　·　离线使用　·　刷新清空本页材料</span><span><a href="docs/方法提炼指南.md">提炼指南</a>　·　<a href="docs/单篇提炼指令.md">指令原件</a>　·　<a href="继续协作.html">模拟对话</a></span></footer>
 </main>
 <div role="status" id="alert" hidden></div>
 <script>
@@ -183,7 +183,7 @@ function showCard(id){
   set('principle',s.principle)
   set('credit',m.source.credit+' · '+m.source.title+' ↗')
   el('credit').href=m.source.url
-  el('card').href=m.path;el('assist').href='继续协作.html#'+id
+  el('card').href=m.path;el('assist').href='协作工具.html#'+id
   el('original').open=false;el('bound').open=false
   el('actions').replaceChildren(...m.actions_md.split('\n').filter(Boolean).map(v=>make('p',v.replace(/^- /,''))))
   for(const item of [...s.relations,...(s.evidence||[])]){

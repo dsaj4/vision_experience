@@ -3,8 +3,15 @@ const assert = require('node:assert/strict')
 const { prepare } = require('../handoff/assist.js')
 const db = require('../handoff/dataset.json')
 const cases = require('../handoff/cases.json')
+const stories = require('../handoff/conversations.json')
 const run = (task_id,context,opts={})=>prepare(db,{task_id,context,...opts})
 for(const c of cases){
+  const story=stories[c.expected]
+  assert.ok(story.ask && story.title && story.method)
+  const displayed=prepare(db,{task_id:c.task_id,context:story.opening||c.context,
+    material:story.material||c.material,include_supplements:c.include_supplements})
+  assert.equal(displayed.method?.id,c.expected,story.title)
+  if(story.opening)assert.ok(story.material&&story.reply)
   const r = prepare(db,c)
   assert.equal(r.method?.id,c.expected,c.label)
   assert.ok(r.prompt.includes(c.context))

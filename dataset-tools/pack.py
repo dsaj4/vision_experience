@@ -21,7 +21,7 @@ SCENARIOS = [
 ]
 REVIEW = "docs/网站与汇报-人工复核.md"
 INDEX = "方法总索引.csv"
-ARCHIVE = "vision-experience-0.5.zip"
+ARCHIVE = "vision-experience-0.5.1.zip"
 DATA = "handoff/dataset.json"
 EXAMPLES = ("W2", "W10", "P2", "L2", "S2")
 RATINGS = "handoff/协作评审.csv"
@@ -57,6 +57,7 @@ def collect():
              "handoff/README.md", "handoff/read.py", "sources/README.md", "sources/原文索引.csv",
              "sources/download.py", "sources/requirements.txt", RATINGS, "handoff/assist.js",
              "handoff/cases.json", "handoff/discover.py", "docs/协作适用性.md",
+             "handoff/excerpts.json", "handoff/conversations.json",
              "handoff/extract.py", "docs/方法提炼指南.md", "docs/单篇提炼指令.md",
              "sources/audit.py", "sources/人工定位.csv", "handoff/paper.py",
              "paper-writing/协作参考.md", "docs/从原文到写作路线.md"]
@@ -66,11 +67,13 @@ def collect():
         sources = {row["方法"]: row for row in entries}
         assert len(entries) == len(sources)
     paths.extend("sources/"+s["公开副本"] for s in sources.values() if s["公开副本"])
-    guide = ["# VisionTree 0.5 · 从论文写作到人机协作", "",
-             "从[论文写作](继续协作.html#P)进入四条写作路线。可以先读一种写法，或直接用自己的材料。路线和示例由团队整理。"
+    guide = ["# VisionTree 0.5.1 · 阶段一展示", "",
+             "解压后打开[模拟对话](继续协作.html)。左侧切换论文、网站或汇报情境，右侧对照原文和方法论。"
+             "标题链接到原站。输入框按本地规则匹配，不会发给模型。", "",
+             "从[论文写作](协作工具.html#P)进入四条写作路线。可以先读一种写法，或直接用自己的材料。路线和示例由团队整理。"
              "详情见[整理说明](docs/从原文到写作路线.md)和[协作参考](paper-writing/协作参考.md)。", "",
              "整理经验时打开[方法提炼](方法提炼.html)，先看一张卡怎样从原文走到当前任务，再试着换一篇材料。另有[提炼指南](docs/方法提炼指南.md)和[可复制指令](docs/单篇提炼指令.md)。", "",
-             "先打开[继续协作](继续协作.html)。选一个场景，贴上当前进度和允许分享的材料，把生成的指令复制回原来的 AI 对话。也可以从模拟案例开始。", "",
+             "打开[协作工具](协作工具.html#work)，贴上当前进度和允许分享的材料，把生成的指令复制回原来的 AI 对话。", "",
              "[协作评审标准](docs/协作适用性.md) · [逐卡评审](handoff/协作评审.csv) · [接入与检索](handoff/README.md)", "",
              "解压后打开下方对应的 HTML，或在相应目录中双击阅读页。每页都能离线比较和复制一张方法卡。想看出处，请打开[原文目录](sources/README.md)。", ""]
     for x, name, directory in SCENARIOS:
@@ -189,6 +192,19 @@ def export_files(index):
         return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     fields = dict(DATA=script_json(data), CASES=script_json(cases), ENGINE=read(ROOT/"handoff/assist.js"))
     html = re.sub(r"@@([A-Z]+)@@", lambda m: fields[m[1]], read(ROOT/"dataset-tools/assist.html.in"))
+    files["协作工具.html"] = (html+"\n").encode()
+    stories = json.loads(read(ROOT/"handoff/conversations.json"))
+    excerpts = json.loads(read(ROOT/"handoff/excerpts.json"))
+    assert set(stories) == {c["expected"] for c in cases}
+    assert set(excerpts) == set(data["methods"])
+    passages = {}
+    with (ROOT/"sources/原文索引.csv").open(encoding="utf-8-sig", newline="") as stream:
+        for source in csv.DictReader(stream):
+            key = source["方法"]
+            copy = source["公开副本"]
+            passages[key] = dict(text=excerpts[key], copy=("sources/"+copy if copy else ""))
+    fields.update(PASSAGES=script_json(passages), STORIES=script_json(stories))
+    html = re.sub(r"@@([A-Z]+)@@", lambda m: fields[m[1]], read(ROOT/"dataset-tools/demo.html.in"))
     files[PAGE] = (html+"\n").encode()
     reading = {}
     for row in index:

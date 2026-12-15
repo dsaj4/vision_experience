@@ -49,15 +49,36 @@ class CollaborationTests(unittest.TestCase):
         self.assertGreater(self.db["reviews"]["P2"]["total"],self.db["reviews"]["P6"]["total"])
 
     def test_reader_and_bundle(self):
-        with ZipFile(ROOT/"vision-experience-0.5.zip") as bundle:
-            for p in ("继续协作.html","handoff/cases.json","handoff/assist.js","handoff/discover.py",
+        with ZipFile(ROOT/"vision-experience-0.5.1.zip") as bundle:
+            for p in ("继续协作.html","协作工具.html","handoff/conversations.json","handoff/excerpts.json",
+                      "handoff/cases.json","handoff/assist.js","handoff/discover.py",
                       "docs/协作适用性.md","handoff/examples/W10.md","handoff/examples/L2.md"):
                 self.assertEqual(bundle.read(p),(ROOT/p).read_bytes().replace(b"\r\n",b"\n"))
-            html = bundle.read("继续协作.html").decode()
+            html = bundle.read("协作工具.html").decode()
             self.assertNotIn("@@ENGINE@@", html)
             self.assertIn(bundle.read("handoff/assist.js").decode().strip(),html)
             for row in self.rows:
                 self.assertIn(row["这轮目标"],html)
+
+    def test_chat_sources_and_conversations(self):
+        with ZipFile(ROOT/"vision-experience-0.5.1.zip") as bundle:
+            html = bundle.read("继续协作.html").decode()
+            self.assertNotIn("@@", html)
+            self.assertIn(bundle.read("handoff/assist.js").decode().strip(), html)
+            view = html.split("<script>")[0]
+            for item in ('id="chat"', 'id="cases"', 'id="result"', 'id="original"', 'id="steps"'):
+                self.assertIn(item, view)
+            excerpts = json.loads(bundle.read("handoff/excerpts.json"))
+            self.assertEqual(excerpts.keys(), self.db["methods"].keys())
+            for key, excerpt in excerpts.items():
+                with self.subTest(source=key):
+                    self.assertIn(len(excerpt), (2, 3))
+                    self.assertTrue(all(v.strip() for v in excerpt))
+                    self.assertIn(json.dumps(excerpt[1], ensure_ascii=False), html)
+            stories = json.loads(bundle.read("handoff/conversations.json"))
+            cases = json.loads(bundle.read("handoff/cases.json"))
+            self.assertEqual(stories.keys(), {c["expected"] for c in cases})
+            self.assertEqual(sum(2+int("earlier" in c) for c in cases), 25)
 
     def test_plan_and_live_boundary(self):
         fake = {**self.db, "tasks":{"P":{"situation":"PRIVATE_SENTINEL"}}}

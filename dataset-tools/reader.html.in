@@ -59,13 +59,13 @@ select option:disabled{color:#70867f}
 </head>
 <body><main id="main">
 <header class="tb"><div><div class="sup">任务 @@X@@　 /　@@NAME@@　 ·　 @@X@@-0.5</div><h1>@@TITLE@@</h1></div><div class="small">@@NMAIN@@ 套完整方法　·　@@NLOCAL@@ 项局部补充　·　每份只用一个来源</div></header>
-<p><a href="../../继续协作.html#@@X@@">用自己的材料继续协作</a></p>
+<p><a href="../../协作工具.html#@@X@@">用自己的材料继续协作</a></p>
 <details><summary>@@SUMMARY@@　 <small>看任务和选法</small></summary>@@TASK@@</details>
 <div id="workspace">
 <nav id="menu" aria-label="按当前难点选择方法">@@MENU@@</nav>
 <section>
 <div class="tools">
-<a id="resume" href="../../继续协作.html#@@X@@">用我的材料继续</a>
+<a id="resume" href="../../协作工具.html#@@X@@">用我的材料继续</a>
 <button id="compare" aria-pressed="false">并排比较</button>
 <select id="second" aria-label="比较对象" hidden>@@OPTIONS@@</select>
 <button id="copy" class="filled right">复制任务与方法</button><button id="copySecond" hidden>复制对照方法</button>
@@ -92,7 +92,7 @@ function draw(){
  $('second').hidden=$('other').hidden=$('copySecond').hidden=!dual;
  $('second').value=secondary;
  for(const op of $('second').options)op.disabled=op.value===primary;
- $('resume').href='../../继续协作.html#'+primary;
+ $('resume').href='../../协作工具.html#'+primary;
  $('copy').textContent='复制示例与 '+primary;
  $('copySecond').textContent='复制任务与 '+secondary;
  show('one',primary);if(dual)show('two',secondary);

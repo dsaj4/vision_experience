@@ -53,7 +53,7 @@ class PaperTests(unittest.TestCase):
             compile_paper(cards)
 
     def test_delivery_includes_readable_sources_and_clean_views(self):
-        with ZipFile(ROOT/"vision-experience-0.5.zip") as bundle:
+        with ZipFile(ROOT/"vision-experience-0.5.1.zip") as bundle:
             self.assertEqual(json.loads(bundle.read("handoff/dataset.json"))["paper"], self.paper)
             for name in [*(f"paper-writing/routes/{key}.md" for key in self.routes),
                          "paper-writing/协作参考.md", "docs/从原文到写作路线.md"]:

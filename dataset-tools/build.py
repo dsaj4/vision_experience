@@ -84,7 +84,7 @@ def build(x):
     intro = guidance.split("\n\n")[0]
     heading = name + (" " if x == "S" else "") + "方法集"
     index = [f"# {heading} · {x}-0.5", "", task.split("\n\n")[1], "",
-        f"[把当前进度交给 AI](../../继续协作.html#{x})　·　[协作适用性](../../docs/协作适用性.md)", "",
+        f"[把当前进度交给 AI](../../协作工具.html#{x})　·　[协作适用性](../../docs/协作适用性.md)", "",
         f"[打开离线阅读页]({fname})　·　[共同任务](任务-{x}.md)　·　[使用说明](使用说明.md)　·　[材料筛选表](材料筛选.csv)",
         "", intro, "", f"本批有 {len(full)} 套完整方法和 {len(local)} 项局部补充。筛选表收录 {total} 条线索，其中 {scored} 条有足够的正文可供评分，其余 {total-scored} 条暂时留空。下面按使用场合选。"]
     menu, options, contents = [], [], []

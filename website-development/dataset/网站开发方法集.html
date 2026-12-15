@@ -59,7 +59,7 @@ select option:disabled{color:#70867f}
 </head>
 <body><main id="main">
 <header class="tb"><div><div class="sup">任务 W　 /　网站开发　 ·　 W-0.5</div><h1>三天内上线一个单页官网</h1></div><div class="small">11 套完整方法　·　2 项局部补充　·　每份只用一个来源</div></header>
-<p><a href="../../继续协作.html#W">用自己的材料继续协作</a></p>
+<p><a href="../../协作工具.html#W">用自己的材料继续协作</a></p>
 <details><summary>简介、截图和试用链接已备，三天内交公开网址　 <small>看任务和选法</small></summary><blockquote>
 <p>我会用 AI，手头只有一份产品简介、几张截图和现成的试用链接。三天后，得让大家能从官网点进去试用。</p>
 </blockquote>
@@ -73,7 +73,7 @@ select option:disabled{color:#70867f}
 <nav id="menu" aria-label="按当前难点选择方法"><h3>先比较这三份</h3><button data-key="W2"><b>W2</b><span>三天内做多少</span></button><button data-key="W3"><b>W3</b><span>允许用 v0 发布</span></button><button data-key="W4"><b>W4</b><span>手机上看不清</span></button><h3>更多完整方法</h3><button data-key="W12"><b>W12</b><span>还没选工具</span></button><button data-key="W10"><b>W10</b><span>越改越乱</span></button><button data-key="W5"><b>W5</b><span>多个 AI 接力易出错</span></button><button data-key="W8"><b>W8</b><span>想用现成模板</span></button><button data-key="W9"><b>W9</b><span>已有营销平台</span></button><button data-key="W6"><b>W6</b><span>想自己保留代码</span></button><button data-key="W11"><b>W11</b><span>想给同伴一个能接手的文件</span></button><button data-key="W7"><b>W7</b><span>上线后由别人接手</span></button><h3>局部补充</h3><button data-key="WL1" data-local><b>WL1</b><span>已有页面，怕点不通</span></button><button data-key="WL2" data-local><b>WL2</b><span>首屏像功能列表</span></button></nav>
 <section>
 <div class="tools">
-<a id="resume" href="../../继续协作.html#W">用我的材料继续</a>
+<a id="resume" href="../../协作工具.html#W">用我的材料继续</a>
 <button id="compare" aria-pressed="false">并排比较</button>
 <select id="second" aria-label="比较对象" hidden><option value="W2">W2 · 三天内做多少</option><option value="W3">W3 · 允许用 v0 发布</option><option value="W4">W4 · 手机上看不清</option><option value="W12">W12 · 还没选工具</option><option value="W10">W10 · 越改越乱</option><option value="W5">W5 · 多个 AI 接力易出错</option><option value="W8">W8 · 想用现成模板</option><option value="W9">W9 · 已有营销平台</option><option value="W6">W6 · 想自己保留代码</option><option value="W11">W11 · 想给同伴一个能接手的文件</option><option value="W7">W7 · 上线后由别人接手</option><option value="WL1">WL1 · 已有页面，怕点不通</option><option value="WL2">WL2 · 首屏像功能列表</option></select>
 <button id="copy" class="filled right">复制任务与方法</button><button id="copySecond" hidden>复制对照方法</button>
@@ -1032,7 +1032,7 @@ function draw(){
  $('second').hidden=$('other').hidden=$('copySecond').hidden=!dual;
  $('second').value=secondary;
  for(const op of $('second').options)op.disabled=op.value===primary;
- $('resume').href='../../继续协作.html#'+primary;
+ $('resume').href='../../协作工具.html#'+primary;
  $('copy').textContent='复制示例与 '+primary;
  $('copySecond').textContent='复制任务与 '+secondary;
  show('one',primary);if(dual)show('two',secondary);

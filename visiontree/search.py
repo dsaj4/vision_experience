@@ -142,7 +142,7 @@ def search(model, queries, cycle):
         if item["angle"] == "case":
             jobs.append(("OpenAlex", openalex, item, cycle))
         else:
-            if index == 0:
+            if index == 0 and cycle == 1:
                 jobs.append(("百炼搜索", model.search, item, cycle))
             elif item["angle"] == "method":
                 jobs.append(("百炼多源", model.broad_search, item, cycle))

@@ -70,8 +70,8 @@ class Model:
                             "by institutions or experts. Titles only.", "max")
 
     def within_sites(self, query, sites):
-        return self._search("Find the original practical guide for: " + query + ". Titles only.",
-                            "turbo", sites)
+        return self._search("Find authoritative instructions on " + query + ". Titles only.",
+                            "max", sites)
 
     def _search(self, content, strategy, sites=None):
         for multi in ([True, False] if self._multi else [False]):

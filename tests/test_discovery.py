@@ -30,6 +30,7 @@ class ScriptedModel:
         self.irrelevant = False
         self.reject = False
         self.citation_only = False
+        self.partial = False
 
     def ask(self, spec, data, budget):
         self.inputs.append(json.dumps(data, ensure_ascii=False))
@@ -45,7 +46,9 @@ class ScriptedModel:
                 for i, s in enumerate(SENTENCES)])
         if spec == method.VERIFY:
             return {"checks": [dict(ref=p["ref"], status="reject" if self.reject else "ok")
-                               for p in data["untrusted"]]}
+                               for p in data["untrusted"]],
+                    "coverage": [{"key": k, "adequate": not self.partial, "reason": "仅涉及前期处理"}
+                                 for k in data["primary"]]}
         if spec == method.WRITE:
             return dict(name="unit", primary="D1", principle="why", fit="when", switch="if",
                         steps=[dict(ref=f"D1.{i+1}", title="title", result="next") for i in range(3)])
@@ -133,6 +136,16 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(r["status"], "evidence_gap")
         self.assertFalse(r["method"])
         self.assertFalse(any(p["used"] for p in r["evidence"]))
+        self.assertIn(2, {x["cycle"] for x in r["trace"]["searches"]})
+
+    def test_partial_coverage_reopens_search(self):
+        self.model.partial = True
+        r = discover({"context": GOAL}, model=self.model, library=False)
+        self.assertEqual(r["status"], "evidence_gap")
+        self.assertIn("仅涉及前期处理", r["notice"])
+        self.assertEqual(r["sources"][0]["role"], "support")
+        self.assertEqual({x["cycle"] for x in r["trace"]["searches"]}, {1, 2})
+        self.assertIsNone(r["agent"])
 
     def test_unreadable_pages_remain_leads(self):
         self.request.side_effect = Unavailable("http_403")

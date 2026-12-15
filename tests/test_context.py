@@ -49,6 +49,15 @@ class ContextTest(unittest.TestCase):
                       "这是客户原文：" + consent, "有人举例说“" + consent + "”", "我能用v0，能公开发布"):
             self.assertNotEqual(local(scope, words), "W3")
 
+    def test_stale_tool_and_intentions_are_not_inventory(self):
+        messages = [sanitize(CASES["website-scope"]), sanitize(CASES["website-consent"])]
+        task = normalize({"goal": "建站", "next": "预览", "tool": "v0",
+                          "available": ["三天内要上线", "能用 v0"], "missing": ["平台还没选"]}, messages)
+        self.assertEqual(task["available"], ["能用 v0"])
+        self.assertFalse(task["missing"])
+        task = normalize({"goal": "建站", "next": "继续", "tool": "v0"}, messages + ["现在不用 v0。"])
+        self.assertFalse(task["tool"])
+
     def test_human_review_gates(self):
         self.assertEqual(local(CASES["slides-conflict"]), "S2")
         self.assertIsNone(local(CASES["slides-partial"]))

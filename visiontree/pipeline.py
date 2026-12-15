@@ -5,7 +5,7 @@ import time
 from .context import fallback, interpret, sanitize
 from .evidence import Evidence, review
 from .library import candidate
-from .method import compose, local_evidence, requested_diagram, reviewed_fallback, use_reviewed
+from .method import audit, compose, local_evidence, requested_diagram, reviewed_fallback, use_reviewed
 from .model import Model
 from .net import Unavailable, stamp
 from .planning import plan, rewrite
@@ -98,7 +98,9 @@ def discover(payload, *, library=True, offline=False, model=None, emit=lambda ev
                 if docs:
                     update("verify", f"核对 {len(docs)} 份正文的出处、步骤与适用条件")
                     try:
-                        evidence.extend(review(model, task, docs))
+                        batch = review(model, task, docs)
+                        audit(model, task, batch, docs)
+                        evidence.extend(batch)
                     except Unavailable as exc:
                         problem("verify", exc)
                         break
@@ -121,6 +123,13 @@ def discover(payload, *, library=True, offline=False, model=None, emit=lambda ev
         local = None
     if local:
         local_evidence(local, evidence)
+        # Keep the actual retrieval trace, but align the final brief with the
+        # selected, reviewed decision rather than an earlier working hypothesis.
+        task.update(next=local["agent"]["action"], problem=local["agent"]["goal"],
+                    milestones=local["agent"]["output"])
+        if task.get("provisional"):
+            task.update(goal=local["agent"]["goal"], outcome=local["agent"]["check"],
+                        assumption="先处理当前能核对的环节，后续取舍由你确认。")
     method, agent = None, None
     if (evidence.has_route() and not offline and trace["understanding"] == "semantic"):
         update("compose", "把有依据的动作串成方法，整理人和 AI 的分工")

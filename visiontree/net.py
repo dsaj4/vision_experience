@@ -177,8 +177,8 @@ def read_ip(url, ip, deadline):
     headers = {"Host": host, "User-Agent": AGENT, "Accept-Encoding": "identity",
                "Accept": "text/html,application/xhtml+xml,application/pdf,text/plain"}
     try:
-        timeout = urllib3.Timeout(connect=remaining(deadline, 4), read=remaining(deadline, 6),
-                                  total=remaining(deadline, 9))
+        timeout = urllib3.Timeout(connect=remaining(deadline, 4), read=remaining(deadline, 11),
+                                  total=remaining(deadline, 13))
         with manager.request("GET", pinned, headers=headers, retries=False, redirect=False,
                              preload_content=False, timeout=timeout) as response:
             if response.status in REDIRECTS:

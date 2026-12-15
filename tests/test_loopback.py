@@ -47,6 +47,14 @@ class ServiceTest(unittest.TestCase):
             response = self.client.post(url, data=json.dumps(bad), headers={"Content-Type": "application/json"})
             self.assertEqual(response.status_code, 400, bad)
 
+    def test_bare_navigation_only_and_no_config_values(self):
+        headers = {"Sec-Fetch-Site": "cross-site", "Sec-Fetch-Mode": "navigate", "Sec-Fetch-Dest": "document"}
+        self.assertEqual(self.client.get(self.url + "/", headers=headers).status_code, 200)
+        self.assertEqual(self.client.get(self.url + "/api/status", headers=headers).status_code, 403)
+        self.assertEqual(self.client.get(self.url + "/app.js", headers=headers).status_code, 403)
+        self.assertEqual(self.client.get(self.url + "/api/status").json(),
+                         {"service": "VisionTree", "offline": True, "library": True, "configured": False})
+
     def test_stream_has_progress_and_final(self):
         url = self.url + "/api/discover"
         payload = {"context": "能帮我安排一下吗？"}

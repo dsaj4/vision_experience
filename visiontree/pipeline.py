@@ -132,6 +132,11 @@ def discover(payload, *, library=True, offline=False, model=None, emit=lambda ev
         local = None
     if local:
         local_evidence(local, evidence)
+        if task.get("transfer"):
+            trace["search_focus"] = task.pop("transfer")
+        if task.get("assumption"):
+            trace["search_assumption"] = task["assumption"]
+        task.update(question="", assumption="")
         # Keep the actual retrieval trace, but align the final brief with the
         # selected, reviewed decision rather than an earlier working hypothesis.
         task.update(next=local["agent"]["action"], problem=local["agent"]["goal"], bridge=local["reason"],

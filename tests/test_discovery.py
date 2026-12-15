@@ -105,6 +105,14 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(r["sources"], [])
         self.request.assert_not_called()
 
+    def test_model_network_failure_distinct_from_missing_key(self):
+        with patch.object(self.model, "ask", side_effect=Unavailable("network")):
+            r = discover({"context": GOAL}, model=self.model, library=False)
+        self.assertEqual(r["status"], "network_error")
+        self.assertEqual(r["trace"]["network"], "not_requested")
+        self.assertEqual(r["trace"]["issues"][0]["stage"], "understand")
+        self.request.assert_not_called()
+
     def test_unavailable_model_can_use_reviewed_source(self):
         with patch.dict(os.environ, {"DASHSCOPE_API_KEY": "", "DASHSCOPE_MODEL": ""}):
             r = discover({"context": GOAL})

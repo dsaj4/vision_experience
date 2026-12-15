@@ -54,7 +54,7 @@ function taskView(task) {
   box.append(description([
     ['要完成的事', task.goal], ['进度', task.stage], ['已有', task.available], ['明确缺少', task.missing],
     ['限制与先后', task.constraints], ['暂定理解', task.assumption], ['眼下的动作', task.next],
-    ['阶段成果', task.milestones], ['最终要交付', task.outcome]
+    ['阶段成果', task.milestones], ['最终要交付', task.outcome], ['要找的做法', task.transfer]
   ]))
   return box
 }
@@ -106,9 +106,8 @@ function renderProgress(t) {
 function issues(r, target) {
   const warnings = []
   for (const i of r.trace.issues) if (i.detail !== r.notice) warnings.push(i.detail)
-  if (r.trace.network === 'partial') warnings.push('部分检索通道未响应，详情见原文依据。')
+  if (r.trace.network === 'partial') warnings.push('部分检索通道受限，可在原文依据中查看。')
   if (r.trace.network === 'error' && r.method) warnings.push('联网检索失败，本轮沿用已审库。')
-  if (r.trace.mode === 'offline') warnings.push('当前运行在离线模式。')
   if (warnings.length) target.append(el('p', warnings.join(' '), 'warn note'))
 }
 function renderMethod(r) {
@@ -129,7 +128,7 @@ function renderMethod(r) {
   top.append(button('核对出处', () => showView('sources')))
   const first = r.sources.find(s => s.key === m.primary)
   const line = el('div', '主要依据 · ', 'sourceLine')
-  if (first) line.append(external(first.url, first.title))
+  if (first) line.append(external(first.url, first.title), el('p', first.credit || first.site, 'minor'))
   content.append(top, el('h2', m.name), el('p', m.principle), line)
   for (const extra of r.sources.filter(s => s.used && s !== first)) {
     const part = el('div', '补充依据 · ', 'sourceLine')
@@ -150,6 +149,7 @@ function renderMethod(r) {
     steps.append(li)
   }
   content.append(steps, el('h3', '为什么适合现在'), el('p', m.fit, 'secondary'))
+  if (first?.limit) content.append(el('p', '还需核实 · ' + first.limit, 'secondary'))
   if (m.example) content.append(el('p', m.example, 'secondary'))
   if (m.plan) content.append(el('h3', '从这里做到交付 · 本轮建议'), el('p', m.plan, 'secondary'))
   content.append(el('h3', '何时换做法'), el('p', m.switch, 'secondary'))
@@ -175,12 +175,14 @@ function renderSources(r, ref) {
   for (const s of docs) {
     const box = el('section', null, 'source')
     const label = (s.origin === 'reviewed' ? '已审库' : '实时提炼待审') + ' · ' + s.key + ' · ' +
-      (s.key === r.method?.primary ? '主来源' : s.used ? '补充依据' : s.role === 'case' ? '领域实例，不作方法依据' : '仅供参考')
+      (s.key === r.method?.primary ? '主来源' : s.used ? '补充依据' : s.role === 'case' ? '领域实例，不作方法依据'
+        : s.role === 'rejected' ? '复核未通过' : s.role === 'support' ? '局部参考，未采用' : '未采用')
     const heading = el('h3')
     heading.append(external(s.url, s.title))
     box.append(el('div', label, 'caption'), heading,
       el('p', [...new Set([s.credit, s.site, s.checked_on || s.read_at?.slice(0, 10)].filter(Boolean))].join(' · '), 'minor'),
       el('p', s.reason, 'secondary'))
+    if (s.limit) box.append(el('p', '还需核实 · ' + s.limit, 'secondary'))
     if (s.quote) box.append(el('blockquote', s.quote), el('p', s.where, 'minor'))
     if (s.translation) box.append(el('p', s.translation, 'secondary'))
     for (const p of r.evidence.filter(p => p.source === s.key)) {
@@ -188,7 +190,7 @@ function renderSources(r, ref) {
       if (p.ref === ref) { active = point; point.classList.add('focus') }
       if (p.quote) point.append(el('blockquote', p.quote))
       point.append(el('p', p.ref + ' · ' + p.where + (p.kind === 'fact' ? ' · 研究或实例' :
-        p.kind === 'rejected' ? ' · 未通过复核，不作依据' : ''), 'minor'),
+        p.kind === 'rejected' ? ' · 未通过复核，不作依据' : p.used ? ' · 本轮采用' : ' · 未采用'), 'minor'),
         el('p', p.claim, 'secondary'))
       box.append(point)
     }
@@ -196,7 +198,9 @@ function renderSources(r, ref) {
   }
   const trail = disclosure('检索与筛选记录 · ' + r.trace.searches.length + ' 次查询')
   trail.open = !docs.length
-  trail.append(el('p', '已审库 · ' + (r.trace.library.id || '') + ' ' + (r.trace.library.reason || ''), 'secondary'))
+  if (r.trace.library.reason) trail.append(el('p', '已审库 · ' + (r.trace.library.id || '') + ' ' + r.trace.library.reason, 'secondary'))
+  if (r.trace.search_focus) trail.append(el('p', '检索目标 · ' + r.trace.search_focus, 'secondary'))
+  if (r.trace.search_assumption) trail.append(el('p', '检索时的假设 · ' + r.trace.search_assumption, 'secondary'))
   for (const s of r.trace.searches) {
     const details = disclosure(angles[s.angle] + ' · ' + s.channel + ' · ' +
       (s.status === 'error' ? '失败 ' + s.reason : s.hits + ' 条线索'))
@@ -205,6 +209,7 @@ function renderSources(r, ref) {
     for (const row of r.trace.leads.filter(x => x.channel === s.channel && x.query === s.query && x.cycle === s.cycle)) {
       const line = el('div')
       line.append(external(row.url, row.title), el('p', leads[row.status] + ' · ' + row.reason, 'minor'))
+      if (row.document_url) line.append(external(row.document_url, '资料页列出的原文附件'))
       details.append(line)
     }
     trail.append(details)
@@ -214,7 +219,7 @@ function renderSources(r, ref) {
   if (active) active.scrollIntoView({ block: 'center' })
 }
 function agentData(r) {
-  return { task: r.task, method: r.method, agent: r.agent, sources: r.sources.filter(s => s.used),
+  return { notice: r.notice, task: r.task, method: r.method, agent: r.agent, sources: r.sources.filter(s => s.used),
     evidence: r.evidence.filter(p => p.used), ...(r.diagram ? {diagram:r.diagram} : {}),
     ...(r.supplement ? {supplement:r.supplement} : {}) }
 }
@@ -226,8 +231,18 @@ function renderAgent(r) {
   }
   const a = r.agent
   content.append(el('div', '本轮应用建议 · 由你做最终判断', 'caption'), el('h2', a.goal),
-    description([['第一份成果', r.method.first], ['需要的材料', a.input], ['AI 来做', a.action], ['由你决定', a.decision], ['交回内容', a.output],
+    description([['第一份成果', a.first_output?.name || r.method.first], ['需要的材料', a.input], ['AI 来做', a.action],
+      ['由你决定', a.decision], ['交回内容', a.output],
       ['交回前核对', a.check], ['停在哪里', a.stop]]))
+  if (a.first_output?.fields?.length) {
+    const fields = a.first_output.fields
+    const fmt = disclosure('第一份成果的格式')
+    fmt.append(el('p', fields.join(' · '), 'secondary'), button('复制空白表头', () => {
+      const line = fields.map(f => f.replace(/^[=+\-@]/, "'$&")).join('\t')
+      copy(line)
+    }, 'cite'))
+    content.append(fmt)
+  }
   content.append(el('h3', '方法依据'))
   for (const ref of a.references) content.append(button(ref, () => showView('sources', ref), 'cite'))
   if (r.diagram) {
@@ -250,6 +265,7 @@ function answer(turn, r) {
   turn.button.append(symbol('right'))
   box.append(turn.button)
   if (r.method) {
+    box.append(el('h3', r.method.name))
     box.append(el('p', r.method.fit))
     if (r.task.assumption) box.append(el('p', '暂定理解 · ' + r.task.assumption, 'secondary'))
     box.append(el('p', r.method.first, 'first'))
@@ -372,5 +388,5 @@ $('#copyView').onclick = () => {
   copy([content.innerText, ...links].join('\n\n'))
 }
 fetch('/api/status').then(r => r.json()).then(s => {
-  $('#mode').textContent = s.offline ? '仅本地匹配' : s.library ? '联网发现' : '联网 · 空库'
+  $('#mode').textContent = s.offline ? '仅本地匹配' : !s.configured ? '模型未配置' : s.library ? '联网发现' : '联网 · 空库'
 }).catch(() => toast('本机服务未连接'))

@@ -272,7 +272,7 @@ def read_one(row):
             if not pdf:
                 raise
             row.update(landing_url=page.url, document_url=pdf)
-            full = fetch(pdf, timeout=10)
+            full = fetch(pdf, timeout=13)
             if full.content_type != "application/pdf":
                 raise Unavailable("record_only")
             doc = extract(full, row)

@@ -2,10 +2,13 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import select
+import socket
 import sys
 import threading
 import traceback
 
+from .model import Model
 from .pipeline import discover
 
 UI = Path(__file__).with_name("ui")
@@ -50,19 +53,22 @@ class Handler(BaseHTTPRequestHandler):
     def reject(self, status, detail):
         self.reply(encode({"error": detail}), code=status)
 
-    def same_origin(self):
+    def same_origin(self, *, landing=False):
         host = self.headers.get("Host", "")
         origin = self.headers.get("Origin", "http://" + host)
+        navigation = (landing and self.headers.get("Sec-Fetch-Mode") == "navigate"
+                      and self.headers.get("Sec-Fetch-Dest") == "document")
         return (host in {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}
                 and origin == "http://" + host
-                and self.headers.get("Sec-Fetch-Site") not in {"cross-site", "same-site"})
+                and (navigation or self.headers.get("Sec-Fetch-Site") not in {"cross-site", "same-site"}))
 
     def do_GET(self):
-        if not self.same_origin():
+        if not self.same_origin(landing=self.path == "/"):
             return self.reject(403, "仅本机同源访问。")
         if self.path == "/api/status":
             return self.reply(encode({"service": "VisionTree", "offline": self.server.offline,
-                                      "library": self.server.library}))
+                                      "library": self.server.library,
+                                      "configured": Model(self.server.offline).configured}))
         if self.path not in ASSETS:
             return self.reject(404, "没有此页面。")
         filename, mime = ASSETS[self.path]
@@ -91,6 +97,11 @@ class Handler(BaseHTTPRequestHandler):
         def send(event):
             nonlocal started
             if streaming:
+                # Chrome may have cancelled while a provider was in flight.
+                # Do not start another phase for a closed connection.
+                if (started and select.select([self.connection], [], [], 0)[0]
+                        and not self.connection.recv(1, socket.MSG_PEEK)):
+                    raise ConnectionAbortedError()
                 if not started:
                     self.headers_for(200, STREAM)
                     started = True

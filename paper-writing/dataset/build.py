@@ -1,6 +1,7 @@
 """从 Markdown 原件和 P-0.1 记录生成阅读页、目录及组内筛选表。无需网络。"""
 from __future__ import annotations
 import csv
+import sys
 import json
 import re
 from collections import Counter
@@ -9,6 +10,8 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 
 BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE.parents[1]))
+from handoff.extract import reading_copy
 POOL = BASE.parent / 'calibration' / 'scores.jsonl'
 md = MarkdownIt('commonmark', {'html': False})
 VERSION = 'P-0.2'
@@ -116,7 +119,7 @@ def export_table(rows,cards):
     return groups
 
 def export_guide(cards,groups):
-    text=['# 论文写作方法集 · P-0.4',
+    text=['# 论文写作方法集 · P-0.5', '', '[先读四条完整写作路线](../../继续协作.html#P)　·　[按进度继续写](../../继续协作.html#work)　·　[整理依据](../../docs/从原文到写作路线.md)',
         '[把当前进度交给 AI](../../继续协作.html#P)　·　[协作适用性](../../docs/协作适用性.md)',
         '**[打开离线阅读页](论文写作方法集.html)**　·　[共同任务](任务-P.md)　·　[全部材料筛选表](材料筛选.csv)　·　[本轮规则与使用说明](使用说明.md)',
         '实验做完了，一周后就要交稿。几张图串不起来，先看 [P2](methods/P2.md)。同一个结果能有好几种解释，试试 [P7](methods/P7.md)。已经想清楚要讲什么，文档却还是空的，可以从 [P4](methods/P4.md) 开始。',
@@ -155,12 +158,12 @@ def export_html(cards):
         if entry['bonus']:
             pts+=f"　局部另计 +{entry['bonus']}"
         head='<div class="meta"><span>'+code+'　·　'+escape(entry['shape'])+'</span><span>'+pts+'</span></div>'
-        body=md.render(entry['body']).replace('<h2>用于任务 P</h2>','<h2>用于任务 P　<small>结合本次任务</small></h2>')
+        body=md.render(reading_copy(entry['body'])).replace('<h2>用于任务 P</h2>','<h2>用于任务 P　<small>结合本次任务</small></h2>')
         ref=md.render(entry['origin']).replace('<a href=', '<a rel="noopener noreferrer" target="_blank" href=')
         markup=head+f'<h2 class="name">{name}</h2><p class="lead">{escape(entry["lead"])}</p>'
         markup+=body+'<div class="src">'+ref+'</div>'
         tip='结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。'
-        raw=task_only+'\n\n---\n\n'+tip+'\n\n'+entry['raw']
+        raw=task_only+'\n\n---\n\n'+tip+'\n\n'+reading_copy(entry['raw'])
         content.append(f'<template id="card-{code}">{markup}</template><textarea hidden id="text-{code}">{escape(raw)}</textarea>')
     template=read(BASE/'reader.html.in')
     for key,value in dict(CARDS=''.join(content),MENU=''.join(menu),OPTIONS=''.join(choices),TASK=md.render(task.split('\n\n',1)[1])).items():

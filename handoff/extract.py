@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 COLLAB = {"这轮目标": "goal", "接手材料": "input", "AI 先做": "action",
           "你来定": "decision", "怎样验收": "check"}
 EDGE = re.compile(r"- (.+?) → (.+?) → (.+?)（([^（）\n]+?) · \x60([^\x60\n]+)\x60）")
+NOTE = re.compile(r"- (.+?)（([^（）\n]+?) · \x60([^\x60\n]+)\x60）")
 FIELD = re.compile(r"\*\*(.+?)\*\*　(.+)")
 
 
@@ -31,14 +32,33 @@ def fields(block, names):
     return dict(pairs)
 
 
+def reading_copy(text):
+    """Leave the evidence index in the original card, outside the reading view."""
+    return "\n".join(line for line in text.split("\n") if not NOTE.fullmatch(line)).replace("\n\n\n", "\n\n")
+
+
+def anchors(summary):
+    return [*summary["relations"], *summary.get("evidence", [])]
+
+
 def parse_structure(text):
     header, *lines = text.strip().splitlines()
     heading = re.fullmatch(r"\*\*(.+?)。\*\* (.+)", header)
     if not heading or not heading[2].strip():
         raise ValueError("结构开头要有结构名和原理")
-    relations, seen = [], set()
+    relations, evidence, seen = [], [], set()
     for line in lines:
         if not line.strip():
+            continue
+        if "→" not in line:
+            note = NOTE.fullmatch(line)
+            if not note or not all(s.strip() for s in note.groups()):
+                raise ValueError("请给判断附上原文位置和查找短语 " + line)
+            claim, where, find = (s.strip() for s in note.groups())
+            if claim in seen:
+                raise ValueError("判断重复 " + line)
+            seen.add(claim)
+            evidence.append(dict(claim=claim, where=where, find=find))
             continue
         edge = EDGE.fullmatch(line)
         if not edge or line.count(" → ") != 2 or not all(s.strip() for s in edge.groups()):
@@ -50,9 +70,9 @@ def parse_structure(text):
             raise ValueError("请说清两者怎样关联 " + line)
         seen.add((u, label, v))
         relations.append({"from": u, "label": label, "to": v, "where": where, "find": find})
-    if not relations:
-        raise ValueError("缺少可回查的关系。证据不足的材料只保留为线索")
-    return heading[2].strip(), relations
+    if not relations and not evidence:
+        raise ValueError("缺少可回查的原文依据，暂时只保留为线索")
+    return heading[2].strip(), relations, evidence
 
 
 def parse_body(body, task):
@@ -60,7 +80,7 @@ def parse_body(body, task):
     if re.findall(r"^## (.+)$", body, re.M) != headings:
         raise ValueError("缺少章节或任务不一致，应为 " + "、".join(headings))
     _, structure, actions, application, collab = re.split(r"^## .+\n+", body, flags=re.M)
-    principle, edges = parse_structure(structure)
+    principle, edges, evidence = parse_structure(structure)
     actions = actions.strip()
     if not actions or any(not re.fullmatch(r"(?:- |\d+\. ).+（[^（）]+）", line)
                           for line in actions.splitlines() if line.strip()):
@@ -75,6 +95,7 @@ def parse_body(body, task):
         "first_output": use["先试试"], "limits": use["注意"],
         "collaboration": {k: notes[name] for name, k in COLLAB.items()},
         "summary": {"principle": principle, "relations": edges,
+                    **({"evidence": evidence} if evidence else {}),
                     "columns": columns, "if_missing": notes["材料不足"]},
     }
 
@@ -83,7 +104,7 @@ def check_refs(summary, source):
     text = normalize(source)
     if not text:
         raise ValueError("没有可核对的原文")
-    missing = [e["find"] for e in summary["relations"] if normalize(e["find"]) not in text]
+    missing = [e["find"] for e in anchors(summary) if normalize(e["find"]) not in text]
     if missing:
         raise ValueError("原文中未找到 " + "、".join(missing))
 
@@ -125,8 +146,8 @@ def main():
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
-        n = len(result["summary"]["relations"])
-        print(f"格式符合，{n} 条关系的查找短语均出现。仍需人工核对出处、方向、条件和适用范围。")
+        n = len(anchors(result["summary"]))
+        print(f"格式符合，{n} 条依据的查找短语均出现。仍需人工核对出处、条件和适用范围。")
 
 
 if __name__ == "__main__":

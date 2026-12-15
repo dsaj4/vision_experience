@@ -50,7 +50,36 @@ input{accent-color:var(--green);width:16px;height:16px;margin:0}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:11px;font-size:14px;overflow-wrap:anywhere}
 summary{color:var(--green);font-weight:600}details p{margin-top:8px}
 #format{margin:-5px 0 17px;color:var(--green);font-weight:600}
-#links{border-left:2px solid #b2d8c2;margin:12px 0;padding-left:12px}
+#diagram{margin:16px 0;padding:13px 16px;border-left:3px solid var(--green);background:var(--tint);font-size:14px}
+#links p{margin-top:9px}#links small{display:block}
+#notice{margin:10px 0 16px;background:#fff5e6;color:#764617}
+#book{display:grid;grid-template-columns:296px minmax(0,1fr);gap:28px;align-items:start}
+#rail{position:sticky;top:18px}
+#routes{display:grid;gap:8px;margin:0 0 16px}
+#routes button{display:grid;text-align:left;padding:14px 16px;line-height:1.55;border:1px solid transparent;background:transparent;border-radius:11px}
+#routes strong{font-size:16px}#routes small{margin:5px 0 0}
+#routes button:hover{background:#e6ede6}
+#routes [aria-pressed=true],#routes [aria-pressed=true]:hover{color:#fff;background:var(--green)}
+#routes [aria-pressed=true] small{color:#daf0e6}
+#rail .primary{width:100%;padding:11px;font-size:15px}
+#rail>p{padding:8px 10px;text-align:center}
+#story{padding:32px clamp(24px,4vw,56px) 38px}
+#story h2{font-size:clamp(24px,2.2vw,31px);margin:13px 0 14px}
+#lead{font-size:18px;line-height:1.88;padding-bottom:22px;border-bottom:1px solid var(--line);color:#245d50}
+#prose h3{font-size:20px;letter-spacing:-.02em;margin:25px 0 10px}
+#prose p{margin:13px 0;line-height:1.94}
+#prose blockquote{font-size:15px;margin:17px 0;padding:14px 18px;background:#faf6eb;color:#69481e;border-left:3px solid #c69a5d;line-height:1.85}
+#story .row{margin:24px 0 10px}#story details{line-height:1.85}
+#basis a{font-weight:600}#refList summary{font-weight:400}
+#pickRoute{margin-bottom:16px}#workBar{margin-bottom:13px}
+#starts{margin:5px 0 12px;padding-top:0;border:0}
+#starts button{display:block;text-align:left;width:100%;margin-top:6px}
+#starts button:hover{color:var(--green)}
+@media(max-width:860px){
+  #book{grid-template-columns:minmax(0,1fr);gap:10px}#rail{position:static}#routes{grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}
+  #routes button{padding:9px;background:#e7ede7}#routes small,#rail>p{display:none}#routes strong{font-size:14px}
+  #rail .primary{padding:8px}#story{padding:18px}#lead{font-size:16px}#prose h3{font-size:18px}
+}
 #scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:5px;margin:9px 0}
 #scores span{background:var(--paper);padding:5px 9px;font-size:13px}
 #empty .preview{background:var(--tint);border-radius:11px;margin:18px 0;padding:15px 17px}#empty .preview p+p{margin-top:10px}#empty .preview b{color:var(--green);display:block;font-size:14px;margin:0 0 4px}
@@ -65,23 +94,39 @@ dialog::backdrop{background:#152f2bc0}dialog textarea{margin:12px 0;height:53vh}
 @media(max-width:550px){main{padding:14px 13px 35px}.intro{padding:18px 0 14px}.box{padding:16px}#actions section{grid-template-columns:1fr;gap:4px}nav{width:100%}nav button{flex:1;padding:7px 4px}#samples button{padding:5px 7px;font-size:12px}.brand small{display:none}#context{height:116px}#material{height:144px}textarea{font-size:16px}h2{font-size:21px}}
 </style></head>
 <body><main>
-<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#086653"/><path d="M16 25V13M16 19Q6 18 6 10Q15 10 16 19M16 15Q16 6 26 6Q26 15 16 15" fill="#a9e3b3" stroke="#c5edbc" stroke-width="2" stroke-linecap="round"/></svg>VisionTree <small> / 0.4</small></div><small>本地处理　·　不自动发送材料</small></header>
-<div class="intro row"><div><h1>接着上次的成果做</h1><p>说说 AI 做到了哪一步，选好这一轮要改的地方，把指令带回原对话。</p></div>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#086653"/><path d="M16 25V13M16 19Q6 18 6 10Q15 10 16 19M16 15Q16 6 26 6Q26 15 16 15" fill="#a9e3b3" stroke="#c5edbc" stroke-width="2" stroke-linecap="round"/></svg>VisionTree <small> / 0.5</small></div><small>本地处理　·　不自动发送材料</small></header>
+<div class="intro row"><div><h1 id="heading"></h1><p id="subtitle"></p></div>
 <nav aria-label="任务场景"><button data-task="W">网站开发</button><button data-task="P">论文写作</button><button data-task="S">汇报 PPT</button></nav></div>
-<div class="grid">
+<section id="book" hidden>
+<aside id="rail"><div id="routes" aria-label="选择写作路线"></div>
+<button id="work" class="primary">用我的材料继续写 →</button><p class="muted">也可以直接说明进度，让 AI 接手一步</p></aside>
+<article class="box" id="story">
+<span class="pill" id="credit"></span>
+<h2 id="routeTitle" tabindex="-1"></h2>
+<p id="lead"></p><div id="prose"></div>
+<div class="row"><button id="apply" class="primary">按这条路线继续写 →</button><button id="next" class="plain"></button></div>
+<details id="basisBox"><summary>这条写法从哪里来</summary><p>下方列出各篇原文的贡献。路线安排、适用条件和模拟研究由团队整理。</p><div id="basis"></div></details>
+<details id="agentBox"><summary>查看 Agent 在不同进度下怎么接手</summary><p>按问题选用，局部修订需另行允许。每条都能回到单篇来源。</p><div id="refList"></div></details>
+</article></section>
+<div class="row" id="workBar" hidden><button id="read" class="plain">← 读完整写作路线</button><small>切换阅读与协作会保留本页输入</small></div>
+<div class="grid" id="workspace">
 <div class="box">
+<div id="pickRoute" hidden><label for="routeSelect"><b>整篇打算怎么写</b></label>
+<select id="routeSelect"><option value="">按进度推荐</option></select></div>
 <div class="row"><h3>试一组模拟材料</h3><button class="plain" id="reset">清空本页</button></div>
 <div id="samples" class="tabs"></div>
 <div id="sampleBar" class="row" hidden><span id="sampleStatus">正在使用模拟材料</span><button class="plain" id="back">回到我的输入</button></div>
+<div id="compareSample" hidden><label for="contrast" class="caption">同一方法，换一项条件</label><select id="contrast"></select></div>
 <label for="context" class="caption">现在做到哪了？这轮想改哪里？</label>
 <textarea id="context" autocomplete="off"></textarea>
+<details id="starts" hidden><summary>挑一句符合我进度的话填入</summary><div id="starters"></div></details>
 <label for="material" class="caption">现有成果　<small>原对话里已有时可留空</small></label>
 <textarea id="material" autocomplete="off" placeholder="贴入能分享的原句、图表说明、代码或讲稿片段。"></textarea>
 <div class="muted">填入的内容会随指令一起复制。请先去掉不宜分享的信息。</div>
 <label for="pick" class="caption">选用方法</label>
 <select id="pick"></select>
 <label class="opt"><input id="allow" type="checkbox">已有成果，也考虑只改一步的局部方法</label>
-<div class="muted">自动选择只看进度描述。材料原文不会被当成授权。</div>
+<div class="muted">按进度选择方法。若材料注明关键图表缺失，会先标出待核项。材料里的话不会被当成授权。</div>
 </div>
 <div class="box" id="answer" aria-live="polite">
 <div id="empty"><div class="pill" id="sampleLabel"></div><h2 id="emptyTitle"></h2><p id="tip"></p>
@@ -90,11 +135,13 @@ dialog::backdrop{background:#152f2bc0}dialog textarea{margin:12px 0;height:53vh}
 <div id="ready" hidden>
 <div class="row"><span class="pill" id="tag"></span><small id="origin"></small></div>
 <h2 id="goal"></h2><p id="why"></p>
+<p id="notice" class="note" hidden></p>
 <div id="actions"><section><h3>AI 先做</h3><p id="action"></p></section><section><h3>你来定</h3><p id="decision"></p></section><section><h3>怎样验收</h3><p id="check"></p></section></div>
+<section id="diagram" hidden><h3>按要求展示的关系 · 依据所选原文</h3><div id="links"></div></section>
 <p id="format" class="note"></p>
 <div class="buttons"><button class="primary" id="copy">复制协作指令</button><button id="edit">查看并编辑指令</button></div>
 <div id="sampleResult" class="note" hidden><h3>参考改稿 · 模拟示例</h3><p id="resultText"></p></div>
-<details><summary>为什么这样做，材料不全怎么办</summary><p id="mechanism"></p><div id="links"></div><p><b>放到当前任务</b>　<span id="limits"></span></p><p><b>材料不足</b>　<span id="missing"></span></p><p><a target="_blank" rel="noreferrer noopener" id="source"></a></p><p class="muted">原理与关系根据原文整理。任务用法和 AI 分工由团队拟定。</p></details>
+<details><summary>查看依据和 Agent 用到的参考</summary><p id="mechanism"></p><p id="trigger"></p><p><b>需要</b>　<span id="needs"></span></p><p><b>材料不足</b>　<span id="missing"></span></p><p><a target="_blank" rel="noreferrer noopener" id="source"></a></p><p class="muted">原理根据原文整理。任务用法和 AI 分工由团队拟定。</p></details>
 <details><summary id="rating"></summary><div id="scores"></div><p id="ratingReason"></p><p class="muted">协作分由整理者独立试评，和材料主分、局部加分分开。只在同等匹配时参考。</p></details>
 <details><summary>从这个问题继续找经验</summary><p class="muted">以下检索词只含预设主题。离线页不发请求，打开链接才访问相应网站，结果需再核对。</p><div id="queries"></div></details>
 </div></div></div>
@@ -111,6 +158,98 @@ const el=id=>document.getElementById(id), text=(id,t)=>el(id).textContent=t
 const states={}, defaults=()=>({context:'',material:'',method_id:'',include_supplements:false})
 let task, state, current, timer
 const tabs=[...document.querySelectorAll('[data-task]')]
+const {routes,references}=data.paper
+const node=(tag,value)=>{const item=document.createElement(tag);item.textContent=value;return item}
+const sourceLink=key=>{
+  const m=data.methods[key],a=node('a',key+' · '+m.source.title+' ↗')
+  a.href=m.source.url;a.target='_blank';a.rel='noopener noreferrer'
+  return a
+}
+for(const [key,route] of Object.entries(routes)){
+  const b=node('button','')
+  b.append(node('strong',route.title),node('small',route.when))
+  b.dataset.route=key
+  b.onclick=()=>openBook(key)
+  el('routes').append(b)
+  el('routeSelect').add(new Option(route.title,key))
+}
+function showRoute(key){
+  const route=routes[key]
+  state.reading=key
+  el('routes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.route===key)))
+  text('routeTitle',route.title)
+  text('credit',route.credit+'　·　'+Object.keys(route.basis).length+' 篇来源')
+  text('lead',route.intro)
+  const prose=el('prose'),basis=el('basis'),refs=el('refList')
+  prose.replaceChildren();basis.replaceChildren();refs.replaceChildren()
+  for(const section of route.sections){
+    prose.append(node('h3',section.heading))
+    for(const p of section.paragraphs){
+      prose.append(p.startsWith('> ')?node('blockquote',p.slice(2)):node('p',p))
+    }
+  }
+  el('basisBox').open=el('agentBox').open=false
+  for(const [mid,contribution] of Object.entries(route.basis)){
+    const p=node('p','')
+    p.append(sourceLink(mid),node('br',''),data.methods[mid].source.credit+'　'+contribution)
+    basis.append(p)
+  }
+  const ordered=new Set([...route.stages,...Object.keys(references)])
+  for(const id of ordered){
+    const ref=references[id],c=ref.collaboration
+    if(!ref.route_ids.includes(key))continue
+    const d=node('details','')
+    d.append(node('summary',c.goal+'　·　'+ref.method_id+(data.methods[ref.method_id].scope==='supplement'?'（局部）':'')),
+      node('p','适用时机　'+ref.trigger),node('p','接手材料　'+c.input),node('p','AI 先做　'+c.action),
+      node('p','交回　'+ref.columns.join('｜')),node('p','核对　'+c.check),node('p','材料不足　'+ref.if_missing),
+      node('p','请作者决定　'+c.decision),node('p',ref.notice),sourceLink(ref.method_id))
+    refs.append(d)
+  }
+  const keys=Object.keys(routes),next=keys[(keys.indexOf(key)+1)%keys.length]
+  text('next','再读一条 · '+routes[next].title)
+  el('next').onclick=()=>openBook(next)
+}
+function mode(reading){
+  state.book=reading
+  el('book').hidden=!reading
+  el('workspace').hidden=reading
+  el('workBar').hidden=el('pickRoute').hidden=task!=='P'||reading
+  text('heading',reading?'论文从哪里写起？':'接着上次的成果做')
+  text('subtitle',reading?'按手里已有的材料选一条路线。四种写法都用同一个研究例子。':'说说你和 AI 做到了哪一步，再把这一轮的指令带回原对话。')
+  if(reading)showRoute(state.reading||'argument')
+}
+function openBook(key){
+  state.reading=key||state.reading||'argument'
+  mode(true)
+  history.replaceState(null,'','#'+state.reading)
+  window.scrollTo(0,0)
+}
+el('read').onclick=()=>openBook(current.route_id||state.own.route_id)
+el('apply').onclick=el('work').onclick=()=>{
+  state.sample=null
+  if(state.own.route_id!==state.reading)state.own.method_id=''
+  state.own.route_id=state.reading
+  mode(false);restore()
+  history.replaceState(null,'','#work')
+  window.scrollTo(0,0)
+  el('context').focus({preventScroll:true})
+}
+function starters(routeId,methodId){
+  const steps=methodId?Object.keys(references).filter(k=>references[k].method_id===methodId):
+    routes[routeId]?.stages||['start','outline','P2','missing','P11','methods_first','results_first','brief','finish']
+  el('starters').replaceChildren()
+  for(const key of steps){
+    const ref=references[key]
+    const b=node('button',ref.trigger)
+    b.onclick=()=>{
+      el('context').value=ref.trigger
+      el('starts').open=false
+      update()
+      el('material').focus()
+    }
+    el('starters').append(b)
+  }
+}
 function navigate(id){
   const card=Object.hasOwn(data.methods,id)?data.methods[id]:null
   task=card?.task_id||(tabs.some(b=>b.dataset.task===id)?id:'P')
@@ -119,9 +258,12 @@ function navigate(id){
     state.own.method_id=card.id
     state.own.include_supplements=card.scope==='supplement'
     state.sample=null
+    state.own.route_id=''
   }
+  if(Object.hasOwn(routes,id))state.reading=id
+  mode(task==='P'&&!card&&id!=='work'&&(Object.hasOwn(routes,id)||id==='P'||state.book!==false))
   tabs.forEach(b=>b.setAttribute('aria-pressed',String(task===b.dataset.task)))
-  el('context').placeholder={P:'例如，AI 已经写完了结果段，但我怕结论超出图表依据。',W:'例如，手机上第二张截图太小，只改这张图，别动试用按钮。',S:'例如，AI 写了建议，但完成率和访谈偏好指向不同方案。'}[task]
+  el('context').placeholder={P:'例如，图表齐了，还没写初稿。我想先理清论文主线。',W:'例如，手机上第二张截图太小，只改这张图，别动试用按钮。',S:'例如，AI 写了建议，但完成率和访谈偏好指向不同方案。'}[task]
   el('samples').replaceChildren()
   cases.filter(c=>c.task_id===task).forEach(c=>{
     const b=document.createElement('button')
@@ -133,8 +275,19 @@ function navigate(id){
   restore()
 }
 function demo(c){
-  state.sample={...c,method_id:''}
+  state.sample={...c,version:'base',method_id:''}
   restore()
+}
+function comparison(sample){
+  const c=cases.find(item=>item.expected===sample.expected)
+  const contrast=el('contrast')
+  contrast.replaceChildren(new Option(c.label+' · 原情景','base'))
+  for(const key of ['earlier','variant'])if(c[key])contrast.add(new Option(c[key].label,key))
+  contrast.value=sample.version
+  contrast.onchange=()=>{
+    state.sample={...c,...c[contrast.value],version:contrast.value,method_id:''}
+    restore()
+  }
 }
 function methods(){
   const options=el('pick')
@@ -142,14 +295,16 @@ function methods(){
   for(const m of Object.values(data.methods)){
     const local=m.scope==='supplement'
     if(m.task_id!==task||local&&!el('allow').checked) continue
-    options.add(new Option(m.id+' · '+m.collaboration.goal+(local?'（局部）':''),m.id))
+    options.add(new Option(m.id+' · '+(task==='P'?m.name:m.collaboration.goal)+(local?'（局部）':''),m.id))
   }
 }
 function restore(){
   const s=state.sample||state.own
+  if(state.sample)comparison(s)
   el('context').value=s.context
   el('material').value=s.material
   el('allow').checked=s.include_supplements
+  el('routeSelect').value=s.route_id||''
   methods()
   el('pick').value=s.method_id
   update()
@@ -157,51 +312,72 @@ function restore(){
 function update(){
   const active=state.sample||state.own
   Object.assign(active,{context:el('context').value,material:el('material').value,
-    include_supplements:el('allow').checked,method_id:el('pick').value})
-  const demoCase=cases.find(c=>c.expected===state.sample?.expected)
-  const unchanged=demoCase&&active.context===demoCase.context&&active.material===demoCase.material
+    route_id:el('routeSelect').value,include_supplements:el('allow').checked,method_id:el('pick').value})
+  el('starts').hidden=task!=='P'||!!active.context.trim()||!!state.sample
+  if(!el('starts').hidden)starters(active.route_id,active.method_id)
+  const original=cases.find(c=>c.expected===state.sample?.expected)
+  const demoCase=original&&{...original,...original[state.sample.version]}
+  const unchanged=demoCase&&active.context===demoCase.context&&active.material===demoCase.material&&!active.route_id&&!active.method_id
   el('sampleBar').hidden=!state.sample
+  el('compareSample').hidden=!state.sample
   text('sampleStatus',unchanged?'正在使用模拟材料':'从示例改写，请检查后再复制')
   el('samples').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===demoCase?.expected)))
   current=VisionTree.prepare(data,{task_id:task,...active})
   const ready=current.status==='ready'
+  el('diagram').hidden=!current.diagram
+  el('links').replaceChildren()
   el('empty').hidden=ready
   el('ready').hidden=!ready
   if(!ready){
     const example=cases.find(c=>c.task_id===task)
     const manual=data.methods[active.method_id]
+    const route=routes[active.route_id]
+    if(task==='P'&&!active.context.trim()&&!manual&&route){
+      text('sampleLabel','整篇写法')
+      text('emptyTitle',route.title)
+      text('tip',route.intro)
+      el('preview').hidden=false
+      text('incoming','说一句你手里的材料和卡住的地方，也可以从进度示例里选一句。')
+      text('after','根据这轮进度安排 AI 先做的部分，并告诉你哪件事还需要自己判断。')
+      el('fill').hidden=true
+      return
+    }
     const blank=!active.context.trim()&&!active.material.trim()&&!manual
     text('sampleLabel',blank?'模拟示例 · '+example.expected:manual?'手选方法 · '+manual.id:'还需要一点进度信息')
-    text('emptyTitle',blank?data.methods[example.expected].collaboration.goal:manual?.collaboration.goal||'告诉我这轮最想解决的问题')
+    text('emptyTitle',blank?data.methods[example.expected].collaboration.goal:manual?.name||'告诉我这轮最想解决的问题')
     text('tip',blank?example.context:manual&&!active.context.trim()?'先说明目前做到哪了，或贴出以下材料。':current.question)
-    el('preview').hidden=!blank&&!manual
+    el('preview').hidden=(!blank&&!manual)||(task==='P'&&!!manual)
     text('incoming',manual?.collaboration.input||example.material)
     text('after',manual?manual.summary.columns.join('｜'):example.example)
     el('fill').hidden=!blank
     el('fill').onclick=()=>demo(example)
     return
   }
-  const m=current.method,c=m.collaboration,r=data.reviews[m.id]
-  text('tag',m.id+' · '+(m.scope==='full'?'完整方法':'局部补充')+(current.selection==='manual'?' · 手选':' · 按进度匹配'))
+  const m=current.method,ref=current.reference,c=ref?.collaboration||m.collaboration,r=data.reviews[m.id]
+  const spec=ref||m.summary
+  text('tag',(current.route_title||m.name)+' · '+m.id+(m.scope==='supplement'?' · 局部补充':''))
   text('origin',r.kind)
   text('why',current.reason)
+  el('notice').hidden=!ref
+  text('notice',ref?.notice||'')
+  text('trigger',ref?'相似进度　'+ref.trigger:'适用时机　'+m.use_when)
+  text('needs',c.input)
   for(const key of ['goal','action','decision','check']) text(key,c[key])
-  text('format','交回内容　'+m.summary.columns.join('｜'))
-  text('missing',m.summary.if_missing)
+  text('format','交回内容　'+spec.columns.join('｜'))
+  text('missing',spec.if_missing)
   text('mechanism',m.summary.principle)
-  el('links').replaceChildren()
-  for(const r of m.summary.relations){
+  for(const r of current.diagram||[]){
     const p=document.createElement('p'), ref=document.createElement('small')
     ref.textContent='　'+r.where+' · '+r.find
     p.append(r.from+' → '+r.label+' → '+r.to,ref)
     el('links').append(p)
   }
-  text('limits',m.limits)
+  if(!ref)text('trigger',m.limits)
   text('source',m.source.credit+' · '+m.source.title+' ↗')
   el('source').href=m.source.url
   el('sampleResult').hidden=!(unchanged&&m.id===demoCase.expected)
   text('resultText',unchanged?demoCase.example:'')
-  text('rating','协作适用性 '+r.total+' / 10 · 查看试评依据')
+  text('rating',m.id+' 原卡协作适用性 '+r.total+' / 10 · 查看试评依据')
   el('scores').replaceChildren()
   for(const [k,v] of Object.entries(r.dimensions)){
     const cell=document.createElement('span')
@@ -239,7 +415,14 @@ async function copy(value){
     el('message').select()
   }
 }
-tabs.forEach(b=>b.onclick=()=>navigate(b.dataset.task))
+tabs.forEach(b=>b.onclick=()=>{
+  const target=b.dataset.task
+  if(task===target)return
+  const id=target==='P'?(states.P?.book===false?'work':states.P?.reading||'P'):target
+  history.replaceState(null,'','#'+id)
+  navigate(id)
+})
+el('routeSelect').onchange=update
 el('context').oninput=el('material').oninput=el('pick').onchange=update
 el('allow').onchange=()=>{
   const previous=el('pick').value

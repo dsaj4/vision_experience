@@ -12,7 +12,8 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from handoff.discover import plan
-from handoff.extract import parse_body
+from handoff.extract import parse_body, reading_copy
+from handoff.paper import compile_paper
 SCENARIOS = [
     ("W", "网站开发", "website-development"),
     ("P", "论文写作", "paper-writing"),
@@ -20,7 +21,7 @@ SCENARIOS = [
 ]
 REVIEW = "docs/网站与汇报-人工复核.md"
 INDEX = "方法总索引.csv"
-ARCHIVE = "vision-experience-0.4.zip"
+ARCHIVE = "vision-experience-0.5.zip"
 DATA = "handoff/dataset.json"
 EXAMPLES = ("W2", "W10", "P2", "L2", "S2")
 RATINGS = "handoff/协作评审.csv"
@@ -57,13 +58,17 @@ def collect():
              "sources/download.py", "sources/requirements.txt", RATINGS, "handoff/assist.js",
              "handoff/cases.json", "handoff/discover.py", "docs/协作适用性.md",
              "handoff/extract.py", "docs/方法提炼指南.md", "docs/单篇提炼指令.md",
-             "sources/audit.py", "sources/人工定位.csv"]
+             "sources/audit.py", "sources/人工定位.csv", "handoff/paper.py",
+             "paper-writing/协作参考.md", "docs/从原文到写作路线.md"]
+    paths.extend(rel(p) for p in sorted((ROOT/"paper-writing/routes").glob("*.md")))
     with (ROOT/"sources/原文索引.csv").open(encoding="utf-8-sig", newline="") as f:
         entries = list(csv.DictReader(f))
         sources = {row["方法"]: row for row in entries}
         assert len(entries) == len(sources)
     paths.extend("sources/"+s["公开副本"] for s in sources.values() if s["公开副本"])
-    guide = ["# VisionTree 0.4 · 方法提炼与协作", "",
+    guide = ["# VisionTree 0.5 · 从论文写作到人机协作", "",
+             "从[论文写作](继续协作.html#P)进入四条写作路线。可以先读一种写法，或直接用自己的材料。路线和示例由团队整理。"
+             "详情见[整理说明](docs/从原文到写作路线.md)和[协作参考](paper-writing/协作参考.md)。", "",
              "整理经验时打开[方法提炼](方法提炼.html)，先看一张卡怎样从原文走到当前任务，再试着换一篇材料。另有[提炼指南](docs/方法提炼指南.md)和[可复制指令](docs/单篇提炼指令.md)。", "",
              "先打开[继续协作](继续协作.html)。选一个场景，贴上当前进度和允许分享的材料，把生成的指令复制回原来的 AI 对话。也可以从模拟案例开始。", "",
              "[协作评审标准](docs/协作适用性.md) · [逐卡评审](handoff/协作评审.csv) · [接入与检索](handoff/README.md)", "",
@@ -148,7 +153,7 @@ def export_files(index):
     files = {}
     review = reviews()
     assert set(review) == {r["方法编号"] for r in index}
-    data = {"schema_version": "1.0", "dataset_version": "0.4", "tasks": {}, "methods": {},
+    data = {"schema_version": "1.0", "dataset_version": "0.5", "tasks": {}, "methods": {},
             "reviews": review}
     for row in index:
         task, context = parse_task(row)
@@ -165,8 +170,9 @@ def export_files(index):
         if key in EXAMPLES:
             scope = "完整方法" if method["scope"] == "full" else "局部补充"
             note = f"这是一项{scope}。结构和做法来自一篇原文。任务用法和 AI 分工是团队拟的试用建议。"
-            files[f"handoff/examples/{key}.md"] = f"{context}\n\n---\n\n{note}\n\n{card}\n".encode()
+            files[f"handoff/examples/{key}.md"] = f"{context}\n\n---\n\n{note}\n\n{reading_copy(card)}\n".encode()
     assert set(EXAMPLES) <= set(data["methods"])
+    data["paper"] = compile_paper(data["methods"])
     stream = io.StringIO(newline="")
     writer = csv.DictWriter(stream, fieldnames=index[0])
     writer.writeheader()

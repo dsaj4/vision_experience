@@ -55,6 +55,14 @@ DRAFT = """# 先看段落主语
 
 
 class ExtractionTests(unittest.TestCase):
+    def test_textual_evidence_needs_no_diagram(self):
+        raw = DRAFT.replace("段落 → 逐段标出 → 主语", "先标出每段的主语").replace("主语 → 改变时回看 → 段落", "主语改变后回头读")
+        summary = check_draft(raw, SOURCE)["summary"]
+        self.assertEqual(summary["relations"], [])
+        self.assertEqual(summary["evidence"][1]["find"], "回看上一段")
+        with self.assertRaises(ValueError):
+            check_draft(raw, "圈出每段的主语")
+
     def test_draft_without_registration_or_score(self):
         draft = check_draft(DRAFT, SOURCE)
         self.assertEqual(draft["source"], {"credit": "测试编辑", "title": "校读笔记",
@@ -123,7 +131,7 @@ class ExtractionTests(unittest.TestCase):
 
     def test_shipped_markdown_sources_need_no_local_download(self):
         data = load()
-        with ZipFile(ROOT/"vision-experience-0.4.zip") as z:
+        with ZipFile(ROOT/"vision-experience-0.5.zip") as z:
             for key, directory in [("S5", "presentation"), ("S6", "presentation"), ("P9", "paper-writing")]:
                 with self.subTest(method=key):
                     draft = z.read(f"{directory}/dataset/methods/{key}.md").decode()
@@ -133,7 +141,7 @@ class ExtractionTests(unittest.TestCase):
                     self.assertEqual(card["source"]["url"], data["methods"][key]["source"]["url"])
 
     def test_review_page_and_draft_tool_in_release(self):
-        with ZipFile(ROOT/"vision-experience-0.4.zip") as z:
+        with ZipFile(ROOT/"vision-experience-0.5.zip") as z:
             page = z.read("方法提炼.html").decode()
             for path in ("docs/方法提炼指南.md", "docs/单篇提炼指令.md", "handoff/extract.py",
                          "sources/audit.py", "sources/人工定位.csv", "方法提炼.html"):

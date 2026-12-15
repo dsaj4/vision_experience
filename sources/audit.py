@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from handoff.extract import check_refs
+from handoff.extract import anchors, check_refs
 
 
 def digest(raw):
@@ -51,10 +51,10 @@ def audit():
                 raise ValueError("原文编号或网址不一致")
             if digest(raw) != row["SHA256"]:
                 raise ValueError("原件已变更，请复核版本")
-            n = len(s["relations"])
+            n = len(anchors(s))
             if key in manual:
                 note = manual[key]
-                fingerprint = digest(json.dumps(s["relations"], ensure_ascii=False, sort_keys=True).encode())
+                fingerprint = digest(json.dumps(anchors(s), ensure_ascii=False, sort_keys=True).encode())
                 if (note["材料ID"], note["原件SHA256"], note["关系SHA256"]) != (
                         row["材料ID"], digest(raw), fingerprint) or not note["核对记录"].strip():
                     raise ValueError("原件或关系有变，请重新看原页并更新核对记录")

@@ -52,7 +52,8 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 </style>
 </head>
 <body><main id="main">
-<header class="tb"><div><div class="sup">任务 P　 /　论文写作　 ·　 P-0.4</div><h1>从实验材料到论文初稿</h1></div><div class="small">11 套整稿方法　·　2 项局部补充　·　每份只用一个来源</div></header>
+<header class="tb"><div><div class="sup">任务 P　 /　论文写作　 ·　 P-0.5</div><h1>从实验材料到论文初稿</h1></div><div class="small">11 套整稿方法　·　2 项局部补充　·　每份只用一个来源</div></header>
+<p><a href="../../继续协作.html#P">先读四条完整写作路线</a>　·　<a href="../../继续协作.html#work">按手里的材料继续写</a></p>
 <details><summary>一周内交导师初稿，已有图表，主线还没理清　 <small>看任务和选法</small></summary>@@TASK@@</details>
 <div id="workspace">
 <nav id="menu" aria-label="按写作难点选择">@@MENU@@</nav>

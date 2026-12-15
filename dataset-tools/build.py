@@ -1,5 +1,6 @@
 """Build both portable readers and indexes from the reviewed Markdown and CSV."""
 import csv
+import sys
 import re
 from hashlib import sha1
 from html import escape
@@ -8,6 +9,8 @@ from markdown_it import MarkdownIt
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
+sys.path.insert(0, str(ROOT))
+from handoff.extract import reading_copy
 MD = MarkdownIt("commonmark", {"html": False})
 FIELDS = ["交付物完整性", "可执行性", "目标与依据", "检查与修正", "可对照示例"]
 CONFIG = {
@@ -80,7 +83,7 @@ def build(x):
     fname = name.replace(" ", "")+"方法集.html"
     intro = guidance.split("\n\n")[0]
     heading = name + (" " if x == "S" else "") + "方法集"
-    index = [f"# {heading} · {x}-0.4", "", task.split("\n\n")[1], "",
+    index = [f"# {heading} · {x}-0.5", "", task.split("\n\n")[1], "",
         f"[把当前进度交给 AI](../../继续协作.html#{x})　·　[协作适用性](../../docs/协作适用性.md)", "",
         f"[打开离线阅读页]({fname})　·　[共同任务](任务-{x}.md)　·　[使用说明](使用说明.md)　·　[材料筛选表](材料筛选.csv)",
         "", intro, "", f"本批有 {len(full)} 套完整方法和 {len(local)} 项局部补充。筛选表收录 {total} 条线索，其中 {scored} 条有足够的正文可供评分，其余 {total-scored} 条暂时留空。下面按使用场合选。"]
@@ -105,12 +108,12 @@ def build(x):
         head = f'<div class="meta"><span>{k}　·　{kind}　·　{escape(r["组织结构"])}</span><span>{pts}</span></div>'
         intro_card = f'<h2 class="name">{escape(r["title"])}</h2><p class="lead">{escape(r["lead"])}</p>'
         part = "用于任务 "+x
-        body = MD.render(r["body"]).replace(part+"</h2>", part+"　<small>结合本次任务</small></h2>")
+        body = MD.render(reading_copy(r["body"])).replace(part+"</h2>", part+"　<small>结合本次任务</small></h2>")
         detail = "　".join(f"{field} {r[field]}" for field in FIELDS)
         why = f'<details class="grade"><summary>为什么这样评分</summary><small>{detail}</small><p>{escape(r["判断理由"])}</p></details>'
         ref = MD.render(r["ref"]).replace("<a href=", '<a rel="noopener noreferrer" target="_blank" href=')
         tip = f'这是一项{kind}。结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。'
-        raw = task_only.rstrip()+"\n\n---\n\n"+tip+"\n\n"+r["raw"]
+        raw = task_only.rstrip()+"\n\n---\n\n"+tip+"\n\n"+reading_copy(r["raw"])
         contents.append(f'<template id="card-{k}">{head}{intro_card}{body}{why}<div class="src">{ref}</div></template>'
                         f'<textarea hidden id="text-{k}">{escape(raw)}</textarea>')
     index += ["", "局部加分单独看，不计入主分。想对比两种做法，可以打开阅读页并排看。点击复制时，只会带上本次任务和你选的那张卡。", ""]

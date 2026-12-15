@@ -1,0 +1,2295 @@
+{
+  "paper-start": {
+    "version": "000e9d3",
+    "turns": [
+      {
+        "input": "我的期末课题是写一篇关于中国近代增长的论文，要求从相关论文中先汲取经验，再针对一个课题进行深入，我该如何计划并实现我的论文项目",
+        "status": "ready",
+        "notice": "实时提炼 · 待审",
+        "trace": {
+          "started": "2026-12-15T11:30:22Z",
+          "seconds": 100.08,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              9
+            ],
+            [
+              "search",
+              15
+            ],
+            [
+              "read",
+              23
+            ],
+            [
+              "verify",
+              40
+            ],
+            [
+              "compose",
+              62
+            ],
+            [
+              "check",
+              73
+            ],
+            [
+              "edit",
+              88
+            ]
+          ],
+          "network": "ok",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "research topic selection guide site:edu",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to select a research topic from papers",
+              "status": "found",
+              "hits": 1
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to select a research topic from papers",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "research topic selection guide",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "modern chinese economic growth historiography",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "OpenAlex",
+              "query": "narrowing research scope from literature review examples",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to select a research topic from papers",
+              "status": "found",
+              "hits": 10
+            }
+          ],
+          "read": 7,
+          "rejected": 6,
+          "verified": 2
+        },
+        "primary": "D1",
+        "name": "用文献对比提炼独特论点",
+        "sources": [
+          {
+            "key": "D1",
+            "role": "primary",
+            "title": "Topic Selection - Seminar Paper Research - Research Guides at University of Colorado Law School",
+            "credit": "Michael Whitlow",
+            "url": "https://guides-lawlibrary.colorado.edu/c.php?g=1112479&p=8111336",
+            "read_at": "2026-12-15T11:30:48Z",
+            "recheck": "matched"
+          }
+        ],
+        "steps": [
+          {
+            "ref": "D1.2",
+            "source": "D1",
+            "where": "Getting Started",
+            "quote": "significant review of the existing literature"
+          },
+          {
+            "ref": "D1.3",
+            "source": "D1",
+            "where": "Getting Started",
+            "quote": "literature on that issue to refine"
+          }
+        ],
+        "first": {
+          "name": "文献对比与选题提纲表",
+          "fields": [
+            "已有研究视角",
+            "所用核心指标",
+            "时间覆盖范围",
+            "被忽略的区域或群体",
+            "潜在矛盾点",
+            "待核原始出处",
+            "拟深入的具体问题"
+          ]
+        }
+      }
+    ]
+  },
+  "paper-phrase": {
+    "version": "000e9d3",
+    "turns": [
+      {
+        "input": "我在做中国近代增长的课程论文，想先读几篇文献找一个能深入的研究问题。",
+        "status": "synthesis_error",
+        "notice": "已找到原文，但给你的应用建议未通过校订。可以核对原文或重试。",
+        "trace": {
+          "started": "2026-12-15T11:32:36Z",
+          "seconds": 76.18,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              6
+            ],
+            [
+              "search",
+              12
+            ],
+            [
+              "read",
+              18
+            ],
+            [
+              "verify",
+              27
+            ],
+            [
+              "compose",
+              49
+            ],
+            [
+              "check",
+              56
+            ],
+            [
+              "edit",
+              68
+            ]
+          ],
+          "network": "ok",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "research question formulation guide site:edu",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to derive a specific research question from literature comparison",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to derive a specific research question from literature comparison",
+              "status": "found",
+              "hits": 4
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "research question formulation guide",
+              "status": "found",
+              "hits": 3
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "economic history research methodology standards",
+              "status": "found",
+              "hits": 5
+            },
+            {
+              "cycle": 1,
+              "channel": "OpenAlex",
+              "query": "identifying research gaps in historical economics",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to derive a specific research question from literature comparison",
+              "status": "found",
+              "hits": 7
+            }
+          ],
+          "read": 5,
+          "rejected": 6,
+          "verified": 2
+        }
+      }
+    ]
+  },
+  "paper-negative": {
+    "version": "000e9d3",
+    "turns": [
+      {
+        "input": "我想先读文献找论文主线，目前还没有数据和图表。",
+        "status": "ready",
+        "notice": "实时提炼 · 待审",
+        "trace": {
+          "started": "2026-12-15T11:34:55Z",
+          "seconds": 73.26,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              6
+            ],
+            [
+              "search",
+              11
+            ],
+            [
+              "read",
+              19
+            ],
+            [
+              "verify",
+              27
+            ],
+            [
+              "compose",
+              48
+            ],
+            [
+              "check",
+              56
+            ],
+            [
+              "edit",
+              69
+            ]
+          ],
+          "network": "ok",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "research synthesis guide site:edu",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to derive a central argument from source texts",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to derive a central argument from source texts",
+              "status": "found",
+              "hits": 3
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "research synthesis guide",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "systematic literature review methodology standards",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "OpenAlex",
+              "query": "examples of deriving research questions from texts",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to derive a central argument from source texts",
+              "status": "found",
+              "hits": 10
+            }
+          ],
+          "read": 5,
+          "rejected": 6,
+          "verified": 2
+        },
+        "primary": "D4",
+        "name": "提炼文献主线",
+        "sources": [
+          {
+            "key": "D4",
+            "role": "primary",
+            "title": "5. Synthesize your findings - Literature Reviews - LibGuides at Duke University",
+            "credit": "Jenna Strawbridge",
+            "url": "https://guides.library.duke.edu/litreviews/synthesize",
+            "read_at": "2026-12-15T11:35:19Z",
+            "recheck": "matched"
+          },
+          {
+            "key": "D2",
+            "role": "support",
+            "title": "Synthesize - Write a Literature Review - Guides at Johns Hopkins University",
+            "credit": "Ask a Librarian",
+            "url": "https://guides.library.jhu.edu/lit-review/synthesize",
+            "read_at": "2026-12-15T11:35:17Z",
+            "recheck": "matched"
+          }
+        ],
+        "steps": [
+          {
+            "ref": "D2.5",
+            "source": "D2",
+            "where": "Synthesis Matrix",
+            "quote": "your sources by theme or variable"
+          },
+          {
+            "ref": "D4.4",
+            "source": "D4",
+            "where": "How to synthesize",
+            "quote": "Identifying patterns and themes"
+          },
+          {
+            "ref": "D4.6",
+            "source": "D4",
+            "where": "How to synthesize",
+            "quote": "Constructing a cohesive narrative"
+          }
+        ],
+        "first": {
+          "name": "论文主线提炼表",
+          "fields": [
+            "文献主题分类",
+            "核心观点摘要",
+            "观点异同对比",
+            "潜在逻辑矛盾",
+            "叙事线索草稿",
+            "待核原文位置",
+            "主线框架建议"
+          ]
+        }
+      }
+    ]
+  },
+  "paper-notes": {
+    "version": "000e9d3",
+    "turns": [
+      {
+        "input": "我的中国近代经济增长期末论文还没有选题，只有零散笔记，想比较文献找研究问题。",
+        "status": "ready",
+        "notice": "实时提炼 · 待审",
+        "trace": {
+          "started": "2026-12-15T11:33:54Z",
+          "seconds": 83.0,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              7
+            ],
+            [
+              "search",
+              13
+            ],
+            [
+              "read",
+              20
+            ],
+            [
+              "verify",
+              34
+            ],
+            [
+              "compose",
+              55
+            ],
+            [
+              "check",
+              65
+            ],
+            [
+              "edit",
+              78
+            ]
+          ],
+          "network": "ok",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "research question formulation guide site:edu",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to define a research question from scattered notes",
+              "status": "found",
+              "hits": 3
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to define a research question from scattered notes",
+              "status": "found",
+              "hits": 2
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "research question formulation guide",
+              "status": "found",
+              "hits": 3
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "modern chinese economic growth historiography methods",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "OpenAlex",
+              "query": "identifying research gaps in economic history case studies",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to define a research question from scattered notes",
+              "status": "found",
+              "hits": 10
+            }
+          ],
+          "read": 5,
+          "rejected": 7,
+          "verified": 1
+        },
+        "primary": "D1",
+        "name": "从笔记缺口提炼研究问题",
+        "sources": [
+          {
+            "key": "D1",
+            "role": "primary",
+            "title": "Formulation of Research Question – Stepwise Approach - PMC",
+            "credit": "Simmi K Ratan · Journal of Indian Association of Pediatric Surgeons",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6322175/",
+            "read_at": "2026-12-15T11:34:18Z",
+            "recheck": "no_body"
+          }
+        ],
+        "steps": [
+          {
+            "ref": "D1.42",
+            "source": "D1",
+            "where": "How to develop a research question",
+            "quote": "preliminary research on the general topic"
+          },
+          {
+            "ref": "D1.43",
+            "source": "D1",
+            "where": "How to develop a research question",
+            "quote": "do you still need to know?"
+          },
+          {
+            "ref": "D1.44",
+            "source": "D1",
+            "where": "How to develop a research question",
+            "quote": "will lead to few implied questions"
+          },
+          {
+            "ref": "D1.50",
+            "source": "D1",
+            "where": "How to develop a research question",
+            "quote": "new issue or problem that needs"
+          }
+        ],
+        "first": {
+          "name": "潜在研究问题对比表",
+          "fields": [
+            "笔记原始线索",
+            "对应现有研究主题",
+            "文献未覆盖的细节",
+            "推导出的具体问题",
+            "所需补充的原始材料",
+            "研究价值评估"
+          ]
+        }
+      }
+    ]
+  },
+  "paper-review": {
+    "version": "000e9d3",
+    "turns": [
+      {
+        "input": "我正在做文献综述，比较论文里的研究方法和假设，下一步怎么定题？",
+        "status": "synthesis_error",
+        "notice": "已找到原文，但给你的应用建议未通过校订。可以核对原文或重试。",
+        "trace": {
+          "started": "2026-12-15T11:35:21Z",
+          "seconds": 87.14,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              7
+            ],
+            [
+              "search",
+              12
+            ],
+            [
+              "read",
+              20
+            ],
+            [
+              "verify",
+              33
+            ],
+            [
+              "compose",
+              56
+            ],
+            [
+              "check",
+              67
+            ],
+            [
+              "edit",
+              79
+            ]
+          ],
+          "network": "ok",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "research gap identification guide site:edu",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to derive a research topic from method gaps",
+              "status": "found",
+              "hits": 1
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to derive a research topic from method gaps",
+              "status": "found",
+              "hits": 4
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "research gap identification guide",
+              "status": "found",
+              "hits": 7
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "systematic literature review methodology comparison",
+              "status": "found",
+              "hits": 9
+            },
+            {
+              "cycle": 1,
+              "channel": "OpenAlex",
+              "query": "research gap identification case studies",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to derive a research topic from method gaps",
+              "status": "found",
+              "hits": 10
+            }
+          ],
+          "read": 4,
+          "rejected": 7,
+          "verified": 1
+        }
+      }
+    ]
+  },
+  "paper-order": {
+    "version": "000e9d3",
+    "turns": [
+      {
+        "input": "我的期末论文还没选题，想先读文献，再写全文提纲。",
+        "status": "ready",
+        "notice": "实时提炼 · 待审",
+        "trace": {
+          "started": "2026-12-15T11:32:08Z",
+          "seconds": 73.67,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              7
+            ],
+            [
+              "search",
+              13
+            ],
+            [
+              "read",
+              21
+            ],
+            [
+              "verify",
+              26
+            ],
+            [
+              "compose",
+              46
+            ],
+            [
+              "check",
+              57
+            ],
+            [
+              "edit",
+              69
+            ]
+          ],
+          "network": "ok",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "research topic selection guide site:edu",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to turn literature into a research direction",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to turn literature into a research direction",
+              "status": "found",
+              "hits": 7
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "research topic selection guide",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "undergraduate term paper topic development",
+              "status": "found",
+              "hits": 7
+            },
+            {
+              "cycle": 1,
+              "channel": "OpenAlex",
+              "query": "student research proposal examples",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to turn literature into a research direction",
+              "status": "found",
+              "hits": 10
+            }
+          ],
+          "read": 7,
+          "rejected": 7,
+          "verified": 1
+        },
+        "primary": "D1",
+        "name": "读文献提炼独特论点",
+        "sources": [
+          {
+            "key": "D1",
+            "role": "primary",
+            "title": "Topic Selection - Seminar Paper Research - Research Guides at University of Colorado Law School",
+            "credit": "Michael Whitlow",
+            "url": "https://guides-lawlibrary.colorado.edu/c.php?g=1112479&p=8111336",
+            "read_at": "2026-12-15T11:32:32Z",
+            "recheck": "matched"
+          }
+        ],
+        "steps": [
+          {
+            "ref": "D1.2",
+            "source": "D1",
+            "where": "Getting Started",
+            "quote": "significant review of the existing literature"
+          },
+          {
+            "ref": "D1.3",
+            "source": "D1",
+            "where": "Getting Started",
+            "quote": "literature on that issue to refine"
+          },
+          {
+            "ref": "D1.4",
+            "source": "D1",
+            "where": "Getting Started",
+            "quote": "to come up with something original"
+          }
+        ],
+        "first": {
+          "name": "文献观点与选题对照表",
+          "fields": [
+            "文献来源线索",
+            "已有主要观点",
+            "潜在争议或缺口",
+            "你的初步兴趣点",
+            "提炼后的独特主张",
+            "选题可行性判断",
+            "待核原文位置"
+          ]
+        }
+      }
+    ]
+  },
+  "website-scope": {
+    "version": "000e9d3",
+    "turns": [
+      {
+        "input": "我会用 AI，三天内要上线一个单页官网，平台还没选。",
+        "status": "ready",
+        "notice": "已审来源 · 本轮应用建议",
+        "trace": {
+          "started": "2026-12-15T11:36:14Z",
+          "seconds": 63.31,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              8
+            ],
+            [
+              "search",
+              13
+            ],
+            [
+              "read",
+              21
+            ],
+            [
+              "verify",
+              34
+            ],
+            [
+              "compose",
+              59
+            ],
+            [
+              "check",
+              59
+            ]
+          ],
+          "network": "ok",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "development environment selection guide site:edu",
+              "status": "found",
+              "hits": 9
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to select a development environment from ai capabilities and deadlines",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to select a development environment from ai capabilities and deadlines",
+              "status": "found",
+              "hits": 7
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "development environment selection guide",
+              "status": "found",
+              "hits": 2
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "single page website requirements checklist",
+              "status": "found",
+              "hits": 2
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to select a development environment from ai capabilities and deadlines",
+              "status": "found",
+              "hits": 10
+            }
+          ],
+          "read": 5,
+          "rejected": 7,
+          "verified": 1
+        },
+        "primary": "W2",
+        "name": "网站设计七步法"
+      }
+    ]
+  },
+  "website-consent": {
+    "version": "000e9d3",
+    "turns": [
+      {
+        "input": "我能用 v0，素材允许上传，也有公开发布权限。先做什么？",
+        "status": "ready",
+        "notice": "已审来源 · 本轮应用建议",
+        "trace": {
+          "started": "2026-12-15T11:36:50Z",
+          "seconds": 43.19,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              8
+            ],
+            [
+              "search",
+              12
+            ],
+            [
+              "read",
+              24
+            ],
+            [
+              "verify",
+              37
+            ],
+            [
+              "compose",
+              37
+            ],
+            [
+              "check",
+              37
+            ]
+          ],
+          "network": "ok",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "v0 generate initial prototype guide site:edu",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "v0 generate initial prototype guide",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "v0 generate initial prototype guide",
+              "status": "found",
+              "hits": 7
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "how to turn input into a first visual prototype",
+              "status": "found",
+              "hits": 1
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "generative ui development lifecycle",
+              "status": "found",
+              "hits": 7
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "v0 generate initial prototype guide",
+              "status": "found",
+              "hits": 10
+            }
+          ],
+          "read": 2,
+          "rejected": 8,
+          "verified": 0
+        },
+        "primary": "W3",
+        "name": "预览、修改和发布"
+      }
+    ]
+  },
+  "slides-conflict": {
+    "version": "000e9d3",
+    "turns": [
+      {
+        "input": "A 组完成率高，受访者更喜欢 B，试讲也超时了。",
+        "status": "ready",
+        "notice": "已审来源 · 本轮应用建议",
+        "trace": {
+          "started": "2026-12-15T11:37:20Z",
+          "seconds": 62.19,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              10
+            ],
+            [
+              "search",
+              15
+            ],
+            [
+              "read",
+              22
+            ],
+            [
+              "verify",
+              35
+            ],
+            [
+              "compose",
+              57
+            ],
+            [
+              "check",
+              57
+            ]
+          ],
+          "network": "ok",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "data-driven hypothesis generation guide site:edu",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to turn performance data into adjustment hypotheses",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to turn performance data into adjustment hypotheses",
+              "status": "found",
+              "hits": 8
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "data-driven hypothesis generation guide",
+              "status": "found",
+              "hits": 5
+            },
+            {
+              "cycle": 1,
+              "channel": "OpenAlex",
+              "query": "course completion versus learner preference tradeoff",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "facilitator timing and engagement balance",
+              "status": "found",
+              "hits": 1
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to turn performance data into adjustment hypotheses",
+              "status": "found",
+              "hits": 10
+            }
+          ],
+          "read": 6,
+          "rejected": 7,
+          "verified": 1
+        },
+        "primary": "S2",
+        "name": "主张与视觉证据"
+      }
+    ]
+  },
+  "slides-partial": {
+    "version": "000e9d3",
+    "turns": [
+      {
+        "input": "已有比较页，准备组织讨论。",
+        "status": "ready",
+        "notice": "实时提炼 · 待审",
+        "trace": {
+          "started": "2026-12-15T11:33:28Z",
+          "seconds": 81.55,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              6
+            ],
+            [
+              "search",
+              12
+            ],
+            [
+              "read",
+              21
+            ],
+            [
+              "verify",
+              28
+            ],
+            [
+              "compose",
+              49
+            ],
+            [
+              "check",
+              58
+            ],
+            [
+              "edit",
+              70
+            ]
+          ],
+          "network": "ok",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "discussion planning guide site:edu",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to turn comparison inputs into discussion plans",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to turn comparison inputs into discussion plans",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "discussion planning guide",
+              "status": "found",
+              "hits": 2
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "structured dialogue framework for comparative data",
+              "status": "found",
+              "hits": 7
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "consensus building steps from comparison results",
+              "status": "found",
+              "hits": 7
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to turn comparison inputs into discussion plans",
+              "status": "found",
+              "hits": 7
+            }
+          ],
+          "read": 5,
+          "rejected": 6,
+          "verified": 2
+        },
+        "primary": "D1",
+        "name": "起草并共议讨论规则",
+        "sources": [
+          {
+            "key": "D1",
+            "role": "primary",
+            "title": "Writing Effective Discussion Guidelines - Duke Center for Teaching and Learning",
+            "credit": "Duke Center for Teaching and Learning",
+            "url": "https://ctl.duke.edu/creating-a-learner-centered-syllabus/writing-effective-discussion-guidelines/",
+            "read_at": "2026-12-15T11:33:52Z",
+            "recheck": "matched"
+          }
+        ],
+        "steps": [
+          {
+            "ref": "D1.12",
+            "source": "D1",
+            "where": "What should discussion guidelines include?",
+            "quote": "discussions in the syllabus, including expectations"
+          },
+          {
+            "ref": "D1.13",
+            "source": "D1",
+            "where": "What should discussion guidelines include?",
+            "quote": "discussion guidelines, identify and discuss needed"
+          }
+        ],
+        "first": {
+          "name": "讨论规则与议程草案",
+          "fields": [
+            "核心争议议题",
+            "发言顺序规则",
+            "时间分配方案",
+            "结论达成标准",
+            "角色分工列表",
+            "待补充证据项",
+            "修订意见记录"
+          ]
+        }
+      }
+    ]
+  },
+  "new-domain": {
+    "version": "000e9d3",
+    "turns": [
+      {
+        "input": "我要把十段公开的口述史访谈整理成一个可查找的校史馆音频目录，怎么开始？",
+        "status": "ready",
+        "notice": "实时提炼 · 待审",
+        "trace": {
+          "started": "2026-12-15T11:30:22Z",
+          "seconds": 124.85,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              9
+            ],
+            [
+              "search",
+              15
+            ],
+            [
+              "read",
+              22
+            ],
+            [
+              "verify",
+              35
+            ],
+            [
+              "search",
+              44
+            ],
+            [
+              "read",
+              50
+            ],
+            [
+              "verify",
+              60
+            ],
+            [
+              "compose",
+              86
+            ],
+            [
+              "revise",
+              94
+            ],
+            [
+              "check",
+              105
+            ],
+            [
+              "edit",
+              118
+            ]
+          ],
+          "network": "partial",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "oral transcription metadata guide site:edu",
+              "status": "error",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to turn spoken recordings into structured metadata",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to turn spoken recordings into structured metadata",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "oral transcription metadata guide",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "oral history archival metadata standards",
+              "status": "found",
+              "hits": 5
+            },
+            {
+              "cycle": 1,
+              "channel": "OpenAlex",
+              "query": "university archive audio catalog examples",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to turn spoken recordings into structured metadata",
+              "status": "found",
+              "hits": 7
+            },
+            {
+              "cycle": 2,
+              "channel": "院校原站",
+              "query": "extract metadata from oral recordings site:edu",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 2,
+              "channel": "机构指南",
+              "query": "extract metadata from oral recordings",
+              "status": "found",
+              "hits": 1
+            },
+            {
+              "cycle": 2,
+              "channel": "百炼多源",
+              "query": "extract metadata from oral recordings",
+              "status": "found",
+              "hits": 1
+            },
+            {
+              "cycle": 2,
+              "channel": "Bing",
+              "query": "extract metadata from oral recordings",
+              "status": "found",
+              "hits": 8
+            }
+          ],
+          "read": 6,
+          "rejected": 11,
+          "verified": 2
+        },
+        "primary": "D3",
+        "name": "制定口述史元数据标准",
+        "sources": [
+          {
+            "key": "D3",
+            "role": "primary",
+            "title": "Preparing Oral Histories for the Archives - Oral History Handbook - Library Guides at Montana State University",
+            "credit": "Heather Mulliner",
+            "url": "https://guides.lib.montana.edu/oral_history/archiving",
+            "read_at": "2026-12-15T11:31:15Z",
+            "recheck": "matched"
+          },
+          {
+            "key": "D6",
+            "role": "support",
+            "title": "5. After your interview | Oral History",
+            "credit": "oralhistory.lib.uci.edu",
+            "url": "https://oralhistory.lib.uci.edu/after-your-interview",
+            "read_at": "2026-12-15T11:31:16Z",
+            "recheck": "matched"
+          }
+        ],
+        "steps": [
+          {
+            "ref": "D3.20",
+            "source": "D3",
+            "where": "What is Metadata?",
+            "quote": "the associated information about the recording"
+          },
+          {
+            "ref": "D3.21",
+            "source": "D3",
+            "where": "Metadata elements include:",
+            "quote": "Name of narrator: their preferred name"
+          },
+          {
+            "ref": "D6.14",
+            "source": "D6",
+            "where": "Deep dive: creating file names",
+            "quote": "create a unique oral history identifier"
+          }
+        ],
+        "first": {
+          "name": "校史馆音频目录字段标准表",
+          "fields": [
+            "唯一文件标识",
+            "叙述者法定全名",
+            "叙述者偏好称呼",
+            "访谈具体时间",
+            "核心主题关键词",
+            "原始录音来源",
+            "备注与待核项"
+          ]
+        }
+      }
+    ]
+  },
+  "missing-goal": {
+    "version": "000e9d3",
+    "turns": [
+      {
+        "input": "能帮我安排一下吗？",
+        "status": "needs_context",
+        "notice": "这次希望完成什么具体成果？",
+        "trace": {
+          "started": "2026-12-15T11:37:35Z",
+          "seconds": 0.0,
+          "stages": [
+            [
+              "understand",
+              0
+            ]
+          ],
+          "network": "not_requested",
+          "searches": [],
+          "read": 0,
+          "rejected": 0,
+          "verified": 0
+        }
+      }
+    ]
+  },
+  "topic-rounds": {
+    "version": "89b596c",
+    "turns": [
+      {
+        "input": "我的期末课题是写一篇关于中国近代增长的论文，要求从相关论文中先汲取经验，再针对一个课题进行深入，我该如何计划并实现我的论文项目",
+        "status": "ready",
+        "notice": "实时提炼 · 待审",
+        "trace": {
+          "started": "2026-12-15T11:14:44Z",
+          "seconds": 84.8,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              9
+            ],
+            [
+              "search",
+              19
+            ],
+            [
+              "read",
+              27
+            ],
+            [
+              "verify",
+              34
+            ],
+            [
+              "compose",
+              55
+            ],
+            [
+              "check",
+              64
+            ],
+            [
+              "edit",
+              75
+            ]
+          ],
+          "network": "ok",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "how to select a research topic from papers site:edu",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to select a research topic from papers",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to select a research topic from papers",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "research topic selection guide",
+              "status": "found",
+              "hits": 3
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "modern chinese economic growth historiography standards",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "OpenAlex",
+              "query": "identifying research gaps in historical economics case studies",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to select a research topic from papers",
+              "status": "found",
+              "hits": 2
+            }
+          ],
+          "read": 5,
+          "rejected": 7,
+          "verified": 1
+        },
+        "primary": "D2",
+        "name": "用文献对比锁定具体课题",
+        "sources": [
+          {
+            "key": "D2",
+            "role": "primary",
+            "title": "1. Choosing a Topic - Organizing Academic Research Papers - Research Guides at Sacred Heart University",
+            "credit": "Reference Librarians",
+            "url": "https://library.sacredheart.edu/organizing-research-papers/topic",
+            "read_at": "2026-12-15T11:15:15Z",
+            "recheck": "matched"
+          }
+        ],
+        "steps": [
+          {
+            "ref": "D2.7",
+            "source": "D2",
+            "where": "Choosing a Topic / How to Begin",
+            "quote": "research literature using multidisciplinary library databases"
+          },
+          {
+            "ref": "D2.8",
+            "source": "D2",
+            "where": "Choosing a Topic / How to Begin",
+            "quote": "in footnotes, endnotes, or a bibliography"
+          },
+          {
+            "ref": "D2.13",
+            "source": "D2",
+            "where": "Choosing a Topic / How to Begin",
+            "quote": "literature and extend, modify, and refine"
+          }
+        ],
+        "first": {
+          "name": "近代增长子题对比分析表",
+          "fields": [
+            "文献来源",
+            "增长定义",
+            "核心指标",
+            "主要观点",
+            "方法局限",
+            "争议焦点",
+            "可选切口"
+          ]
+        }
+      },
+      {
+        "input": "补充一下，我指的是人口增长，不是经济增长。只打算用公开可查的地方志资料。",
+        "status": "ready",
+        "notice": "实时提炼 · 待审",
+        "trace": {
+          "started": "2026-12-15T11:16:10Z",
+          "seconds": 120.48,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              10
+            ],
+            [
+              "search",
+              18
+            ],
+            [
+              "read",
+              24
+            ],
+            [
+              "verify",
+              31
+            ],
+            [
+              "search",
+              57
+            ],
+            [
+              "read",
+              63
+            ],
+            [
+              "verify",
+              66
+            ],
+            [
+              "compose",
+              82
+            ],
+            [
+              "check",
+              93
+            ],
+            [
+              "edit",
+              108
+            ]
+          ],
+          "network": "ok",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "how to define a research topic from literature site:edu",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to define a research topic from literature",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to define a research topic from literature",
+              "status": "found",
+              "hits": 8
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "research topic selection guide",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "modern chinese demographic history research standards",
+              "status": "found",
+              "hits": 7
+            },
+            {
+              "cycle": 1,
+              "channel": "OpenAlex",
+              "query": "feasibility study of local gazetteer demographic data",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to define a research topic from literature",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 2,
+              "channel": "院校原站",
+              "query": "topic formulation feasibility assessment source evaluation research scoping scholarly inquiry site:edu",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 2,
+              "channel": "机构指南",
+              "query": "topic formulation feasibility assessment source evaluation research scoping scholarly inquiry",
+              "status": "found",
+              "hits": 2
+            },
+            {
+              "cycle": 2,
+              "channel": "百炼多源",
+              "query": "topic formulation feasibility assessment source evaluation research scoping scholarly inquiry",
+              "status": "found",
+              "hits": 5
+            },
+            {
+              "cycle": 2,
+              "channel": "Bing",
+              "query": "topic formulation feasibility assessment source evaluation research scoping scholarly inquiry",
+              "status": "found",
+              "hits": 10
+            }
+          ],
+          "read": 6,
+          "rejected": 11,
+          "verified": 2
+        },
+        "primary": "D6",
+        "name": "用预检索收窄人口增长课题",
+        "sources": [
+          {
+            "key": "D6",
+            "role": "primary",
+            "title": "The Writing Center | How to Write a Research Question |...",
+            "credit": "The Writing Center",
+            "url": "https://writingcenter.gmu.edu/writing-resources/research-based-writing/how-to-write-a-research-question",
+            "read_at": "2026-12-15T11:17:16Z",
+            "recheck": "matched"
+          },
+          {
+            "key": "D1",
+            "role": "support",
+            "title": "1. Define your research question - Literature Reviews - LibGuides at Duke University",
+            "credit": "Jenna Strawbridge",
+            "url": "https://guides.library.duke.edu/litreviews/define",
+            "read_at": "2026-12-15T11:16:38Z",
+            "recheck": "matched"
+          }
+        ],
+        "steps": [
+          {
+            "ref": "D6.12",
+            "source": "D6",
+            "where": "How to Write a Research Question",
+            "quote": "searches in current periodicals and journals"
+          },
+          {
+            "ref": "D1.1",
+            "source": "D1",
+            "where": "Define topic",
+            "quote": "your topic in either Google Scholar"
+          },
+          {
+            "ref": "D6.16",
+            "source": "D6",
+            "where": "How to Write a Research Question",
+            "quote": "well covered in the space available"
+          }
+        ],
+        "first": {
+          "name": "备选课题可行性评估表",
+          "fields": [
+            "学界争议焦点",
+            "拟选区域或时段",
+            "地方志检索关键词",
+            "公开史料覆盖度判断",
+            "数据缺失风险说明",
+            "拟定具体研究问题",
+            "原始文献出处标记"
+          ]
+        }
+      }
+    ]
+  },
+  "web-rounds": {
+    "version": "5f7c0ad",
+    "turns": [
+      {
+        "input": "我会用 AI，三天内要上线一个单页官网，平台还没选。",
+        "status": "ready",
+        "notice": "已审来源 · 本轮应用建议",
+        "trace": {
+          "started": "2026-12-15T11:09:37Z",
+          "seconds": 59.47,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              8
+            ],
+            [
+              "search",
+              15
+            ],
+            [
+              "read",
+              23
+            ],
+            [
+              "verify",
+              33
+            ],
+            [
+              "compose",
+              54
+            ],
+            [
+              "check",
+              54
+            ]
+          ],
+          "network": "partial",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "how to select development platform from ai needs site:edu",
+              "status": "error",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to select development platform from ai needs",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to select development platform from ai needs",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "ai platform selection guide",
+              "status": "found",
+              "hits": 4
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "single page website development standards",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "OpenAlex",
+              "query": "fast deployment website case studies",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to select development platform from ai needs",
+              "status": "empty",
+              "hits": 0
+            }
+          ],
+          "read": 5,
+          "rejected": 6,
+          "verified": 2
+        },
+        "primary": "W2",
+        "name": "网站设计七步法"
+      },
+      {
+        "input": "我能用 v0，素材允许上传，也有公开发布权限。先做什么？",
+        "status": "ready",
+        "notice": "已审来源 · 本轮应用建议",
+        "trace": {
+          "started": "2026-12-15T11:10:37Z",
+          "seconds": 39.83,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              8
+            ],
+            [
+              "search",
+              13
+            ],
+            [
+              "read",
+              22
+            ],
+            [
+              "verify",
+              35
+            ],
+            [
+              "compose",
+              35
+            ],
+            [
+              "check",
+              35
+            ]
+          ],
+          "network": "ok",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "how to turn time limits into deployable code site:edu",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to turn time limits into deployable code",
+              "status": "found",
+              "hits": 3
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to turn time limits into deployable code",
+              "status": "found",
+              "hits": 9
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "rapid deployment code generation guide",
+              "status": "found",
+              "hits": 2
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "single page website deployment best practices",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "OpenAlex",
+              "query": "three day website launch case study",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to turn time limits into deployable code",
+              "status": "found",
+              "hits": 7
+            }
+          ],
+          "read": 3,
+          "rejected": 8,
+          "verified": 0
+        },
+        "primary": "W3",
+        "name": "预览、修改和发布"
+      },
+      {
+        "input": "现在改一下，不能上传素材，也不能公开发布，只能做本地版本。",
+        "status": "ready",
+        "notice": "已审来源 · 本轮应用建议",
+        "trace": {
+          "started": "2026-12-15T11:11:17Z",
+          "seconds": 39.42,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              9
+            ],
+            [
+              "search",
+              15
+            ],
+            [
+              "read",
+              22
+            ],
+            [
+              "verify",
+              35
+            ],
+            [
+              "compose",
+              35
+            ],
+            [
+              "check",
+              35
+            ]
+          ],
+          "network": "partial",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "how to turn generated code into offline site site:edu",
+              "status": "error",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to turn generated code into offline site",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to turn generated code into offline site",
+              "status": "found",
+              "hits": 7
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "standalone single page website deployment guide",
+              "status": "found",
+              "hits": 2
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "single page website offline deployment standards",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 1,
+              "channel": "OpenAlex",
+              "query": "local only website delivery without hosting case study",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to turn generated code into offline site",
+              "status": "found",
+              "hits": 10
+            }
+          ],
+          "read": 3,
+          "rejected": 8,
+          "verified": 0
+        },
+        "primary": "W2",
+        "name": "网站设计七步法"
+      }
+    ]
+  },
+  "talk-rounds": {
+    "version": "5f7c0ad",
+    "turns": [
+      {
+        "input": "A 组完成率高，受访者更喜欢 B，试讲也超时了。",
+        "status": "ready",
+        "notice": "已审来源 · 本轮应用建议",
+        "trace": {
+          "started": "2026-12-15T11:11:59Z",
+          "seconds": 72.79,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              12
+            ],
+            [
+              "search",
+              20
+            ],
+            [
+              "read",
+              27
+            ],
+            [
+              "verify",
+              44
+            ],
+            [
+              "compose",
+              67
+            ],
+            [
+              "check",
+              67
+            ]
+          ],
+          "network": "ok",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "how to find main issue from data site:edu",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to find main issue from data",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to find main issue from data",
+              "status": "found",
+              "hits": 3
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "performance root cause analysis guide",
+              "status": "found",
+              "hits": 1
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "instructional design efficiency engagement conflict resolution",
+              "status": "found",
+              "hits": 8
+            },
+            {
+              "cycle": 1,
+              "channel": "OpenAlex",
+              "query": "training program completion rate satisfaction time overrun case study",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to find main issue from data",
+              "status": "found",
+              "hits": 11
+            }
+          ],
+          "read": 5,
+          "rejected": 6,
+          "verified": 2
+        },
+        "primary": "S2",
+        "name": "主张与视觉证据"
+      },
+      {
+        "input": "现在证据已核清，任务和分母一致。试点建议也已确定，试讲仍超时，想压缩时长。",
+        "status": "ready",
+        "notice": "已审来源 · 本轮应用建议",
+        "trace": {
+          "started": "2026-12-15T11:13:12Z",
+          "seconds": 47.85,
+          "stages": [
+            [
+              "understand",
+              0
+            ],
+            [
+              "plan",
+              9
+            ],
+            [
+              "search",
+              15
+            ],
+            [
+              "read",
+              23
+            ],
+            [
+              "verify",
+              28
+            ],
+            [
+              "compose",
+              43
+            ],
+            [
+              "check",
+              43
+            ]
+          ],
+          "network": "ok",
+          "searches": [
+            {
+              "cycle": 1,
+              "channel": "院校原站",
+              "query": "how to create a streamlined trial process from group data site:edu",
+              "status": "found",
+              "hits": 10
+            },
+            {
+              "cycle": 1,
+              "channel": "专业机构",
+              "query": "how to create a streamlined trial process from group data",
+              "status": "empty",
+              "hits": 0
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "how to create a streamlined trial process from group data",
+              "status": "found",
+              "hits": 3
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼多源",
+              "query": "pilot optimization and workflow reduction guide",
+              "status": "found",
+              "hits": 3
+            },
+            {
+              "cycle": 1,
+              "channel": "百炼搜索",
+              "query": "trial teaching duration reduction protocols",
+              "status": "found",
+              "hits": 2
+            },
+            {
+              "cycle": 1,
+              "channel": "OpenAlex",
+              "query": "redundant step elimination case studies",
+              "status": "found",
+              "hits": 6
+            },
+            {
+              "cycle": 1,
+              "channel": "Bing",
+              "query": "how to create a streamlined trial process from group data",
+              "status": "found",
+              "hits": 7
+            }
+          ],
+          "read": 4,
+          "rejected": 7,
+          "verified": 1
+        },
+        "primary": "S6",
+        "name": "限时试讲与听众复述"
+      }
+    ]
+  }
+}

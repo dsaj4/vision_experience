@@ -41,7 +41,17 @@ class EditorTest(unittest.TestCase):
     def test_bounded_rejection_never_partially_writes(self):
         before = copy.deepcopy(self.method)
         self.model.ask.return_value = {"revisions": [{"field": "name", "value": "变化"}]}
-        with self.assertRaisesRegex(Unavailable, "incomplete"):
+        with self.assertRaisesRegex(Unavailable, "unreliable_application"):
             refine(self.model, ["要整理现有材料"], {}, self.method, self.agent)
         self.assertEqual(self.model.ask.call_count, 2)
         self.assertEqual(self.method, before)
+
+    def test_repair_receives_only_the_remaining_problem(self):
+        self.model.ask.side_effect = [
+            {"revisions": [{"field": "finish", "value": "改做其他交付。"}]},
+            {"r0": "核实手头记录。"}]
+        refine(self.model, ["要整理现有材料"], {}, self.method, self.agent)
+        self.assertEqual(self.method["path"]["start"], "核实手头记录。")
+        self.assertEqual(self.method["path"]["finish"], "交回。")
+        self.assertEqual(list(self.model.ask.call_args.args[1]), ["r0"])
+        self.assertNotIn("原文做法", str(self.model.ask.call_args.args[1]))

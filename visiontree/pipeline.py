@@ -24,7 +24,8 @@ ERRORS = {
     "no_primary": "没有一篇来源提供可核对的完整方法。",
     "thin": "主来源能支持的步骤不足。",
     "unsupported_step": "有关键步骤无法对应到原文做法。",
-    "incomplete": "缺少可执行的步骤或交接内容。",
+    "incomplete": "模型生成的步骤或交接内容不完整，可以查看原文或重试。",
+    "unreliable_application": "已找到原文，但给你的应用建议未通过校订。可以核对原文或重试。",
 }
 
 
@@ -97,6 +98,17 @@ def discover(payload, *, library=True, offline=False, model=None, emit=lambda ev
             update("search", "检索公开经验" if cycle == 1 else "关键依据不足，换一组词再查一次",
                    queries=queries, task=task)
             logs, rows = search(model, queries, cycle)
+            if cycle == 2:
+                # Re-use only URLs listed on a page we just read. They never
+                # become outgoing search terms and have to pass the full reader.
+                at = stamp()
+                linked = [dict(**link, channel="原站章节", at=at, angle="method", cycle=cycle,
+                               query=queries[0]["q"], status="lead", reason="相关章节，尚未阅读", metadata=False)
+                          for doc in documents if doc.row.get("angle") == "method" for link in doc.chapters]
+                if linked:
+                    logs.append(dict(channel="原站章节", at=at, angle="method", cycle=cycle,
+                                     query=queries[0]["q"], status="found", hits=len(linked)))
+                    rows.extend(linked)
             trace["searches"].extend(logs)
             trace["leads"].extend(rows)
             picks = shortlist(rows, seen, 8 if cycle == 1 else 5)
@@ -182,8 +194,10 @@ def discover(payload, *, library=True, offline=False, model=None, emit=lambda ev
         issue = trace["issues"][-1]
         if issue["code"] in ("network", "timeout", "dns"):
             return finish("network_error", issue["detail"])
+        if issue["code"] in ("incomplete", "unreliable_application"):
+            return finish("synthesis_error", issue["detail"])
         status = "evidence_gap" if issue["code"] in (
-            "unsupported_step", "no_primary", "incomplete", "thin", "query_filtered") else "model_unavailable"
+            "unsupported_step", "no_primary", "thin", "query_filtered") else "model_unavailable"
         return finish(status, issue["detail"])
     if trace["network"] == "error" or (not documents and trace["leads"] and all(
             row.get("code") in ("network", "dns", "timeout") for row in trace["leads"]

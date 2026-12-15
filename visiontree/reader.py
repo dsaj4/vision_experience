@@ -1,6 +1,6 @@
 """Extract attributable body paragraphs. Search snippets and abstracts are never passages."""
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from hashlib import sha256
 import json
 import os
@@ -13,7 +13,7 @@ from urllib.parse import urljoin, urlsplit
 from bs4 import BeautifulSoup
 
 from .net import Page, Unavailable, fetch, public_url, stamp
-from .search import terms, title_text
+from .search import terms, title_text, url_key
 
 NOISE = re.compile(
     r"ignore (?:all |any |the )?(?:previous|prior|system)|system (?:message|prompt)|"
@@ -54,6 +54,37 @@ def publication_link(page):
     return ""
 
 
+def chapters(tree, base, query):
+    """Find same-site chapter links, not search text. No recursive crawling."""
+    words = terms(query)
+    seen = {url_key(base)}
+    host = urlsplit(base).hostname
+    scored = []
+    for a in tree.select("a[href]")[:450]:
+        raw = a.get("href", "").strip()
+        if not raw or raw.startswith("#") or a.find_parent(["form", "footer"]) or "download" in a.attrs:
+            continue
+        label = title_text(a.get_text(" ", strip=True))
+        if (not 8 <= len(label) <= 100 or NOISE.search(label) or
+                re.search(r"log\s*(in|out)|sign\s*(in|up)|subscribe|account|cart|register|policy|contact", label, re.I)):
+            continue
+        overlap = terms(label) & words
+        if not overlap or not overlap - {"research", "study", "project", "information", "data", "search"}:
+            continue
+        try:
+            target = public_url(urljoin(base, raw))
+        except (Unavailable, ValueError):
+            continue
+        key = url_key(target)
+        if key in seen or urlsplit(target).hostname != host or re.search(
+                r"/(?:api|account|search|login|logout|delete|redirect|download)(?:[/?.]|$)", target, re.I):
+            continue
+        seen.add(key)
+        action = bool(re.search(r"\b(?:choose|create|select|narrow|finding|how|step|develop|define|write|guide)", label, re.I))
+        scored.append((2 * len(overlap) + action, label, target))
+    return [{"title": label, "url": url, "via": base} for _, label, url in sorted(scored, reverse=True)[:3]]
+
+
 def clean(text):
     return " ".join((text or "").replace("\xad", "").replace("\u200b", "").split())
 
@@ -80,6 +111,7 @@ class Document:
     parts: list[tuple[str, str]]
     digest: str
     key: str = ""
+    chapters: list[dict] = field(default_factory=list)
 
     def excerpts(self, allowance=4400):
         """Use body sentences with stable local indices, preserving order and nearby context."""
@@ -107,7 +139,7 @@ class Document:
         return {f"{self.key}.{i + 1}": self.parts[i] for i in sorted(chosen)}
 
 
-def html_body(page):
+def html_body(page, links=None, query=""):
     doc = html_tree(page.data)
     def meta(selector):
         tag = doc.select_one(selector)
@@ -144,6 +176,8 @@ def html_body(page):
     credit = " · ".join(dict.fromkeys(x for x in (author, site) if x))
     if WALL.match(title.strip()):
         raise Unavailable("access_wall")
+    if links is not None and query:
+        links.extend(chapters(doc, page.url, query))
     if RECORD.search(urlsplit(page.url).path) and (
             meta('meta[name="citation_title" i]') or meta('meta[name="citation_pdf_url" i]')
             or doc.select_one('link[type="application/pdf" i], .abstract, #abstract')
@@ -152,6 +186,13 @@ def html_body(page):
         raise Unavailable("record_only")
     # Some library guides wrap both the tab strip and substantial tab panels
     # in a single navigation container. A panel is content, not a menu.
+    labels = {}
+    for panel in doc.select('[role=tabpanel][aria-labelledby]')[:100]:
+        label = doc.find(id=panel.get("aria-labelledby").split(" ")[0])
+        if label:
+            name = clean(label.get_text(" ", strip=True))[:70]
+            if name and not NOISE.search(name):
+                labels[id(panel)] = name
     for node in doc.select("nav, [role=navigation]"):
         if node.parent and not node.select_one('[role=tabpanel], .tab-pane, article'):
             node.decompose()
@@ -183,7 +224,9 @@ def html_body(page):
             continue
         if sum(len(a.get_text(strip=True)) for a in node.find_all("a")) > len(s) * 0.76:
             continue
-        parts.extend((heading, p) for p in split_block(s))
+        panel = labels.get(id(node.find_parent(attrs={"role": "tabpanel"}))) if labels else ""
+        where = f"{heading} / {panel}" if panel and panel not in heading else heading
+        parts.extend((where, p) for p in split_block(s))
         if len(parts) > 700:
             break
     return title, credit, parts
@@ -221,6 +264,7 @@ def pdf_body(page):
 
 
 def extract(page: Page, row):
+    links = []
     if page.content_type == "application/pdf":
         title, credit, parts = pdf_body(page)
     elif page.content_type == "text/plain":
@@ -231,7 +275,7 @@ def extract(page: Page, row):
         parts = [(f"行 {i+1}", s) for i, line in enumerate(text.splitlines())
                  for s in split_block(line) if not NOISE.search(s)]
     else:
-        title, credit, parts = html_body(page)
+        title, credit, parts = html_body(page, links, row.get("query", "") if row.get("cycle") == 1 else "")
     title = title_text(title) or row["title"]
     credit = clean(credit)[:140] or urlsplit(page.url).hostname
     if NOISE.search(title + " " + credit) or WALL.match(title):
@@ -247,7 +291,7 @@ def extract(page: Page, row):
     if ("abstract" in page.url.lower().split("/") or re.search(r"\babstract\b", title, re.I)) and not any(
             re.search("method|procedure|approach|results|方法|结果", h, re.I) for h, _ in unique):
         raise Unavailable("abstract_only")
-    return Document(row, title, credit, page.url, unique, sha256(body.encode()).hexdigest())
+    return Document(row, title, credit, page.url, unique, sha256(body.encode()).hexdigest(), chapters=links)
 
 
 REASONS = {

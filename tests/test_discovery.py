@@ -57,6 +57,9 @@ class ScriptedModel:
                         start="列出备选。", choose="确认限制。", finish="交付清单。",
                         agent=dict(goal="go", input="notes", action="do", decision="who",
                                    output=["draft"], check="check", stop="stop"))
+        if spec == method.DELIVERY:
+            assert "D1." not in str(data)
+            return {"execute": "依照决定做完评选", "accept": "再核对清单。"}
         if spec == editor.CHECK:
             return {"revisions": []}
         return {"q": "decision making techniques"}
@@ -90,6 +93,7 @@ class FlowTest(unittest.TestCase):
         self.assertNotIn("diagram", result)
         self.assertEqual(len(result["sources"]), 1)
         self.assertTrue(all(p["checked"] for p in result["evidence"]))
+        self.assertIn("依照决定做完评选。再核对清单。", result["method"]["plan"])
         self.assertEqual(len(self.model.queries), 2)
         self.request.assert_called_once_with(URL)
         for text in [*self.model.inputs, *self.model.queries, str(result)]:

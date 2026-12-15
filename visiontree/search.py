@@ -5,7 +5,7 @@ from html import unescape
 import re
 import threading
 import time
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, parse_qsl, urlsplit
 
 from bs4 import BeautifulSoup
 
@@ -22,7 +22,15 @@ def terms(text):
 
 
 def title_text(s):
-    return " ".join(unescape(re.sub("<[^>]*>", " ", s or "")).split())[:180]
+    return " ".join(unescape(re.sub("<[^>]*>", " ", s or "")).split())[:260]
+
+
+def url_key(url):
+    """Preserve chapter IDs. Many library guides serve every chapter at the same path."""
+    parsed = urlsplit(url)
+    args = sorted((k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True)
+                  if not k.lower().startswith(("utm_", "spm", "gclid", "fbclid", "mc_cid")))
+    return parsed.hostname, parsed.path.rstrip("/"), tuple(args)
 
 
 def yahoo(query):
@@ -135,7 +143,8 @@ def search(model, queries, cycle):
     # A separate institutional search gives practical teaching material a chance
     # alongside popular pages. Only this constant operator can be added server-side.
     method = next((item for item in queries if item["angle"] == "method"), queries[0])
-    jobs.append(("院校原站", yahoo, {**method, "q": method["q"] + " site:edu"}, cycle))
+    guide = next((q for q in queries if q["angle"] == "method" and "guide" in q["q"]), method)
+    jobs.append(("院校原站", yahoo, {**guide, "q": guide["q"] + " site:edu"}, cycle))
     if method.get("sites"):
         jobs.append(("专业机构", lambda q: model.within_sites(q, method["sites"]), method, cycle))
     if cycle == 2:
@@ -173,7 +182,7 @@ def rank(row):
         score += 2
     if row["channel"].startswith("百炼"):
         score += 1
-    if row["channel"] in ("专业机构", "机构指南"):
+    if row["channel"] in ("专业机构", "机构指南", "原站章节"):
         score += 3
     if re.search(r"reddit|quora|zhihu|medium\.com|baidu\.com|csdn|scribd|pinterest|docin|doc88|sohu\.com|163\.com", host):
         score -= 5
@@ -186,7 +195,7 @@ def shortlist(rows, seen, limit=8):
     """Balance transferable method and domain material. Leave unchosen leads in the trace."""
     ranked, urls, titles = [], set(seen), set()
     for row in sorted(rows, key=rank, reverse=True):
-        key = row["url"].split("?")[0].rstrip("/").lower()
+        key = url_key(row["url"])
         title = re.sub(r"\W", "", row["title"].lower())
         host = urlsplit(row["url"]).hostname
         if row["metadata"]:

@@ -114,7 +114,7 @@ function renderMethod(r) {
   const m = r.method
   if (!m) {
     const labels = { needs_context: '还差一个信息', model_unavailable: '模型暂不可用',
-      network_error: '网络连接失败', evidence_gap: '还缺少可靠依据' }
+      network_error: '网络连接失败', evidence_gap: '还缺少可靠依据', synthesis_error: '本轮建议未通过复核' }
     content.append(el('h2', labels[r.status] || '本轮未完成'), el('p', r.notice))
     if (r.task.next) content.append(el('h3', '临时建议 · 未经原文验证'), el('p', r.task.next, 'secondary'))
     if (r.task.clear) content.append(taskView(r.task))
@@ -192,6 +192,7 @@ function renderSources(r, ref) {
       point.append(el('p', p.ref + ' · ' + p.where + (p.kind === 'fact' ? ' · 研究或实例' :
         p.kind === 'rejected' ? ' · 未通过复核，不作依据' : p.used ? ' · 本轮采用' : ' · 未采用'), 'minor'),
         el('p', p.claim, 'secondary'))
+      if (p.contribution && p.used) point.append(el('p', '补充作用 · ' + p.contribution, 'secondary'))
       box.append(point)
     }
     content.append(box)
@@ -210,6 +211,7 @@ function renderSources(r, ref) {
       const line = el('div')
       line.append(external(row.url, row.title), el('p', leads[row.status] + ' · ' + row.reason, 'minor'))
       if (row.document_url) line.append(external(row.document_url, '资料页列出的原文附件'))
+      if (row.via) line.append(external(row.via, '发现此章节的页面'))
       details.append(line)
     }
     trail.append(details)

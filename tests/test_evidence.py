@@ -5,7 +5,8 @@ from unittest.mock import patch
 from visiontree.evidence import validate
 from visiontree.method import apply_checks, validate_method
 from visiontree.net import Page, Unavailable
-from visiontree.reader import extract, read_one
+from visiontree.reader import chapters, extract, html_tree, read_one
+from visiontree.search import url_key
 
 PARTS = [
     "Identify the objective before you choose a method. Document what is known and unknown.",
@@ -119,3 +120,27 @@ class ReadingTest(unittest.TestCase):
             validate_method(draft("D1.1", "D1.2"), evidence)
         with self.assertRaisesRegex(Unavailable, "bad_model_output"):
             validate([], {}, {"points": 10})
+
+    def test_only_relevant_same_origin_chapters_are_leads(self):
+        url = "https://example.edu/guide.php?g=1&p=1"
+        tree = html_tree(b"""
+            <a href="?g=1&p=1&utm_source=x">Choose a topic</a>
+            <a href="https://other.edu/guide.php">Choosing topics</a>
+            <a href="?p=2&g=1">Narrow your topic</a>
+            <a href="/logout">Logout of topic session</a>
+            <a href="https://127.0.0.1/">Topic selection</a>""")
+        refs = chapters(tree, url, "how to choose research topics")
+        self.assertEqual([r["title"] for r in refs], ["Narrow your topic"])
+        self.assertNotEqual(url_key(refs[0]["url"]), url_key(url))
+        self.assertEqual(url_key(url), url_key(url + "&utm_medium=web"))
+
+    def test_support_needs_explicit_connection_to_primary(self):
+        evidence = select(get_doc())
+        apply_checks(evidence, {key: {"status": "ok"} for key in evidence.points})
+        evidence.sources["D2"] = {**evidence.sources["D1"], "key": "D2", "role": "support"}
+        evidence.points["D2.2"] = {**evidence.points["D1.3"], "source": "D2", "ref": "D2.2"}
+        draft_with_mix = draft("D1.1", "D1.2", "D2.2")
+        with self.assertRaisesRegex(Unavailable, "unsupported_step"):
+            validate_method(draft_with_mix, evidence)
+        evidence.points["D2.2"]["complements"] = "D1"
+        self.assertEqual(len(validate_method(draft_with_mix, evidence)[1]), 3)
